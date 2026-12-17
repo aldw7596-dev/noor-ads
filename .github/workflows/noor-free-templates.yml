@@ -1,0 +1,137 @@
+name: free-templates
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply free-template changes
+        run: |
+          python3 - <<'PY'
+          # -*- coding: utf-8 -*-
+          """Make portfolio, charity and barber free with a watermark.
+          - templates/<slug>/index.html : watermarked version (free)
+          - templates/<slug>/clean.html : untouched watermark-free copy (paid buyers, not linked)
+          - index.html                  : those 3 cards get badge/price 'مجاني', download button, remove-watermark button
+          Run from the repo root.
+          """
+          import pathlib, re, urllib.parse
+
+          ROOT = pathlib.Path('.')
+          SLUGS = ['portfolio', 'charity', 'barber']
+          PAY = 'https://noor-pay-innovations8.vercel.app/api/pay?t={slug}&a=10&wm=0'
+          WM_TEXT = 'قوالبك المستقبلية — نسخة مجانية'
+
+          def data_uri():
+              svg = ("<svg xmlns='http://www.w3.org/2000/svg' width='360' height='200'>"
+                     "<text x='180' y='100' text-anchor='middle' dominant-baseline='central' direction='rtl' "
+                     "transform='rotate(-24 180 100)' font-family='Noto Kufi Arabic, Segoe UI, Tahoma, sans-serif' "
+                     "font-size='16' font-weight='800' fill='#64748b' fill-opacity='.36'>" + WM_TEXT + "</text></svg>")
+              return 'data:image/svg+xml;charset=utf-8,' + urllib.parse.quote(svg, safe='')
+
+          WM_CSS = (
+              '<style id="noor-free-wm-css">'
+              '.noor-free-wm{position:fixed;inset:0;z-index:2147483000;pointer-events:none;overflow:hidden;'
+              'background-image:url("' + data_uri() + '");background-repeat:repeat;background-position:center}'
+              '.noor-free-note{position:fixed;bottom:12px;inset-inline-start:12px;z-index:2147483001;pointer-events:auto;'
+              "background:rgba(15,23,42,.92);color:#fff;font:700 12px/1.6 'Noto Kufi Arabic','Segoe UI',Tahoma,system-ui,sans-serif;"
+              'padding:6px 12px;border-radius:999px;box-shadow:0 8px 22px rgba(0,0,0,.28);direction:rtl;max-width:calc(100% - 24px)}'
+              '.noor-free-note a{color:#7dd3fc;text-decoration:underline}'
+              '</style>'
+          )
+
+          def overlay_html(slug):
+              return ('<div class="noor-free-wm" id="noor-free-wm" aria-hidden="true"></div>'
+                      '<div class="noor-free-note" role="note">نسخة مجانية — '
+                      '<a href="' + PAY.format(slug=slug) + '" target="_blank" rel="noopener">إزالة العلامة المائية — 10$</a></div>')
+
+          def watermark(src, slug):
+              assert src.count('</head>') == 1, 'head'
+              assert src.count('</body>') == 1, 'body'
+              out = src.replace('</head>', WM_CSS + '</head>', 1)
+              out = out.replace('</body>', overlay_html(slug) + '</body>', 1)
+              return out
+
+          # ---- 1) templates ----
+          for slug in SLUGS:
+              d = ROOT / 'templates' / slug
+              idx = d / 'index.html'
+              clean = d / 'clean.html'
+              cur = idx.read_text(encoding='utf-8')
+              if clean.exists():
+                  base = clean.read_text(encoding='utf-8')
+              elif 'noor-free-wm-css' in cur:
+                  raise SystemExit(slug + ': already watermarked but no clean.html')
+              else:
+                  base = cur
+                  clean.write_text(base, encoding='utf-8')
+                  print('wrote', clean)
+              new = watermark(base, slug)
+              idx.write_text(new, encoding='utf-8')
+              print('watermarked', idx, len(base), '->', len(new))
+
+          # ---- 2) homepage cards ----
+          home = ROOT / 'index.html'
+          s = home.read_text(encoding='utf-8')
+
+          CARD_CSS = (
+              '.badge.free{background:linear-gradient(135deg,#16a34a,#15803d);box-shadow:0 5px 14px rgba(21,128,61,.35)}'
+              '.price.free{color:#15803d}'
+              '.actions.free{flex-wrap:wrap}'
+              '.actions.free .btn{flex:1 1 42%}'
+              '.actions.free .btn.full{flex:1 1 100%}'
+          )
+          if '.badge.free' not in s:
+              assert s.count('</style>') >= 1
+              s = s.replace('</style>', CARD_CSS + '</style>', 1)
+
+          for slug in SLUGS:
+              marker = 'preview.html?t=' + slug
+              pos = s.find(marker)
+              assert pos != -1, 'card not found: ' + slug
+              a = s.rfind('<article', 0, pos)
+              b = s.find('</article>', pos) + len('</article>')
+              card = s[a:b]
+              assert card.count('</article>') == 1
+
+              if 'class="badge free"' not in card:
+                  old = '</iframe></div><div class="card-body">'
+                  assert card.count(old) == 1, slug + ' frame'
+                  card = card.replace(old, '</iframe><span class="badge free">مجاني</span></div><div class="card-body">', 1)
+
+              card2, n = re.subn(r'<span class="price">[^<]*</span>', '<span class="price free">مجاني</span>', card, count=1)
+              assert n == 1, slug + ' price'
+              card = card2
+
+              m = re.search(r'<div class="actions">.*?</div>', card)
+              assert m, slug + ' actions'
+              new_actions = ('<div class="actions free">'
+                             '<a class="btn primary" href="templates/' + slug + '/index.html" download="' + slug + '-template.html">تحميل مجاني</a>'
+                             '<a class="btn primary" href="preview.html?t=' + slug + '">معاينة</a>'
+                             '<a class="btn secondary full" href="' + PAY.format(slug=slug) + '">إزالة العلامة المائية — 10$</a>'
+                             '</div>')
+              card = card[:m.start()] + new_actions + card[m.end():]
+
+              s = s[:a] + card + s[b:]
+              print('card updated:', slug)
+
+          home.write_text(s, encoding='utf-8')
+          print('homepage written', len(s))
+
+          # remove this one-off workflow
+          wf = ROOT / '.github' / 'workflows' / 'noor-free-templates.yml'
+          if wf.exists():
+              wf.unlink()
+              print('workflow file removed from the commit')
+          PY
+      - name: Commit and push
+        run: |
+          git config user.name "aldw7596-dev"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --stat
+          git commit -m "3 قوالب مجانية بعلامة مائية: portfolio, charity, barber" || echo "nothing to commit"
+          git push origin HEAD:main

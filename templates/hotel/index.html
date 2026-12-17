@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>فندق السدرة | إقامة هادئة في قلب المدينة</title>
+<meta name="description" content="فندق السدرة: غرف وأجنحة أنيقة، حجز فوري بحساب الليالي، خدمات فندقية وقاعة مناسبات.">
+<style>
+:root{--bg:#0f1412;--card:#161d1a;--line:#2a3631;--txt:#f3f7f4;--mut:#9fb3aa;--acc:#c9a45c;--acc2:#2f8f6f;--gl:rgba(15,20,18,.86);--gw:rgba(201,164,92,.18);--sh:0 22px 50px -26px #000}
+[data-theme=light]{--bg:#f7f4ec;--card:#fff;--line:#e3dccb;--txt:#1c241f;--mut:#5f6f66;--gl:rgba(247,244,236,.9);--gw:rgba(201,164,92,.16);--sh:0 22px 50px -30px #4a3d22}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:'Noto Kufi Arabic',Tahoma,system-ui,sans-serif;line-height:1.75;overflow-x:hidden;transition:.4s}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+.w{max-width:1140px;margin:auto;padding:0 20px}
+#pg{position:fixed;top:0;inset-inline-start:0;height:3px;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));z-index:99}
+header{position:sticky;top:0;z-index:40;background:var(--gl);backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:.3s}
+header.sc{border-color:var(--line);box-shadow:var(--sh)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;position:relative}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:19px}
+.logo i{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;place-items:center;font-style:normal;animation:fl 4s infinite}
+ul.nv{display:flex;gap:20px;list-style:none;font-size:15px;color:var(--mut)}
+.ic{width:36px;height:36px;border-radius:11px;border:1px solid var(--line);display:grid;place-items:center;font-size:16px;background:var(--card)}
+#bg{display:none}
+.ct{display:inline-flex;align-items:center;background:linear-gradient(135deg,var(--acc),#e2c07c);color:#1c1506;font-weight:800;padding:9px 18px;border-radius:99px;font-size:14px}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 24px;border-radius:13px;font-weight:800;font-size:15px;border:1px solid var(--line);transition:.25s;background:var(--card)}
+.bt.s{background:linear-gradient(135deg,var(--acc),#e2c07c);color:#1c1506;border:0;box-shadow:0 14px 34px -16px var(--acc)}
+.bt.s:hover{transform:translateY(-3px)}
+.bt.g:hover{border-color:var(--acc);color:var(--acc)}
+@keyframes fl{50%{transform:translateY(-7px)}}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.88)}100%{opacity:1;transform:scale(1)}}
+@keyframes pul{50%{opacity:.4}}
+.k{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
+.k.in{opacity:1;transform:none}
+.sec{padding:54px 0;border-top:1px solid var(--line)}
+.kh{text-align:center;max-width:640px;margin:0 auto 26px}
+.kh small{color:var(--acc);font-weight:700}
+.kh h2{font-size:clamp(23px,4vw,36px);line-height:1.3;margin:4px 0 6px}
+.kh p{color:var(--mut)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.f label{font-size:13px;color:var(--mut);display:block}
+.f input,.f select,.f textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;outline:none;transition:.2s}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--acc);box-shadow:0 0 0 3px var(--gw)}
+.bad{border-color:#e5533d!important}
+.ok{display:none;margin-top:8px;color:#3fbb74;font-weight:700;font-size:14px;text-align:center}
+.ok.on{display:block;animation:pop .4s}
+.ok.err{color:#e5533d}
+footer{padding:30px 0 44px;border-top:1px solid var(--line);color:var(--mut);font-size:14px;text-align:center}
+@media(max-width:820px){ul.nv{position:absolute;top:100%;inset-inline:0;background:var(--bg);border:1px solid var(--line);border-radius:0 0 16px 16px;flex-direction:column;gap:12px;padding:16px 20px;display:none}body.open ul.nv{display:flex}#bg{display:grid}.ct{display:none}.row{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.k{opacity:1;transform:none}}
+.hero{padding:54px 0 46px;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;inset:-160px auto auto -12%;width:520px;height:520px;border-radius:50%;background:radial-gradient(closest-side,var(--gw),transparent)}
+.hg{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center}
+.kick{display:inline-flex;color:var(--acc);font-weight:700;font-size:14px;border:1px solid var(--line);background:var(--card);padding:5px 14px;border-radius:99px;margin-bottom:12px;animation:rise .7s both}
+h1{font-size:clamp(32px,5.2vw,52px);line-height:1.22;animation:rise .8s .08s both}
+h1 span{background:linear-gradient(120deg,var(--acc),#f1d8a5,var(--acc));background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:grad 4s linear infinite}
+@keyframes grad{50%{background-position:200% 50%}}
+.lead{color:var(--mut);font-size:clamp(16px,2.2vw,19px);margin:12px 0 20px;max-width:50ch;animation:rise .8s .16s both}
+.btns{display:flex;gap:10px;flex-wrap:wrap;animation:rise .8s .24s both}
+.stats{display:flex;gap:24px;flex-wrap:wrap;margin-top:22px}
+.stats b{display:block;font-size:26px;color:var(--acc);line-height:1.3}
+.stats span{color:var(--mut);font-size:13px}
+.ha{position:relative;height:360px;display:grid;place-items:center}
+.bld{width:240px;height:280px;border-radius:26px 26px 12px 12px;background:linear-gradient(160deg,#2c3a33,#131a16 65%);border:1px solid #3a4a42;display:grid;place-items:center;font-size:110px;box-shadow:0 40px 80px -30px #000,inset 0 0 70px var(--gw);animation:fl 6s ease-in-out infinite;position:relative;overflow:hidden}
+[data-theme=light] .bld{background:linear-gradient(160deg,#efe3c8,#d9c79f 65%);border-color:#d8c8a4}
+.bld:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,var(--gw));animation:pul 4s infinite}
+.cf{position:absolute;background:var(--card);border:1px solid var(--line);padding:7px 12px;border-radius:13px;font-size:13px;box-shadow:var(--sh)}
+.cf b{color:var(--acc)}
+.c1{top:10px;inset-inline-start:0;animation:fl 5s .4s infinite}
+.c2{bottom:18px;inset-inline-end:0;animation:fl 5s 1s infinite}
+.marq{overflow:hidden;border-block:1px solid var(--line);padding:9px 0;background:var(--card)}
+.marq div{display:flex;gap:34px;white-space:nowrap;width:max-content;font-weight:700;color:var(--mut);animation:marq 26s linear infinite}
+.marq b{color:var(--acc)}
+@keyframes marq{to{transform:translateX(50%)}}
+.tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:20px}
+.tab{padding:7px 17px;border-radius:99px;border:1px solid var(--line);font-size:14px;font-weight:700;color:var(--mut);background:var(--card)}
+.tab.on{background:linear-gradient(135deg,var(--acc),#e2c07c);color:#1c1506;border-color:transparent}
+.rooms{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.room{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:.3s;animation:pop .45s both}
+.room:hover{transform:translateY(-5px);border-color:var(--acc);box-shadow:var(--sh)}
+.room.hide{display:none}
+.ph{height:145px;display:grid;place-items:center;font-size:56px;background:linear-gradient(150deg,#22302a,#121916 70%);position:relative;overflow:hidden}
+[data-theme=light] .ph{background:linear-gradient(150deg,#efe6d2,#dccbaa 70%)}
+.ph:after{content:'';position:absolute;width:200px;height:200px;border-radius:50%;background:var(--gw);filter:blur(30px);animation:pul 3.5s infinite}
+.rb{padding:15px}
+.rb h3{font-size:18px}
+.rb p{color:var(--mut);font-size:14px;margin:4px 0 8px}
+.rb .pr{color:var(--acc);font-weight:800}
+.feat{display:flex;gap:8px;margin-top:5px;font-size:14px}
+.feat i{color:var(--acc);font-style:normal}
+.gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.gal figure{flex:0 0 min(280px,78%);scroll-snap-align:start;height:180px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(150deg,#233029,#121916);display:grid;place-items:center;font-size:54px;position:relative;overflow:hidden}
+[data-theme=light] .gal figure{background:linear-gradient(150deg,#efe6d2,#dccbaa)}
+.gal figcaption{position:absolute;bottom:8px;inset-inline:8px;background:var(--gl);border:1px solid var(--line);border-radius:10px;font-size:12px;text-align:center;padding:3px 8px}
+.arrow{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:18px}
+.book{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:start}
+form{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;display:grid;gap:12px}
+.calc{background:var(--bg);border:1px dashed var(--line);border-radius:14px;padding:12px;display:grid;gap:4px;font-size:14px}
+.calc div{display:flex;justify-content:space-between}
+.calc b{color:var(--acc)}
+.info{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.info h3{font-size:18px;margin-bottom:6px}
+.info p{color:var(--mut);font-size:15px;margin-bottom:4px}
+.info p b{color:var(--txt)}
+.qa{max-width:720px;margin:0 auto}
+details{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:11px 16px;margin-bottom:9px}
+summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';color:var(--acc);font-size:20px}
+details[open] summary:after{content:'−'}
+details p{color:var(--mut);font-size:14px;margin-top:5px}
+@media(max-width:860px){.hg,.book{grid-template-columns:1fr}.ha{height:290px;order:-1}.bld{width:190px;height:230px;font-size:84px}}
+</style>
+</head>
+<body id="top">
+<div id="pg"></div>
+<header><div class="w nav">
+<a class="logo" href="#top"><i>🏨</i> فندق السدرة</a>
+<ul class="nv"><li><a href="#rooms">الغرف</a></li><li><a href="#gal">المعرض</a></li><li><a href="#faq">أسئلة</a></li><li><a href="#book">الحجز</a></li></ul>
+<div style="display:flex;gap:7px;align-items:center">
+<button class="ic" data-th aria-label="تبديل الوضع">☀</button>
+<a class="ct" href="#book">احجز الآن</a>
+<button class="ic" id="bg" aria-label="القائمة">☰</button>
+</div></div></header>
+
+<div class="hero w"><div class="hg">
+<div>
+<span class="kick">✨ فندق بوتيك · إطلالة على الحديقة</span>
+<h1>إقامة <span>هادئة</span> في قلب المدينة</h1>
+<p class="lead">غرف وأجنحة أنيقة، إفطار طازج كل صباح، وفريق يهتم بأدق التفاصيل.</p>
+<div class="btns"><a class="bt s" href="#book">احجز غرفتك</a><a class="bt g" href="#rooms">تصفّح الغرف</a></div>
+<div class="stats">
+<div><b data-n="48" data-suf="+">0</b><span>غرفة وجناح</span></div>
+<div><b data-n="4.8" data-dec="1">0</b><span>تقييم النزلاء</span></div>
+<div><b data-n="24" data-suf="/7">0</b><span>خدمة استقبال</span></div>
+</div>
+</div>
+<div class="ha">
+<div class="bld" id="bld">🏨</div>
+<span class="cf c1">إفطار <b>مشمول</b></span>
+<span class="cf c2">إلغاء مجاني <b>قبل 48 ساعة</b></span>
+</div>
+</div></div>
+
+<div class="marq" aria-hidden="true"><div><span>🛏️ <b>أسرّة فندقية</b></span><span>🍳 إفطار طازج</span><span>🚗 <b>موقف خاص</b></span><span>📶 واي فاي مجاني</span><span>🛏️ <b>أسرّة فندقية</b></span><span>🍳 إفطار طازج</span><span>🚗 <b>موقف خاص</b></span><span>📶 واي فاي مجاني</span></div></div>
+
+<section class="sec" id="rooms"><div class="w">
+<div class="kh k"><small>الغرف والأجنحة</small><h2>اختر إقامتك</h2><p>الأسعار لليلة الواحدة وتشمل الإفطار والخدمات.</p></div>
+<div class="tabs">
+<button class="tab on" data-cat="all">الكل</button>
+<button class="tab" data-cat="room">غرف</button>
+<button class="tab" data-cat="suite">أجنحة</button>
+</div>
+<div class="rooms" id="rg">
+<div class="room" data-c="room" data-p="320"><div class="ph">🛏️</div><div class="rb"><h3>غرفة كلاسيك</h3><p>سرير مزدوج، إطلالة على الحديقة، حمام خاص.</p><span class="pr">320 ر.س / الليلة</span><div class="feat"><i>✓</i> 24 م²</div><div class="feat"><i>✓</i> إفطار مشمول</div></div></div>
+<div class="room" data-c="room" data-p="420"><div class="ph">🪟</div><div class="rb"><h3>غرفة ديلوكس</h3><p>سرير كينج، شرفة صغيرة، جلسة استرخاء.</p><span class="pr">420 ر.س / الليلة</span><div class="feat"><i>✓</i> 32 م²</div><div class="feat"><i>✓</i> شرفة خاصة</div></div></div>
+<div class="room" data-c="suite" data-p="680"><div class="ph">🛋️</div><div class="rb"><h3>جناح السدرة</h3><p>غرفة نوم وصالة، حمام رخامي، خدمة غرف.</p><span class="pr">680 ر.س / الليلة</span><div class="feat"><i>✓</i> 55 م²</div><div class="feat"><i>✓</i> خدمة غرف</div></div></div>
+</div>
+</div></section>
+
+<section class="sec" id="gal"><div class="w">
+<div class="kh k"><small>المعرض</small><h2>لمحة من الفندق</h2></div>
+<div style="display:flex;gap:8px;align-items:center;margin-bottom:12px;justify-content:flex-end">
+<button class="arrow" id="gPrev" aria-label="السابق">→</button>
+<button class="arrow" id="gNext" aria-label="التالي">←</button>
+</div>
+<div class="gal k" id="gal">
+<figure>🛎️<figcaption>الاستقبال</figcaption></figure>
+<figure>🛏️<figcaption>غرفة ديلوكس</figcaption></figure>
+<figure>🍳<figcaption>مطعم الإفطار</figcaption></figure>
+<figure>🌿<figcaption>الحديقة الداخلية</figcaption></figure>
+<figure>🏊<figcaption>المسبح</figcaption></figure>
+</div>
+</div></section>
+
+<section class="sec" id="faq"><div class="w">
+<div class="kh k"><small>أسئلة شائعة</small><h2>قبل أن تحجز</h2></div>
+<div class="qa k">
+<details open><summary>متى موعد تسجيل الدخول والخروج؟</summary><p>تسجيل الدخول من 2 ظهراً، والخروج حتى 12 ظهراً.</p></details>
+<details><summary>هل الإفطار مشمول؟</summary><p>نعم، إفطار بوفيه مفتوح لكل النزلاء من 6:30 حتى 10:30 صباحاً.</p></details>
+<details><summary>هل يوجد موقف سيارات؟</summary><p>نعم، موقف خاص مجاني للنزلاء مع خدمة ركن السيارة.</p></details>
+</div>
+</div></section>
+
+<section class="sec" id="book"><div class="w">
+<div class="kh k"><small>الحجز</small><h2>احسب إقامتك واحجز</h2><p>اختر الغرفة والتواريخ وسنحسب لك الإجمالي فوراً.</p></div>
+<div class="book">
+<form class="k" novalidate>
+<div class="row"><div class="f"><label>الاسم</label><input id="bn" placeholder="اسمك الكريم"></div><div class="f"><label>الجوال</label><input id="bp" placeholder="05X XXX XXXX" dir="ltr"></div></div>
+<div class="row"><div class="f"><label>الغرفة</label><select id="br"></select></div><div class="f"><label>عدد الضيوف</label><input id="bg2" type="number" min="1" max="6" value="2"></div></div>
+<div class="row"><div class="f"><label>تاريخ الوصول</label><input id="bi" type="date"></div><div class="f"><label>تاريخ المغادرة</label><input id="bo" type="date"></div></div>
+<div class="calc"><div><span>عدد الليالي</span><b id="cn">0</b></div><div><span>سعر الليلة</span><b id="cp">—</b></div><div><span>الإجمالي</span><b id="ct2">0 ر.س</b></div></div>
+<button class="bt s" type="button" id="bkBtn">تأكيد طلب الحجز</button>
+<div class="ok" id="bkOk"></div>
+</form>
+<div class="info k">
+<h3>معلومات الفندق</h3>
+<p><b>الموقع:</b> طريق الكورنيش، حي السدرة</p>
+<p><b>الهاتف:</b> 920 000 000</p>
+<p><b>الاستقبال:</b> مفتوح 24 ساعة</p>
+<h3 style="margin-top:14px">خدمات مجانية</h3>
+<p>واي فاي · موقف سيارات · إفطار · صالة رياضية</p>
+</div>
+</div>
+</div></section>
+
+<footer><div class="w">© 2026 فندق السدرة</div></footer>
+
+<script>
+(function(){var d=document,r=d.documentElement,t=d.querySelector('[data-th]');
+try{if(localStorage.getItem('noor-theme')==='light')r.setAttribute('data-theme','light');}catch(e){}
+function sy(){if(t)t.textContent=r.getAttribute('data-theme')==='light'?'☾':'☀';}sy();
+if(t)t.onclick=function(){var l=r.getAttribute('data-theme')==='light';if(l)r.removeAttribute('data-theme');else r.setAttribute('data-theme','light');try{localStorage.setItem('noor-theme',l?'':'light');}catch(e){}sy();};
+d.getElementById('bg').onclick=function(){d.body.classList.toggle('open');};
+d.querySelectorAll('ul.nv a').forEach(function(a){a.onclick=function(){d.body.classList.remove('open');};});
+var h=d.querySelector('header'),p=d.getElementById('pg');
+addEventListener('scroll',function(){var y=scrollY;h.classList.toggle('sc',y>20);if(p)p.style.width=y/((d.documentElement.scrollHeight-innerHeight)||1)*100+'%';},{passive:true});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var t=e.target;t.classList.add('in');
+if(t.hasAttribute('data-n')&&!t._c){t._c=1;var E=+t.getAttribute('data-n'),dc=+(t.getAttribute('data-dec')||0),sf=t.getAttribute('data-suf')||'',st=performance.now();
+requestAnimationFrame(function f(n){var q=Math.min(1,(n-st)/1200),k=1-Math.pow(1-q,3);t.textContent=(E*k).toFixed(dc)+sf;if(q<1)requestAnimationFrame(f);});}
+io.unobserve(t);});},{threshold:.2});
+d.querySelectorAll('.k,[data-n]').forEach(function(x){io.observe(x);});})();
+(function(){var d=document;
+d.querySelectorAll('.tab').forEach(function(t){t.onclick=function(){
+d.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on');});t.classList.add('on');
+var c=t.getAttribute('data-cat');
+d.querySelectorAll('#rg .room').forEach(function(el){var on=c==='all'||el.getAttribute('data-c')===c;el.classList.toggle('hide',!on);});
+};});
+var g=d.getElementById('gal');
+d.getElementById('gNext').onclick=function(){g.scrollBy({left:-260,behavior:'smooth'});};
+d.getElementById('gPrev').onclick=function(){g.scrollBy({left:260,behavior:'smooth'});};
+var sel=d.getElementById('br');
+d.querySelectorAll('#rg .room').forEach(function(el){var o=d.createElement('option');o.value=el.getAttribute('data-p');o.textContent=el.querySelector('h3').textContent+' — '+el.getAttribute('data-p')+' ر.س';sel.appendChild(o);});
+function days(a,b){if(!a||!b)return 0;var x=new Date(a),y=new Date(b);if(isNaN(x)||isNaN(y))return 0;return Math.round((y-x)/86400000);}
+function up(){var n=days(d.getElementById('bi').value,d.getElementById('bo').value),p=+sel.value||0;d.getElementById('cn').textContent=n>0?n:n<=0?0:0;d.getElementById('cp').textContent=p?p+' ر.س':'—';d.getElementById('ct2').textContent=(n>0?n*p:0)+' ر.س';}
+sel.onchange=up;d.getElementById('bi').onchange=up;d.getElementById('bo').onchange=up;up();
+var bl=d.getElementById('bld');
+addEventListener('mousemove',function(e){if(bl)bl.style.transform='rotateY('+(e.clientX/innerWidth-.5)*14+'deg) rotateX('+(-(e.clientY/innerHeight-.5)*10)+'deg)';});
+addEventListener('scroll',function(){if(bl)bl.style.marginTop=(Math.min(scrollY,700)*-0.05)+'px';},{passive:true});
+d.getElementById('bkBtn').onclick=function(){
+var n=d.getElementById('bn'),ph=d.getElementById('bp'),di=d.getElementById('bi'),doo=d.getElementById('bo'),g2=d.getElementById('bg2'),ok=true;
+[[n,n.value.trim().length>1],[ph,/^[0-9+\s-]{8,}$/.test(ph.value.trim())],[di,!!di.value],[doo,!!doo.value&&days(di.value,doo.value)>0],[g2,+g2.value>=1]].forEach(function(x){var b=!x[1];x[0].classList.toggle('bad',b);if(b)ok=false;});
+var o=d.getElementById('bkOk');
+if(!ok){o.className='ok on err';o.textContent='أكمل الحقول وتأكد أن تاريخ المغادرة بعد الوصول';return;}
+var nn=days(di.value,doo.value),tot=nn*(+sel.value);
+o.className='ok on';o.textContent='تم استلام طلبك يا '+n.value.trim()+' ✅ '+nn+' ليالٍ بإجمالي '+tot+' ر.س — سنؤكد عبر الواتساب';
+};})();
+</script>
+</body>
+</html>

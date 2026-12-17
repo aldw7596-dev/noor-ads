@@ -60,7 +60,7 @@ h1 span{background:linear-gradient(120deg,var(--acc),var(--acc2),var(--acc));bac
 .lead{color:var(--mut);font-size:clamp(16px,2.2vw,19px);margin:12px 0 20px;max-width:50ch;animation:rise .8s .16s both}
 .btns{display:flex;gap:10px;flex-wrap:wrap;animation:rise .8s .24s both}
 .ha{position:relative;height:350px;display:grid;place-items:center;perspective:900px}
-.bldg{width:230px;height:260px;border-radius:16px;background:linear-gradient(180deg,var(--card),var(--bg));border:1px solid var(--line);display:grid;place-items:center;font-size:86px;box-shadow:0 40px 80px -30px #000,inset 0 0 50px var(--gw);animation:fl 6s ease-in-out infinite;transition:transform .18s}
+.bldg{width:min(100%,360px);height:250px;object-fit:cover;border-radius:18px;border:1px solid var(--line);box-shadow:0 40px 80px -30px #000;animation:fl 6s ease-in-out infinite;transition:transform .18s}
 .cf{position:absolute;background:var(--card);border:1px solid var(--line);padding:7px 12px;border-radius:13px;font-size:13px;box-shadow:var(--sh)}
 .cf b{color:var(--acc)}
 .c1{top:12px;inset-inline-start:0;animation:fl 5s .4s infinite}
@@ -74,7 +74,9 @@ h1 span{background:linear-gradient(120deg,var(--acc),var(--acc2),var(--acc));bac
 .props{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
 .pr{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:.3s}
 .pr:hover{transform:translateY(-5px);border-color:var(--acc);box-shadow:var(--sh)}
-.pv{height:130px;background:linear-gradient(135deg,var(--line),var(--card));display:grid;place-items:center;font-size:54px}
+.pv{height:160px;overflow:hidden;background:linear-gradient(135deg,var(--line),var(--card))}
+.pv img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.pr:hover .pv img{transform:scale(1.06)}
 .pi{padding:15px}
 .pi h3{font-size:17px}
 .pi p{color:var(--mut);font-size:13px}
@@ -111,7 +113,7 @@ form{background:var(--card);border:1px solid var(--line);border-radius:20px;padd
 </div>
 </div>
 <div class="ha">
-<div class="bldg" id="bldg">🏙️</div>
+<img class="bldg" id="bldg" src="img/house-2.jpg" alt="فيلا معروضة">
 <span class="cf c1">شقق من <b>380 ألف</b></span>
 <span class="cf c2">فلل من <b>950 ألف</b></span>
 </div>
@@ -130,12 +132,12 @@ form{background:var(--card);border:1px solid var(--line);border-radius:20px;padd
 <div style="color:var(--mut);font-size:14px">حتى <span id="prV">2000</span> ألف ر.س</div>
 </div>
 <div class="props" id="pgrid">
-<div class="pr" data-t="apt" data-p="480"><div class="pv">🏢</div><div class="pi"><span class="tg">شقة</span><span class="tg">3 غرف</span><h3>شقة الياسمين</h3><p>حي النخيل · 140م² · دور ثالث</p><b>480 ألف ر.س</b></div></div>
-<div class="pr" data-t="villa" data-p="1200"><div class="pv">🏡</div><div class="pi"><span class="tg">فيلا</span><span class="tg">5 غرف</span><h3>فيلا الواحة</h3><p>حي الصفا · 320م² · فرص استثمار</p><b>1.2 مليون ر.س</b></div></div>
-<div class="pr" data-t="apt" data-p="390"><div class="pv">🏢</div><div class="pi"><span class="tg">شقة</span><span class="tg">غرفتان</span><h3>شقة المروج</h3><p>حي الروضة · 110م² · جديدة</p><b>390 ألف ر.س</b></div></div>
-<div class="pr" data-t="office" data-p="750"><div class="pv">🏬</div><div class="pi"><span class="tg">مكتب</span><span class="tg">تجاري</span><h3>مكتب التحرير</h3><p>شارع العليا · 200م² · جاهز</p><b>750 ألف ر.س</b></div></div>
-<div class="pr" data-t="villa" data-p="980"><div class="pv">🏠</div><div class="pi"><span class="tg">فيلا</span><span class="tg">4 غرف</span><h3>فيلا الربوة</h3><p>حي الربوة · 280م² · تشطيب فاخر</p><b>980 ألف ر.س</b></div></div>
-<div class="pr" data-t="apt" data-p="620"><div class="pv">🏙️</div><div class="pi"><span class="tg">شقة</span><span class="tg">4 غرف</span><h3>شقة الأبراج</h3><p>حي الملقا · 180م² · إطلالة</p><b>620 ألف ر.س</b></div></div>
+<div class="pr" data-t="apt" data-p="480"><div class="pv"><img src="img/house-1.jpg" alt="شقة الياسمين" loading="lazy"></div><div class="pi"><span class="tg">شقة</span><span class="tg">3 غرف</span><h3>شقة الياسمين</h3><p>حي النخيل · 140م² · دور ثالث</p><b>480 ألف ر.س</b></div></div>
+<div class="pr" data-t="villa" data-p="1200"><div class="pv"><img src="img/house-2.jpg" alt="فيلا الواحة" loading="lazy"></div><div class="pi"><span class="tg">فيلا</span><span class="tg">5 غرف</span><h3>فيلا الواحة</h3><p>حي الصفا · 320م² · فرص استثمار</p><b>1.2 مليون ر.س</b></div></div>
+<div class="pr" data-t="apt" data-p="390"><div class="pv"><img src="img/house-1.jpg" alt="شقة المروج" loading="lazy"></div><div class="pi"><span class="tg">شقة</span><span class="tg">غرفتان</span><h3>شقة المروج</h3><p>حي الروضة · 110م² · جديدة</p><b>390 ألف ر.س</b></div></div>
+<div class="pr" data-t="office" data-p="750"><div class="pv"><img src="img/house-2.jpg" alt="مكتب التحرير" loading="lazy"></div><div class="pi"><span class="tg">مكتب</span><span class="tg">تجاري</span><h3>مكتب التحرير</h3><p>شارع العليا · 200م² · جاهز</p><b>750 ألف ر.س</b></div></div>
+<div class="pr" data-t="villa" data-p="980"><div class="pv"><img src="img/house-3.jpg" alt="فيلا الربوة" loading="lazy"></div><div class="pi"><span class="tg">فيلا</span><span class="tg">4 غرف</span><h3>فيلا الربوة</h3><p>حي الربوة · 280م² · تشطيب فاخر</p><b>980 ألف ر.س</b></div></div>
+<div class="pr" data-t="apt" data-p="620"><div class="pv"><img src="img/house-1.jpg" alt="شقة الأبراج" loading="lazy"></div><div class="pi"><span class="tg">شقة</span><span class="tg">4 غرف</span><h3>شقة الأبراج</h3><p>حي الملقا · 180م² · إطلالة</p><b>620 ألف ر.س</b></div></div>
 </div>
 <div class="kh" style="margin:20px auto 0"><p id="cnt"></p></div>
 </div></section>

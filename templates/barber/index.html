@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>باربر رويال | حلاقة عصرية بلمسة كلاسيكية</title>
+<meta name="description" content="باربر رويال: قص شعر وحلاقة ذقن وعناية بالوجه بحجز مسبق، فريق محترف وأجواء كلاسيكية.">
+<style>
+:root{--bg:#0b0b0d;--panel:#15151a;--line:#2a2a33;--txt:#f3eee5;--mut:#9d968a;--gold:#d4a24c;--gold2:#f3cc7c}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:'Noto Kufi Arabic','Segoe UI',Tahoma,system-ui,sans-serif;line-height:1.8;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:auto;padding:0 20px}
+header{position:sticky;top:0;z-index:50;background:rgba(11,11,13,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;position:relative;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:.4px}
+.logo i{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#241704;font-style:normal;font-size:19px}
+.nav ul{display:flex;gap:22px;list-style:none;font-size:15px;color:var(--mut);font-weight:600}
+.nav ul a:hover{color:var(--gold)}
+.cta{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#241704;padding:10px 22px;border-radius:999px;font-weight:800;font-size:14px}
+.cta:hover{filter:brightness(1.08)}
+#mt{display:none}.burger{display:none;font-size:24px;cursor:pointer;color:var(--gold)}
+.hero{padding:64px 0 48px;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;inset-inline-start:-10%;top:-220px;width:600px;height:600px;border-radius:50%;background:radial-gradient(closest-side,rgba(212,162,76,.18),transparent)}
+.hg{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center;position:relative}
+.kick{display:inline-block;color:var(--gold);border:1px solid #3a2f1c;background:#19150e;padding:5px 14px;border-radius:99px;font-size:13px;font-weight:700;margin-bottom:16px}
+h1{font-size:clamp(32px,5vw,54px);line-height:1.25;font-weight:800;letter-spacing:-.5px}
+h1 span{color:var(--gold)}
+.lead{color:var(--mut);font-size:clamp(15px,2vw,18px);margin:16px 0 26px;max-width:44ch}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{padding:13px 26px;border-radius:14px;font-weight:800;font-size:15px;transition:.2s;display:inline-block}
+.btn.solid{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#241704;box-shadow:0 14px 30px -14px rgba(212,162,76,.8)}
+.btn.solid:hover{transform:translateY(-2px)}
+.btn.ghost{border:1px solid #3a3223;color:var(--txt)}
+.btn.ghost:hover{border-color:var(--gold);color:var(--gold)}
+.hero-card{position:relative;background:linear-gradient(160deg,#1c1812,#0f0d0a);border:1px solid #3a2f1c;border-radius:26px;padding:28px;text-align:center;box-shadow:0 34px 70px -36px rgba(0,0,0,.9);overflow:hidden}
+.hero-card:before{content:'';position:absolute;inset-inline:0;top:0;height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.hero-card .big{font-size:72px;line-height:1}
+.hero-card .stripe{display:flex;justify-content:center;gap:8px;margin:10px 0 14px}
+.hero-card .stripe i{width:10px;height:10px;border-radius:50%;background:var(--gold);opacity:.7;font-style:normal}
+.hero-card h2{font-size:24px}
+.hero-card p{color:var(--mut);font-size:14px;margin-top:4px}
+.hero-card .price{display:inline-block;margin-top:12px;border:1px dashed #4a3a22;border-radius:14px;padding:8px 18px;color:var(--gold2);font-weight:800}
+.chips{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.chips span{background:#14110c;border:1px solid #332918;border-radius:12px;padding:6px 12px;font-size:13px;color:var(--mut)}
+.chips b{color:var(--gold)}
+.sec{padding:58px 0}
+.sec-head{text-align:center;margin-bottom:30px}
+.sec-head small{color:var(--gold);font-weight:800;letter-spacing:1px;font-size:13px}
+.sec-head h2{font-size:clamp(26px,4vw,38px);margin-top:4px}
+.sv{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.svc{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;align-items:center;gap:14px;transition:.2s}
+.svc:hover{border-color:#4a3a22;transform:translateY(-4px)}
+.svc i{width:48px;height:48px;border-radius:14px;background:#1e1810;display:grid;place-items:center;font-style:normal;font-size:22px}
+.svc .t{flex:1}
+.svc h3{font-size:17px}
+.svc span{color:var(--mut);font-size:13px}
+.svc .p{color:var(--gold2);font-weight:800;font-size:18px;white-space:nowrap}
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.barb{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px;text-align:center}
+.barb .av{width:76px;height:76px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;font-weight:800;font-size:26px;color:#241704;background:linear-gradient(135deg,var(--gold2),var(--gold))}
+.barb h3{font-size:18px}
+.barb span{color:var(--gold);font-size:13px;font-weight:700}
+.barb p{color:var(--mut);font-size:13px;margin-top:6px}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.tile{height:150px;border-radius:18px;display:grid;place-items:center;font-size:44px;border:1px solid var(--line);transition:.25s}
+.tile:hover{transform:scale(1.03)}
+.g1{background:linear-gradient(160deg,#2c2416,#15110b)}
+.g2{background:linear-gradient(160deg,#1f2229,#101216)}
+.g3{background:linear-gradient(160deg,#291d1d,#140e0e)}
+.g4{background:linear-gradient(160deg,#16241f,#0d1411)}
+.g5{background:linear-gradient(160deg,#24192b,#120d16)}
+.g6{background:linear-gradient(160deg,#2b2614,#15120a)}
+.loyal{background:linear-gradient(135deg,#1c1812,#0f0d0a);border:1px solid #3a2f1c;border-radius:22px;padding:26px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin:0 0 10px}
+.loyal h3{font-size:22px;color:var(--gold2)}
+.loyal p{color:var(--mut);font-size:14px}
+.dots{display:flex;gap:8px}
+.dots i{width:26px;height:26px;border-radius:50%;border:2px solid #4a3a22;display:grid;place-items:center;font-size:13px;font-style:normal;color:var(--gold)}
+.dots i.on{background:var(--gold);color:#241704;border-color:var(--gold)}
+.bk{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
+.bk h2{font-size:clamp(26px,3.6vw,36px)}
+.bk p{color:var(--mut);margin-top:10px}
+form{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:24px;display:grid;gap:12px}
+label{font-size:13px;color:var(--mut);display:block;margin-bottom:5px}
+input,select,textarea{width:100%;background:#0e0e12;border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-family:inherit;font-size:15px;color:var(--txt);outline:0}
+input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+form button{border:0;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#241704;padding:13px;border-radius:12px;font-weight:800;font-size:16px;cursor:pointer}
+.msg{display:none;text-align:center;color:#8fe3a1;font-size:14px}
+footer{padding:34px 0 50px;text-align:center;color:var(--mut);font-size:14px;border-top:1px solid var(--line);margin-top:20px}
+@media(max-width:880px){.hg,.bk{grid-template-columns:1fr}.team,.gal{grid-template-columns:repeat(2,1fr)}.nav ul{position:absolute;top:100%;inset-inline:0;background:var(--panel);border-bottom:1px solid var(--line);flex-direction:column;gap:0;padding:10px 20px;display:none}.nav ul li{padding:8px 0}.burger{display:block}#mt:checked~ul{display:flex}}
+@media(max-width:520px){.team,.gal{grid-template-columns:1fr 1fr}.tile{height:120px}.row2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap nav">
+  <a class="logo" href="#top"><i>💈</i> باربر رويال</a>
+  <input type="checkbox" id="mt">
+  <label class="burger" for="mt">☰</label>
+  <ul><li><a href="#services">الخدمات</a></li><li><a href="#team">الفريق</a></li><li><a href="#gal">أعمالنا</a></li></ul>
+  <a class="cta" href="#book">احجز كرسيك</a>
+ </div>
+</header>
+
+<section class="hero" id="top">
+ <div class="wrap hg">
+  <div>
+   <span class="kick">✦ حلاقة عصرية بلمسة كلاسيكية</span>
+   <h1>قصّتك تستحق <span>العناية</span></h1>
+   <p class="lead">قصات مدروسة، حلاقة ذقن بالموس، وعناية كاملة بالوجه في دخول واحد. حجز مسبق بدون انتظار.</p>
+   <div class="btns"><a class="btn solid" href="#book">احجز موعدك</a><a class="btn ghost" href="#services">شوف الأسعار</a></div>
+   <div class="chips"><span>مفتوح يومياً <b>10 ص - 12 م</b></span><span>حجز <b>بدون انتظار</b></span></div>
+  </div>
+  <div class="hero-card" aria-hidden="true">
+   <div class="big">💈</div>
+   <div class="stripe"><i></i><i></i><i></i><i></i><i></i></div>
+   <h2>قص + حلاقة ذقن</h2>
+   <p>الباقة الأكثر طلباً · 45 دقيقة</p>
+   <div class="price">55 ر.س</div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="services">
+ <div class="wrap">
+  <div class="sec-head"><small>الخدمات والأسعار</small><h2>كل شيء واضح من البداية</h2></div>
+  <div class="sv">
+   <div class="svc"><i>✂️</i><div class="t"><h3>قص شعر</h3><span>قصّة عملية مع تشطيب</span></div><span class="p">40</span></div>
+   <div class="svc"><i>🧔</i><div class="t"><h3>حلاقة ذقن</h3><span>موس ولاين محدد</span></div><span class="p">25</span></div>
+   <div class="svc"><i>💈</i><div class="t"><h3>قص + ذقن</h3><span>الباقة المتكاملة</span></div><span class="p">55</span></div>
+   <div class="svc"><i>🪒</i><div class="t"><h3>تشذيب حواجب</h3><span>تنظيم وتشطيب</span></div><span class="p">15</span></div>
+   <div class="svc"><i>🧖</i><div class="t"><h3>ماسك وجه</h3><span>تنظيف وترطيب</span></div><span class="p">35</span></div>
+   <div class="svc"><i>🎨</i><div class="t"><h3>صبغة شعر</h3><span>لون يدوم</span></div><span class="p">80</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="team">
+ <div class="wrap">
+  <div class="sec-head"><small>الفريق</small><h2>أيدٍ تعرف شغلها</h2></div>
+  <div class="team">
+   <div class="barb"><div class="av">ع</div><h3>عمر</h3><span>باربر أول · 10 سنوات</span><p>متخصص في القصات الحديثة والتفاصيل الدقيقة</p></div>
+   <div class="barb"><div class="av">ي</div><h3>يوسف</h3><span>باربر · 6 سنوات</span><p>خفيف اليد في الحلاقة الكلاسيكية بالموس</p></div>
+   <div class="barb"><div class="av">ط</div><h3>طارق</h3><span>باربر · 8 سنوات</span><p>قصات الأطفال والعناية الكاملة بالوجه</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="gal">
+ <div class="wrap">
+  <div class="sec-head"><small>أعمالنا</small><h2>لمحات من داخل الصالون</h2></div>
+  <div class="gal">
+   <div class="tile g1">✂️</div><div class="tile g2">💈</div><div class="tile g3">🧔</div>
+   <div class="tile g4">🪒</div><div class="tile g5">🧖</div><div class="tile g6">💈</div>
+  </div>
+ </div>
+</section>
+
+<section class="sec">
+ <div class="wrap">
+  <div class="loyal"><div><h3>بطاقة الولاء</h3><p>عشرة حلاقات كاملة، والحادية عشرة علينا.</p></div><div class="dots"><i class="on">1</i><i class="on">2</i><i class="on">3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>10</i></div></div>
+ </div>
+</section>
+
+<section class="sec" id="book">
+ <div class="wrap bk">
+  <div><span class="kick">حجز موعد</span><h2>احبس كرسيك قبل ما يجي غيرك</h2><p>اختر الخدمة والوقت المناسب ونتأكد لك الحجز خلال دقائق.</p><p style="margin-top:14px">أو اتصل مباشرة:<br><b>050 000 0000</b></p></div>
+  <form><div class="row2"><div><label>الاسم</label><input required placeholder="اسمك"></div><div><label>الجوال</label><input required dir="ltr" placeholder="05X XXX XXXX"></div></div><div class="row2"><div><label>الخدمة</label><select><option>قص شعر</option><option>حلاقة ذقن</option><option>قص + ذقن</option><option>تشذيب حواجب</option><option>ماسك وجه</option><option>صبغة شعر</option></select></div><div><label>الوقت المناسب</label><input type="time" required></div></div><div><label>مع من تحب الموعد؟</label><select><option>أي باربر متاح</option><option>عمر</option><option>يوسف</option><option>طارق</option></select></div><button type="submit">تأكيد الحجز</button><div class="msg">تم استلام طلب الحجز، سنؤكد لك الموعد عبر رسالة.</div></form>
+ </div>
+</section>
+
+<footer><div class="wrap"><b>باربر رويال</b> · حلاقة عصرية بلمسة كلاسيكية</div></footer>
+<script>
+document.querySelector('form').addEventListener('submit',function(e){e.preventDefault();this.querySelector('.msg').style.display='block';this.reset();});
+</script>
+</body>
+</html>

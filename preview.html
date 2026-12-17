@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>معاينة القالب | قوالبك المستقبلية</title>
+<meta name="robots" content="noindex">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:#0d0f14;color:#eef2f8;font-family:'Noto Kufi Arabic','Segoe UI',Tahoma,system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.bar{position:fixed;top:0;inset-inline:0;height:52px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 14px;background:rgba(13,15,20,.94);backdrop-filter:blur(10px);border-bottom:1px solid #222a38;z-index:10}
+.bar a.back{color:#cfd8ea;text-decoration:none;font-weight:700;font-size:14px;border:1px solid #2a3448;border-radius:999px;padding:6px 14px;white-space:nowrap}
+.bar a.back:hover{border-color:#3d8bff;color:#fff}
+.bar b{font-size:15px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar .lock{font-size:12px;color:#8fa2be;white-space:nowrap}
+.stage{position:fixed;top:52px;inset-inline:0;bottom:0;overflow:hidden;background:#fff}
+#frame{width:100%;height:100%;border:0;display:block;background:#fff}
+.shield{position:absolute;inset:0;z-index:3;background:transparent;touch-action:none;cursor:default;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.hint{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);background:rgba(13,15,20,.86);border:1px solid #2b3547;color:#dfe6f5;font-size:13px;padding:8px 16px;border-radius:99px;z-index:4;transition:opacity .7s;pointer-events:none;white-space:nowrap}
+.hint.hide{opacity:0}
+.invalid{position:fixed;inset:52px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:20px;background:#0d0f14;z-index:5}
+.invalid[hidden]{display:none}
+.invalid h1{font-size:22px}
+.invalid p{color:#8fa2be;font-size:15px}
+.invalid a{color:#fff;background:#2f6fed;border-radius:12px;padding:10px 22px;font-weight:800;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="bar">
+  <a class="back" href="index.html">→ كل القوالب</a>
+  <b id="name">معاينة</b>
+  <span class="lock">🔒 معاينة محمية</span>
+</div>
+<div class="stage" id="stage">
+  <iframe id="frame" title="معاينة القالب" sandbox="allow-scripts allow-same-origin" tabindex="-1"></iframe>
+  <div class="shield" id="shield"></div>
+  <div class="hint" id="hint">اسحب للتمرير · المعاينة للقراءة فقط</div>
+</div>
+<div class="invalid" id="invalid" hidden>
+  <h1>القالب غير موجود</h1>
+  <p>تأكد من الرابط أو اختر قالباً من صفحة القوالب.</p>
+  <a href="index.html">ارجع إلى القوالب</a>
+</div>
+<script>
+(function(){
+var SLUGS=['academy','cars','travel','clinic','barber','events','consulting','app','construction','delivery','restaurant','coffee','dental','realestate','law','salon','gym','portfolio','electronics','charity'];
+var q=new URLSearchParams(location.search);
+var slug=q.get('t')||'';
+var frame=document.getElementById('frame');
+var name=document.getElementById('name');
+var stage=document.getElementById('stage');
+var inv=document.getElementById('invalid');
+if(SLUGS.indexOf(slug)<0){stage.style.display='none';inv.hidden=false;return;}
+function stop(e){e.preventDefault();return false;}
+document.addEventListener('contextmenu',stop);
+document.addEventListener('selectstart',stop);
+document.addEventListener('dragstart',stop);
+document.addEventListener('keydown',function(e){
+  var k=(e.key||'').toLowerCase();
+  if((e.ctrlKey||e.metaKey)&&(k==='s'||k==='u'||k==='p')){e.preventDefault();e.stopPropagation();return false;}
+  if(k==='arrowdown'||k==='pagedown'){go(160);e.preventDefault();}
+  if(k==='arrowup'||k==='pageup'){go(-160);e.preventDefault();}
+});
+function go(d){try{frame.contentWindow.scrollBy(0,d);}catch(err){}}
+frame.addEventListener('load',function(){
+  var doc=null;
+  try{doc=frame.contentDocument;}catch(err){}
+  if(!doc||!doc.documentElement)return;
+  try{
+    doc.documentElement.style.scrollBehavior='auto';
+    var t=(doc.title||'').split('|')[0].trim();
+    if(t)name.textContent=t;
+    var st=doc.createElement('style');
+    st.textContent='*{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important}img,a{-webkit-user-drag:none!important}';
+    doc.head.appendChild(st);
+    doc.addEventListener('contextmenu',stop);
+    doc.addEventListener('selectstart',stop);
+    doc.addEventListener('dragstart',stop);
+    doc.addEventListener('click',function(e){
+      var a=e.target&&e.target.closest?e.target.closest('a'):null;
+      if(a){var h=a.getAttribute('href')||'';if(h.charAt(0)!=='#')e.preventDefault();}
+    },true);
+    doc.addEventListener('submit',stop,true);
+  }catch(err){}
+});
+frame.src='templates/'+slug+'/index.html';
+var shield=document.getElementById('shield'),last=null;
+shield.addEventListener('touchstart',function(e){last=e.touches[0].clientY;},{passive:true});
+shield.addEventListener('touchmove',function(e){
+  if(last===null)return;
+  var y=e.touches[0].clientY;
+  go(last-y);last=y;e.preventDefault();
+},{passive:false});
+shield.addEventListener('touchend',function(){last=null;});
+shield.addEventListener('wheel',function(e){e.preventDefault();go(e.deltaY);},{passive:false});
+var down=false,sy=0;
+shield.addEventListener('mousedown',function(e){down=true;sy=e.clientY;e.preventDefault();});
+window.addEventListener('mousemove',function(e){if(!down)return;go(sy-e.clientY);sy=e.clientY;});
+window.addEventListener('mouseup',function(){down=false;});
+var hint=document.getElementById('hint');
+setTimeout(function(){hint.classList.add('hide');},4500);
+})();
+</script>
+</body>
+</html>

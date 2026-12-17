@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عيادة الشفاء | رعاية طبية شاملة لكل العائلة</title>
+<meta name="description" content="عيادة الشفاء: طب عام وطب أطفال وباطنية ومختبر تحاليل، أطباء بخبرة وحجز موعد بسهولة.">
+<style>
+:root{--tl:#0f766e;--tl2:#2bb3a3;--mint:#e9f7f5;--bg:#f3faf9;--card:#fff;--ink:#0f2a28;--mut:#5b7a77;--line:#dcecea;--red:#e05a4f}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'Noto Kufi Arabic','Segoe UI',Tahoma,system-ui,sans-serif;line-height:1.8;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1140px;margin:auto;padding:0 20px}
+.topbar{background:var(--tl);color:#dff5f2;font-size:13px;padding:7px 0}
+.topbar .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.topbar b{color:#fff}
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;position:relative;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--tl)}
+.logo i{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--tl2),var(--tl));color:#fff;font-style:normal;font-size:19px}
+.nav ul{display:flex;gap:24px;list-style:none;font-size:15px;color:var(--mut);font-weight:600}
+.nav ul a:hover{color:var(--tl)}
+.cta{background:var(--tl);color:#fff;padding:10px 22px;border-radius:999px;font-weight:800;font-size:14px;transition:.2s;box-shadow:0 12px 24px -14px rgba(15,118,110,.8)}
+.cta:hover{transform:translateY(-2px)}
+#mt{display:none}.burger{display:none;font-size:24px;cursor:pointer}
+.hero{padding:56px 0 46px;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;inset-inline-start:-15%;top:-200px;width:600px;height:600px;border-radius:50%;background:radial-gradient(closest-side,rgba(43,179,163,.18),transparent)}
+.hero:after{content:'';position:absolute;inset-inline-end:-10%;bottom:-260px;width:520px;height:520px;border-radius:50%;background:radial-gradient(closest-side,rgba(15,118,110,.12),transparent)}
+.hg{display:grid;grid-template-columns:1.05fr .95fr;gap:38px;align-items:center;position:relative}
+.kick{display:inline-block;color:var(--tl);background:var(--mint);border:1px solid #c7e9e4;padding:5px 14px;border-radius:99px;font-size:13px;font-weight:700;margin-bottom:16px}
+h1{font-size:clamp(32px,5vw,54px);line-height:1.26;font-weight:800;letter-spacing:-.5px}
+h1 span{color:var(--tl2)}
+.lead{color:var(--mut);font-size:clamp(15px,2vw,18px);margin:16px 0 26px;max-width:46ch}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{padding:13px 26px;border-radius:14px;font-weight:800;font-size:15px;transition:.2s;display:inline-block}
+.btn.solid{background:linear-gradient(135deg,var(--tl2),var(--tl));color:#fff;box-shadow:0 14px 30px -16px rgba(15,118,110,.9)}
+.btn.solid:hover{transform:translateY(-2px)}
+.btn.ghost{border:1px solid #c7e0dd;background:#fff;color:var(--tl)}
+.btn.ghost:hover{border-color:var(--tl2)}
+.stats{display:flex;gap:28px;margin-top:30px;flex-wrap:wrap}
+.stats b{display:block;font-size:24px;color:var(--tl)}
+.stats span{font-size:13px;color:var(--mut)}
+.appt{background:#fff;border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:0 30px 60px -36px rgba(15,118,110,.55);position:relative}
+.appt .head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.appt .pulse{width:12px;height:12px;border-radius:50%;background:var(--red);box-shadow:0 0 0 5px rgba(224,90,79,.18);animation:beat 1.6s infinite}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+.appt .head b{font-size:16px}
+.appt .head span{margin-inline-start:auto;font-size:12px;color:var(--mut)}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.slot{border:1px solid var(--line);border-radius:12px;text-align:center;padding:9px 4px;font-size:13px;font-weight:700;color:var(--tl);background:#f8fcfb}
+.slot.on{background:var(--tl);color:#fff;border-color:var(--tl)}
+.appt .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.appt .row2 div{background:var(--mint);border-radius:12px;padding:10px 12px;font-size:12px;color:var(--mut)}
+.appt .row2 b{display:block;color:var(--ink);font-size:15px}
+.appt .line{margin-top:14px;height:44px;border-radius:12px;background:linear-gradient(90deg,rgba(43,179,163,.14),rgba(43,179,163,.04));display:flex;align-items:center;justify-content:center;color:var(--tl);font-weight:800;font-size:14px}
+.sec{padding:60px 0}
+.sec-head{text-align:center;margin-bottom:32px}
+.sec-head small{color:var(--tl2);font-weight:800;letter-spacing:1px;font-size:13px}
+.sec-head h2{font-size:clamp(26px,4vw,38px);margin-top:4px}
+.sec-head p{color:var(--mut);max-width:56ch;margin:10px auto 0}
+.sv{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+.svc{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;transition:.25s;display:flex;flex-direction:column;gap:8px}
+.svc:hover{transform:translateY(-5px);border-color:#b9e2db;box-shadow:0 22px 44px -30px rgba(15,118,110,.5)}
+.svc i{width:48px;height:48px;border-radius:14px;background:var(--mint);display:grid;place-items:center;font-style:normal;font-size:23px}
+.svc h3{font-size:19px}
+.svc p{color:var(--mut);font-size:14px;flex:1}
+.svc .p{color:var(--tl);font-weight:800;font-size:15px}
+.docs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.doc{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;text-align:center}
+.doc .av{width:72px;height:72px;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;font-weight:800;font-size:24px;color:#fff;background:linear-gradient(135deg,var(--tl2),var(--tl))}
+.doc h3{font-size:18px}
+.doc span{color:var(--tl2);font-size:13px;font-weight:700}
+.doc p{color:var(--mut);font-size:13px;margin-top:8px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.step{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;position:relative}
+.step b{display:block;font-size:28px;color:var(--tl2);margin-bottom:4px}
+.step h3{font-size:17px;margin-bottom:4px}
+.step p{color:var(--mut);font-size:14px}
+.bk{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+.bk h2{font-size:clamp(26px,3.6vw,36px)}
+.bk p{color:var(--mut);margin-top:10px}
+.info-box{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;margin-top:16px}
+.info-box h3{font-size:16px;margin-bottom:8px;color:var(--tl)}
+.info-box p{font-size:14px;margin:0 0 6px}
+form{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px;display:grid;gap:12px;box-shadow:0 22px 46px -32px rgba(15,118,110,.5)}
+label{font-size:13px;color:var(--mut);display:block;margin-bottom:5px}
+input,select,textarea{width:100%;border:1px solid var(--line);background:#f8fcfb;border-radius:12px;padding:11px 14px;font-family:inherit;font-size:15px;outline:0;color:var(--ink)}
+input:focus,select:focus,textarea:focus{border-color:var(--tl2)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+form button{border:0;background:linear-gradient(135deg,var(--tl2),var(--tl));color:#fff;padding:13px;border-radius:12px;font-weight:800;font-size:16px;cursor:pointer}
+.msg{display:none;text-align:center;color:#0f7a4d;font-size:14px}
+footer{padding:34px 0 50px;text-align:center;color:var(--mut);font-size:14px;border-top:1px solid var(--line);margin-top:20px}
+@media(max-width:900px){.hg,.bk{grid-template-columns:1fr}.docs,.steps{grid-template-columns:1fr}.nav ul{position:absolute;top:100%;inset-inline:0;background:#fff;border-bottom:1px solid var(--line);flex-direction:column;gap:0;padding:10px 20px;display:none}.nav ul li{padding:8px 0}.burger{display:block}#mt:checked~ul{display:flex}}
+@media(max-width:520px){.row2{grid-template-columns:1fr}.slots{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span>السبت - الخميس: 9 صباحاً - 10 مساءً</span><span>للحجز والاستفسار: <b>050 000 0000</b></span></div></div>
+<header>
+ <div class="wrap nav">
+  <a class="logo" href="#top"><i>✚</i> عيادة الشفاء</a>
+  <input type="checkbox" id="mt">
+  <label class="burger" for="mt">☰</label>
+  <ul><li><a href="#services">الخدمات</a></li><li><a href="#doctors">الأطباء</a></li><li><a href="#steps">كيف تحجز</a></li><li><a href="#book">المواعيد</a></li></ul>
+  <a class="cta" href="#book">احجز موعدك</a>
+ </div>
+</header>
+
+<section class="hero" id="top">
+ <div class="wrap hg">
+  <div>
+   <span class="kick">✦ رعاية طبية شاملة لكل العائلة</span>
+   <h1>صحتك <span>أولويتنا</span> في كل زيارة</h1>
+   <p class="lead">عيادة متكاملة تجمع الطب العام وطب الأطفال والباطنية والمختبر في مكان واحد، بمواعيد دقيقة وأطباء بخبرة طويلة.</p>
+   <div class="btns"><a class="btn solid" href="#book">احجز موعدك الآن</a><a class="btn ghost" href="#services">تعرف على الخدمات</a></div>
+   <div class="stats"><div><b>25+</b><span>طبيب واستشاري</span></div><div><b>6</b><span>عيادات تخصصية</span></div><div><b>4.9</b><span>تقييم المرضى</span></div></div>
+  </div>
+  <div class="appt" aria-hidden="true">
+   <div class="head"><span class="pulse"></span><b>مواعيد متاحة اليوم</b><span>تحديث لحظي</span></div>
+   <div class="slots"><span class="slot">9:00 ص</span><span class="slot">10:30 ص</span><span class="slot on">11:45 ص</span><span class="slot">1:15 م</span><span class="slot">4:30 م</span><span class="slot">6:00 م</span></div>
+   <div class="row2"><div>الطبيب<b>د. سارة الحربي</b></div><div>التخصص<b>طب عام</b></div></div>
+   <div class="line">متاح الآن · احجز بضغطة</div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="services">
+ <div class="wrap">
+  <div class="sec-head"><small>الخدمات</small><h2>كل ما تحتاجه تحت سقف واحد</h2><p>من الاستشارة الأولى إلى المتابعة الدورية، بفريق واحد يعرف ملفك الطبي.</p></div>
+  <div class="sv">
+   <div class="svc"><i>🩺</i><h3>الطب العام</h3><p>تشخيص وعلاج الحالات اليومية، وفحوصات دورية شاملة.</p><span class="p">من 80 ر.س</span></div>
+   <div class="svc"><i>🧒</i><h3>طب الأطفال</h3><p>متابعة نمو الطفل، التطعيمات، وعلاج العدوى الشائعة.</p><span class="p">من 100 ر.س</span></div>
+   <div class="svc"><i>🫀</i><h3>الباطنية</h3><p>أمراض القلب والضغط والسكري ومتابعة الحالات المزمنة.</p><span class="p">من 120 ر.س</span></div>
+   <div class="svc"><i>🧪</i><h3>المختبر</h3><p>تحاليل دم ووظائف حيوية بنتائج خلال ساعات.</p><span class="p">من 45 ر.س</span></div>
+   <div class="svc"><i>💉</i><h3>التطعيمات</h3><p>تطعيمات الأطفال والبالغين ولقاحات السفر.</p><span class="p">من 60 ر.س</span></div>
+   <div class="svc"><i>📋</i><h3>متابعة مزمنة</h3><p>برنامج متابعة دورية مع تذكير بالمواعيد والتحاليل.</p><span class="p">من 90 ر.س</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="doctors">
+ <div class="wrap">
+  <div class="sec-head"><small>الفريق الطبي</small><h2>أطباء تثق بصحتك معهم</h2></div>
+  <div class="docs">
+   <div class="doc"><div class="av">س</div><h3>د. سارة الحربي</h3><span>طب عام · 12 سنة خبرة</span><p>متابعة الحالات اليومية والفحوصات الدورية</p></div>
+   <div class="doc"><div class="av">خ</div><h3>د. خالد النعيمي</h3><span>طب أطفال · 9 سنوات خبرة</span><p>متابعة النمو والتطعيمات وعلاج عدوى الطفولة</p></div>
+   <div class="doc"><div class="av">م</div><h3>د. منى عادل</h3><span>باطنية · 15 سنة خبرة</span><p>أمراض القلب والضغط ومتابعة الأمراض المزمنة</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="steps">
+ <div class="wrap">
+  <div class="sec-head"><small>خطوات بسيطة</small><h2>زيارتك بدون انتظار</h2></div>
+  <div class="steps">
+   <div class="step"><b>1</b><h3>احجز موعدك</h3><p>اختر الخدمة والتاريخ المناسب، ونؤكد الموعد عبر رسالة.</p></div>
+   <div class="step"><b>2</b><h3>استقبل التأكيد</h3><p>نرسل لك تفاصيل الموعد واسم الطبيب قبل الزيارة.</p></div>
+   <div class="step"><b>3</b><h3>زُرنا في وقتك</h3><p>استقبال مباشر ووقت انتظار قصير، ثم خطة علاج واضحة.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="book">
+ <div class="wrap bk">
+  <div><span class="kick">احجز موعد</span><h2>موعدك يبعد خطوتين</h2><p>املأ النموذج ونتأكد من الموعد خلال دقائق. للحالات الطارئة اتصل بنا مباشرة.</p>
+   <div class="info-box"><h3>ساعات العمل</h3><p>السبت - الخميس: 9:00 صباحاً - 10:00 مساءً</p><p>الجمعة: 4:00 مساءً - 10:00 مساءً</p></div>
+   <div class="info-box"><h3>الموقع</h3><p>شارع التحلية، حي العليا، الرياض</p></div>
+  </div>
+  <form><div class="row2"><div><label>الاسم</label><input required placeholder="اسم المريض"></div><div><label>الجوال</label><input required dir="ltr" placeholder="05X XXX XXXX"></div></div><div class="row2"><div><label>الخدمة</label><select><option>طب عام</option><option>طب أطفال</option><option>باطنية</option><option>مختبر تحاليل</option><option>تطعيمات</option><option>متابعة مزمنة</option></select></div><div><label>التاريخ</label><input type="date" required></div></div><div><label>ملاحظة (اختياري)</label><textarea rows="2" placeholder="الأعراض أو وقت مفضل للزيارة"></textarea></div><button type="submit">اطلب الموعد</button><div class="msg">تم استلام طلب الموعد، سنؤكد لك عبر رسالة.</div></form>
+ </div>
+</section>
+
+<footer><div class="wrap"><b>عيادة الشفاء</b> · رعاية طبية شاملة لكل العائلة</div></footer>
+<script>
+document.querySelector('form').addEventListener('submit',function(e){e.preventDefault();this.querySelector('.msg').style.display='block';this.reset();});
+</script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>معرض الواحة للسيارات | سيارات مفحوصة بضمان</title>
+<meta name="description" content="معرض الواحة للسيارات: سيارات مستعملة وجديدة مفحوصة 200 نقطة، ضمان ستة أشهر، وتمويل بالتقسيط.">
+<style>
+:root{--bg:#0b0e13;--panel:#131922;--panel2:#1a2230;--line:#263142;--txt:#eef3fa;--mut:#8e9bb0;--acc:#3d8bff;--acc2:#63e2ff;--gold:#ffb84d}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:'Noto Kufi Arabic','Segoe UI',Tahoma,system-ui,sans-serif;line-height:1.8;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1140px;margin:auto;padding:0 20px}
+header{position:sticky;top:0;z-index:50;background:rgba(11,14,19,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;position:relative;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px}
+.logo i{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#06101f;font-style:normal;font-size:19px;box-shadow:0 10px 24px -10px rgba(61,139,255,.8)}
+.nav ul{display:flex;gap:24px;list-style:none;font-size:15px;color:var(--mut);font-weight:600}
+.nav ul a:hover{color:var(--acc2)}
+.cta{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#06101f;padding:10px 22px;border-radius:999px;font-weight:800;font-size:14px;transition:.2s}
+.cta:hover{transform:translateY(-2px)}
+#mt{display:none}.burger{display:none;font-size:24px;cursor:pointer}
+.hero{padding:60px 0 40px;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;inset-inline-start:-10%;top:-200px;width:600px;height:600px;border-radius:50%;background:radial-gradient(closest-side,rgba(61,139,255,.22),transparent)}
+.hero:after{content:'';position:absolute;inset-inline-end:-10%;bottom:-260px;width:560px;height:560px;border-radius:50%;background:radial-gradient(closest-side,rgba(99,226,255,.12),transparent)}
+.hg{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center;position:relative}
+.kick{display:inline-block;color:var(--acc2);font-weight:700;font-size:13px;border:1px solid #1f3a5c;background:#0f1d30;padding:5px 14px;border-radius:99px;margin-bottom:16px}
+h1{font-size:clamp(32px,5vw,54px);line-height:1.25;font-weight:800;letter-spacing:-.5px}
+h1 span{background:linear-gradient(90deg,var(--acc2),var(--acc));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--mut);font-size:clamp(15px,2vw,18px);margin:16px 0 26px;max-width:46ch}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{padding:13px 26px;border-radius:14px;font-weight:800;font-size:15px;transition:.2s;display:inline-block}
+.btn.solid{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#06101f;box-shadow:0 14px 30px -14px rgba(61,139,255,.9)}
+.btn.solid:hover{transform:translateY(-2px)}
+.btn.ghost{border:1px solid var(--line);color:var(--txt)}
+.btn.ghost:hover{border-color:var(--acc2);color:var(--acc2)}
+.stage{margin-top:34px;position:relative;height:330px;border-radius:26px;background:linear-gradient(160deg,#131c2b,#0d131c 70%);border:1px solid var(--line);overflow:hidden;display:grid;place-items:center}
+.stage:after{content:'';position:absolute;inset-inline:10%;bottom:34px;height:26px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.7),transparent)}
+.car{position:relative;width:min(360px,82%);height:130px;animation:drive 7s ease-in-out infinite}
+.car .body{position:absolute;bottom:26px;inset-inline:0;height:58px;background:linear-gradient(180deg,#dfe9f7,#7f96b3);border-radius:26px 74px 18px 18px}
+.car .roof{position:absolute;bottom:80px;inset-inline-start:74px;width:180px;height:46px;background:linear-gradient(180deg,#cfdcee,#7f96b3);border-radius:50px 64px 0 0}
+.car .win{position:absolute;bottom:86px;inset-inline-start:92px;width:146px;height:28px;background:#0f1a29;border-radius:28px 40px 4px 4px}
+.car .wheel{position:absolute;bottom:2px;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle,#e6ebf3 0 22%,#0a0d12 24% 100%);border:5px solid #1b2431}
+.car .w1{inset-inline-start:36px}.car .w2{inset-inline-end:44px}
+@keyframes drive{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.chip{position:absolute;background:#101b2b;border:1px solid var(--line);border-radius:14px;padding:8px 14px;font-size:13px;color:var(--mut)}
+.chip b{color:var(--acc2)}
+.chip.c1{top:24px;inset-inline-start:24px}
+.chip.c2{top:24px;inset-inline-end:24px}
+.chip.c3{bottom:24px;inset-inline-start:24px}
+.stats{display:flex;gap:28px;margin-top:28px;flex-wrap:wrap}
+.stats b{display:block;font-size:24px;color:var(--acc2)}
+.stats span{font-size:13px;color:var(--mut)}
+.sec{padding:60px 0}
+.sec-head{text-align:center;margin-bottom:30px}
+.sec-head small{color:var(--acc);font-weight:800;letter-spacing:1px;font-size:13px}
+.sec-head h2{font-size:clamp(26px,4vw,38px);margin-top:4px}
+.sec-head p{color:var(--mut);max-width:56ch;margin:10px auto 0}
+.filters{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:24px}
+.f{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:7px 16px;font-size:14px;font-weight:700;color:var(--mut);cursor:pointer;transition:.2s}
+.f:hover,.f.on{background:var(--acc);color:#06101f;border-color:var(--acc)}
+.cars{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:20px}
+.carc{background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:.25s}
+.carc:hover{transform:translateY(-6px);border-color:#2f4d75;box-shadow:0 24px 50px -26px rgba(0,0,0,.9)}
+.carc .top{height:150px;display:grid;place-items:center;font-size:56px;position:relative;background:linear-gradient(160deg,#182334,#101823)}
+.carc .top .bd{position:absolute;top:12px;inset-inline-start:12px;background:#0e1622;border:1px solid var(--line);border-radius:99px;padding:3px 10px;font-size:12px;font-weight:700;color:var(--acc2)}
+.carc .top .yr{position:absolute;bottom:12px;inset-inline-end:12px;font-size:12px;color:var(--mut)}
+.carc .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.carc h3{font-size:19px}
+.specs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:12px;color:var(--mut);text-align:center}
+.specs span{background:#0f1621;border:1px solid var(--line);border-radius:10px;padding:6px 4px}
+.specs b{display:block;color:var(--txt);font-size:13px}
+.carc .price-row{display:flex;align-items:center;justify-content:space-between;margin-top:auto;border-top:1px solid var(--line);padding-top:12px;gap:8px}
+.price{font-size:20px;font-weight:800;color:var(--gold)}
+.price small{font-size:12px;color:var(--mut);display:block;font-weight:600}
+.buy{background:var(--acc);color:#06101f;border-radius:10px;padding:8px 16px;font-weight:800;font-size:13px;white-space:nowrap}
+.buy:hover{background:var(--acc2)}
+.feats{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.fcard{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
+.fcard i{font-style:normal;font-size:24px;display:block;margin-bottom:8px}
+.fcard h3{font-size:17px;margin-bottom:4px}
+.fcard p{color:var(--mut);font-size:14px}
+.sell{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
+.sell h2{font-size:clamp(26px,3.6vw,36px);line-height:1.4}
+.sell p{color:var(--mut);margin-top:10px}
+form{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:24px;display:grid;gap:12px}
+label{font-size:13px;color:var(--mut);display:block;margin-bottom:5px}
+input,select,textarea{width:100%;background:#0d141e;border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-family:inherit;font-size:15px;color:var(--txt);outline:0}
+input:focus,select:focus,textarea:focus{border-color:var(--acc)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+form button{border:0;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#06101f;padding:13px;border-radius:12px;font-weight:800;font-size:16px;cursor:pointer}
+.msg{display:none;text-align:center;color:#6fe3a8;font-size:14px}
+footer{padding:34px 0 50px;text-align:center;color:var(--mut);font-size:14px;border-top:1px solid var(--line);margin-top:20px}
+@media(max-width:880px){.hg,.sell{grid-template-columns:1fr}.nav ul{position:absolute;top:100%;inset-inline:0;background:var(--panel);border-bottom:1px solid var(--line);flex-direction:column;gap:0;padding:10px 20px;display:none}.nav ul li{padding:8px 0}.burger{display:block}#mt:checked~ul{display:flex}}
+@media(max-width:520px){.row2{grid-template-columns:1fr}.stage{height:280px}.stats{gap:16px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap nav">
+  <a class="logo" href="#top"><i>🚗</i> معرض الواحة</a>
+  <input type="checkbox" id="mt">
+  <label class="burger" for="mt">☰</label>
+  <ul><li><a href="#cars">السيارات</a></li><li><a href="#feats">خدماتنا</a></li><li><a href="#sell">بِع سيارتك</a></li></ul>
+  <a class="cta" href="#sell">احجز زيارة</a>
+ </div>
+</header>
+
+<section class="hero" id="top">
+ <div class="wrap">
+  <div class="hg">
+   <div>
+    <span class="kick">✦ معرض موثوق منذ 2009</span>
+    <h1>سيارتك القادمة <span>جاهزة للاستلام</span></h1>
+    <p class="lead">سيارات مستعملة مفحوصة على 200 نقطة، بضمان ستة أشهر، وتمويل بالتقسيط حتى 48 شهراً بدون تعقيد.</p>
+    <div class="btns"><a class="btn solid" href="#cars">استعرض السيارات</a><a class="btn ghost" href="#sell">بِع سيارتك</a></div>
+    <div class="stats"><div><b>+1200</b><span>عميل سعيد</span></div><div><b>200</b><span>نقطة فحص</span></div><div><b>6</b><span>أشهر ضمان</span></div></div>
+   </div>
+   <div class="stage">
+    <div class="car"><div class="roof"></div><div class="win"></div><div class="body"></div><div class="wheel w1"></div><div class="wheel w2"></div></div>
+    <span class="chip c1">موديل <b>2023</b></span>
+    <span class="chip c2">ممشى <b>32,000 كم</b></span>
+    <span class="chip c3">قسط من <b>2,230 ر.س</b></span>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="cars">
+ <div class="wrap">
+  <div class="sec-head"><small>المعروضات</small><h2>سيارات مختارة بعناية</h2><p>كل سيارة تمر بفحص شامل وتقرير واضح قبل العرض، ويمكنك تجربة القيادة قبل أي التزام.</p></div>
+  <div class="filters"><span class="f on" data-f="all">الكل</span><span class="f" data-f="sedan">سيدان</span><span class="f" data-f="suv">دفع رباعي</span><span class="f" data-f="family">عائلي</span></div>
+  <div class="cars">
+   <article class="carc" data-t="sedan"><div class="top">🚗<span class="bd">مميزة</span><span class="yr">2023</span></div><div class="body"><h3>تويوتا كامري</h3><div class="specs"><span><b>32,000</b>كم</span><span><b>أوتوماتيك</b>ناقل</span><span><b>بنزين</b>وقود</span></div><div class="price-row"><span class="price">88,000 ر.س<small>قسط من 2,230 ر.س</small></span><a class="buy" href="#sell">احجز تجربة</a></div></div></article>
+   <article class="carc" data-t="suv"><div class="top">🚙<span class="yr">2022</span></div><div class="body"><h3>هيونداي توسان</h3><div class="specs"><span><b>46,000</b>كم</span><span><b>أوتوماتيك</b>ناقل</span><span><b>هايبرد</b>وقود</span></div><div class="price-row"><span class="price">105,000 ر.س<small>قسط من 2,650 ر.س</small></span><a class="buy" href="#sell">احجز تجربة</a></div></div></article>
+   <article class="carc" data-t="sedan"><div class="top">🚘<span class="yr">2021</span></div><div class="body"><h3>كيا سيراتو</h3><div class="specs"><span><b>71,000</b>كم</span><span><b>أوتوماتيك</b>ناقل</span><span><b>بنزين</b>وقود</span></div><div class="price-row"><span class="price">62,000 ر.س<small>قسط من 1,560 ر.س</small></span><a class="buy" href="#sell">احجز تجربة</a></div></div></article>
+   <article class="carc" data-t="suv"><div class="top">🚙<span class="bd">وصلت حديثاً</span><span class="yr">2020</span></div><div class="body"><h3>نيسان باترول</h3><div class="specs"><span><b>98,000</b>كم</span><span><b>أوتوماتيك</b>ناقل</span><span><b>بنزين</b>وقود</span></div><div class="price-row"><span class="price">189,000 ر.س<small>قسط من 4,750 ر.س</small></span><a class="buy" href="#sell">احجز تجربة</a></div></div></article>
+   <article class="carc" data-t="sedan"><div class="top">🚗<span class="yr">2022</span></div><div class="body"><h3>شيفروليه ماليبو</h3><div class="specs"><span><b>40,000</b>كم</span><span><b>أوتوماتيك</b>ناقل</span><span><b>بنزين</b>وقود</span></div><div class="price-row"><span class="price">74,000 ر.س<small>قسط من 1,870 ر.س</small></span><a class="buy" href="#sell">احجز تجربة</a></div></div></article>
+   <article class="carc" data-t="family"><div class="top">🚐<span class="yr">2021</span></div><div class="body"><h3>فورد إكسبلورر</h3><div class="specs"><span><b>63,000</b>كم</span><span><b>أوتوماتيك</b>ناقل</span><span><b>بنزين</b>وقود</span></div><div class="price-row"><span class="price">139,000 ر.س<small>قسط من 3,500 ر.س</small></span><a class="buy" href="#sell">احجز تجربة</a></div></div></article>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="feats">
+ <div class="wrap">
+  <div class="sec-head"><small>لماذا الواحة</small><h2>تشيل هم السيارة عنك</h2></div>
+  <div class="feats">
+   <div class="fcard"><i>🔍</i><h3>فحص 200 نقطة</h3><p>تقرير كامل للموتور والجيربوكس والشاصي تطلع عليه قبل الشراء.</p></div>
+   <div class="fcard"><i>🛡️</i><h3>ضمان 6 أشهر</h3><p>ضمان على الموتور والجيربوكس داخل الشبكة المعتمدة.</p></div>
+   <div class="fcard"><i>💳</i><h3>تقسيط ميسّر</h3><p>موافقة سريعة وأقساط تصل إلى 48 شهراً بالتعاون مع بنوك معتمدة.</p></div>
+   <div class="fcard"><i>🔁</i><h3>استبدال سيارتك</h3><p>قيّم سيارتك القديمة فوراً واحتسب قيمتها من سعر الجديدة.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="sell">
+ <div class="wrap sell">
+  <div><span class="kick">تقييم مجاني</span><h2>عندك سيارة تبي تبيعها؟</h2><p>أرسل معلوماتها ونقيّمها خلال ساعة، ونحوّل لك عرضاً نقدياً بدون التزام.</p><p style="margin-top:14px">أو زُرنا:<br><b>طريق الملك عبدالله، الرياض</b></p></div>
+  <form><div class="row2"><div><label>الاسم</label><input required placeholder="اسمك"></div><div><label>الجوال</label><input required dir="ltr" placeholder="05X XXX XXXX"></div></div><div class="row2"><div><label>نوع السيارة</label><input required placeholder="مثال: تويوتا كامري"></div><div><label>سنة الموديل</label><input type="number" required placeholder="2020"></div></div><div><label>ملاحظة (اختياري)</label><textarea rows="2" placeholder="الممشى، حالة السيارة، أو وقت مناسب للتواصل"></textarea></div><button type="submit">أرسل طلب التقييم</button><div class="msg">وصلنا طلبك، نتواصل معك خلال ساعة عمل.</div></form>
+ </div>
+</section>
+
+<footer><div class="wrap"><b>معرض الواحة للسيارات</b> · سيارات مفحوصة بضمان</div></footer>
+<script>
+document.querySelector('form').addEventListener('submit',function(e){e.preventDefault();this.querySelector('.msg').style.display='block';this.reset();});
+document.querySelectorAll('.f').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.f').forEach(function(x){x.classList.remove('on')});b.classList.add('on');var t=b.dataset.f;document.querySelectorAll('.carc').forEach(function(c){c.style.display=(t==='all'||c.dataset.t===t)?'':'none';});});});
+</script>
+</body>
+</html>

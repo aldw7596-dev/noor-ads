@@ -136,13 +136,24 @@ footer{background:linear-gradient(135deg,var(--blue) 0%,#0f2557 70%,#362414 100%
  *{animation:none!important;transition:none!important}
  .card.reveal{opacity:1;transform:none}
 }
-.badge.free{background:linear-gradient(135deg,#16a34a,#15803d);box-shadow:0 5px 14px rgba(21,128,61,.35)}.price.free{color:#15803d}.actions.free{flex-wrap:wrap}.actions.free .btn{flex:1 1 42%}.actions.free .btn.full{flex:1 1 100%}</style>
+.badge.free{background:linear-gradient(135deg,#16a34a,#15803d);box-shadow:0 5px 14px rgba(21,128,61,.35)}.price.free{color:#15803d}.actions.free{flex-wrap:wrap}.actions.free .btn{flex:1 1 42%}.actions.free .btn.full{flex:1 1 100%}
+/* ===== First-visit notice ===== */
+.notice-mask{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(13,20,38,.64);backdrop-filter:blur(4px);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.notice-mask.show{opacity:1;visibility:visible}
+.notice-card{width:min(470px,100%);background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px 24px 22px;box-shadow:0 26px 70px rgba(15,37,87,.35);text-align:center;transform:translateY(14px) scale(.97);transition:transform .3s cubic-bezier(.2,.7,.3,1)}
+.notice-mask.show .notice-card{transform:none}
+.notice-ico{width:46px;height:46px;margin:0 auto 14px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;line-height:1;color:#fff;background:linear-gradient(135deg,var(--blue),var(--blue2));box-shadow:0 10px 24px rgba(37,99,235,.32)}
+.notice-card p{margin:0 0 18px;color:var(--ink);font-size:16px;line-height:1.95;font-weight:600}
+.notice-btn{width:100%;border:0;border-radius:14px;padding:12px 18px;font:inherit;font-weight:800;font-size:16px;color:#fff;cursor:pointer;background:linear-gradient(135deg,var(--brown2),var(--brown));box-shadow:0 10px 24px rgba(124,74,33,.28);transition:transform .2s,box-shadow .2s}
+.notice-btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(124,74,33,.36)}
+@media (max-width:640px){.notice-card{padding:22px 18px 18px;border-radius:18px}.notice-card p{font-size:14px;line-height:1.9}.notice-btn{padding:11px 14px;font-size:15px}}
+</style>
 </head>
 <body>
 <header class="top">
   <div class="wrap nav">
     <div class="brand"><i></i> قوالبك المستقبلية</div>
-    <span class="nav-links"><a class="acct" href="https://noor-pay-innovations8.vercel.app/api/account">حسابي</a><a href="#templates">القوالب (٢٨)</a></span>
+    <span class="nav-links"><a href="#templates">القوالب (٢٨)</a></span>
   </div>
 </header>
 
@@ -216,12 +227,19 @@ footer{background:linear-gradient(135deg,var(--blue) 0%,#0f2557 70%,#362414 100%
     </div>
     <div class="foot-links">
       <a href="#templates">كل القوالب (٢٨)</a>
-      <a href="https://noor-pay-innovations8.vercel.app/api/account">حسابي</a>
       <a href="#top">أعلى الصفحة</a>
     </div>
   </div>
   <div class="wrap copy">© 2026 قوالبك المستقبلية · جميع الحقوق محفوظة</div>
 </footer>
+
+<div class="notice-mask" id="notice" role="dialog" aria-modal="true" aria-labelledby="noticeText">
+  <div class="notice-card">
+    <div class="notice-ico" aria-hidden="true">✦</div>
+    <p id="noticeText">يا عزيزي العميل، هذه المعاينة ليست معاينة حقيقية لقدرات الموقع — نزّل الموقع لترى قدراته الكاملة. المعاينة هنا مجرد واجهة تتحرك، وحين تنزّله يعمل معك بكل سلاسة.</p>
+    <button type="button" class="notice-btn" id="noticeOk">فهمت</button>
+  </div>
+</div>
 
 <script>
 function fit(){
@@ -292,6 +310,26 @@ fit();
     c.style.transitionDelay=(i%6)*35+'ms';
     io.observe(c);
   });
+})();
+</script>
+<script>
+(function(){
+  var KEY='noor_preview_notice_v1';
+  var el=document.getElementById('notice');
+  var ok=document.getElementById('noticeOk');
+  if(!el)return;
+  var seen=false;
+  try{seen=localStorage.getItem(KEY)==='1';}catch(e){}
+  if(seen){el.parentNode.removeChild(el);return;}
+  requestAnimationFrame(function(){el.classList.add('show');});
+  function close(){
+    el.classList.remove('show');
+    try{localStorage.setItem(KEY,'1');}catch(e){}
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},350);
+  }
+  ok.addEventListener('click',close);
+  el.addEventListener('click',function(e){if(e.target===el)close();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&el.classList.contains('show'))close();});
 })();
 </script>
 </body>

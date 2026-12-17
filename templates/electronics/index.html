@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تك ستور | إلكترونيات وأجهزة بضمان</title>
+<meta name="description" content="تك ستور: متجر إلكترونيات أونلاين، جوالات، لابتوبات، سماعات وملحقات بأسعار منافسة وشحن سريع.">
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--ink:#11162c;--mut:#6a7287;--blue:#3454ff;--blue2:#5e77ff;--line:#e6e8f2;--red:#e2413a;--green:#13a36b}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'Segoe UI',Tahoma,'Noto Kufi Arabic',system-ui,sans-serif;line-height:1.7;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:auto;padding:0 20px}
+.topbar{background:var(--ink);color:#cbd3f0;font-size:12.5px;text-align:center;padding:6px 12px}
+.topbar b{color:#fff}
+header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:16px;padding:12px 0}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:20px;white-space:nowrap}
+.logo i{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;display:grid;place-items:center;font-style:normal;font-size:17px}
+.sbox{flex:1;display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 14px;color:var(--mut);font-size:14px}
+.nav ul{display:flex;list-style:none;gap:18px;font-size:14px;color:var(--mut);white-space:nowrap}
+.nav ul a:hover{color:var(--blue)}
+.cart{background:var(--blue);color:#fff;font-weight:700;padding:9px 16px;border-radius:10px;font-size:14px;white-space:nowrap}
+#mt{display:none}.burger{display:none;font-size:22px;cursor:pointer}
+.hero{padding:34px 0 20px}
+.hero-box{border-radius:26px;background:linear-gradient(135deg,#1c2a6e,#3454ff 60%,#6a82ff);color:#fff;padding:44px;display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center;position:relative;overflow:hidden}
+.hero-box:after{content:'';position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.22),transparent);inset-inline-start:-100px;top:-120px}
+.hero-box .tag{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);padding:4px 12px;border-radius:999px;font-size:12.5px;font-weight:700;margin-bottom:14px}
+.hero-box h1{font-size:clamp(30px,4.6vw,50px);line-height:1.25;font-weight:800;letter-spacing:-.5px}
+.hero-box p{color:#dbe2ff;margin:14px 0 22px;max-width:46ch;font-size:clamp(15px,2vw,18px)}
+.btn{display:inline-block;padding:12px 24px;border-radius:11px;font-weight:800;font-size:14px;background:#fff;color:var(--blue)}
+.btn.ghost{background:transparent;border:1.5px solid rgba(255,255,255,.5);color:#fff}
+.hero-art{display:grid;grid-template-columns:1fr 1fr;gap:12px;position:relative;z-index:1}
+.hero-art div{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:18px;height:110px;display:grid;place-items:center;font-size:46px;backdrop-filter:blur(4px)}
+.hero-art div:nth-child(2){transform:translateY(16px)}
+.hero-art div:nth-child(3){transform:translateY(-10px)}
+section{padding:36px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.sec-head h2{font-size:clamp(22px,3.2vw,30px)}
+.sec-head a{color:var(--blue);font-weight:700;font-size:14px}
+.cats{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.cat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 10px;text-align:center;font-size:13px;font-weight:600;transition:.2s}
+.cat:hover{border-color:var(--blue);transform:translateY(-3px)}
+.cat b{display:block;font-size:28px;margin-bottom:6px;font-weight:400}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.prod{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:.2s;display:flex;flex-direction:column}
+.prod:hover{transform:translateY(-4px);box-shadow:0 22px 44px -32px rgba(17,22,44,.4)}
+.prod .pic{height:150px;display:grid;place-items:center;font-size:58px;background:linear-gradient(160deg,#eef1ff,#f9faff);position:relative}
+.prod .badge{position:absolute;top:10px;inset-inline-start:10px;background:var(--red);color:#fff;font-size:11px;font-weight:700;padding:2px 9px;border-radius:999px}
+.prod .badge.new{background:var(--green)}
+.prod .body{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.prod h3{font-size:15.5px;line-height:1.5}
+.stars{color:#f0a13c;font-size:12px;letter-spacing:1px}
+.price-row{display:flex;align-items:center;gap:8px;margin-top:4px}
+.price-row b{font-size:19px;color:var(--ink)}
+.price-row s{color:var(--mut);font-size:13px}
+.buy{margin-top:auto;background:#eef1ff;color:var(--blue);border:0;border-radius:10px;padding:10px;font-weight:800;font-size:13.5px;font-family:inherit;cursor:pointer;margin-top:10px}
+.buy:hover{background:var(--blue);color:#fff}
+.features{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;gap:12px;align-items:center;font-size:13.5px}
+.feat b{font-size:24px;font-weight:400}
+.feat span{color:var(--mut);font-size:12px;display:block}
+.banner{background:linear-gradient(135deg,#10162c,#26325c);color:#fff;border-radius:22px;padding:32px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.banner h2{font-size:clamp(22px,3.2vw,32px)}
+.banner p{color:#b9c2e4;font-size:14px;margin-top:4px}
+.banner .btn{background:#fff;color:var(--ink)}
+footer{background:#fff;border-top:1px solid var(--line);padding:30px 0 44px;margin-top:30px;color:var(--mut);font-size:13.5px}
+.foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.foot b{color:var(--ink);display:block;margin-bottom:6px}
+.foot a{display:block;color:var(--mut);padding:2px 0}
+@media(max-width:900px){.cats{grid-template-columns:repeat(3,1fr)}.features{grid-template-columns:1fr 1fr}.nav ul,.sbox{display:none}.nav{position:relative}.burger{display:block;margin-inline-start:auto}.nav ul.open{display:flex}.nav ul{position:absolute;top:100%;inset-inline:0;background:#fff;border-bottom:1px solid var(--line);flex-direction:column;padding:16px 20px;gap:12px;display:none}#mt:checked~ul{display:flex}.hero-box{grid-template-columns:1fr;padding:30px}.hero-art{max-width:340px}}
+@media(max-width:520px){.features{grid-template-columns:1fr}.cats{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="topbar">توصيل مجاني للطلبات فوق <b>200 ر.س</b> · ضمان سنة على جميع الأجهزة</div>
+<header>
+ <div class="wrap nav">
+  <a class="logo" href="#"><i>⚡</i> تك ستور</a>
+  <div class="sbox">🔍 ابحث عن منتج...</div>
+  <input type="checkbox" id="mt"><label class="burger" for="mt">☰</label>
+  <ul><li><a href="#products">المنتجات</a></li><li><a href="#cats">الأقسام</a></li><li><a href="#">العروض</a></li><li><a href="#">تتبع الطلب</a></li></ul>
+  <a class="cart" href="#">🛒 السلة (0)</a>
+ </div>
+</header>
+<div class="hero wrap">
+ <div class="hero-box">
+  <div>
+   <span class="tag">عروض الأسبوع</span>
+   <h1>أحدث الأجهزة<br>بأسعار تستاهل</h1>
+   <p>جوالات، لابتوبات، سماعات وملحقات أصلية مع ضمان سنة وتوصيل سريع لباب بيتك.</p>
+   <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#products">تسوّق الآن</a><a class="btn ghost" href="#">تصفّح العروض</a></div>
+  </div>
+  <div class="hero-art"><div>📱</div><div>🎧</div><div>💻</div><div>⌚</div></div>
+ </div>
+</div>
+<section id="cats">
+ <div class="wrap">
+  <div class="sec-head"><h2>تسوّق حسب القسم</h2><a href="#">كل الأقسام ←</a></div>
+  <div class="cats">
+   <a class="cat" href="#"><b>📱</b> جوالات</a>
+   <a class="cat" href="#"><b>💻</b> لابتوبات</a>
+   <a class="cat" href="#"><b>🎧</b> سماعات</a>
+   <a class="cat" href="#"><b>⌚</b> ساعات ذكية</a>
+   <a class="cat" href="#"><b>🎮</b> ألعاب</a>
+   <a class="cat" href="#"><b>🔌</b> ملحقات</a>
+  </div>
+ </div>
+</section>
+<section id="products">
+ <div class="wrap">
+  <div class="sec-head"><h2>الأكثر مبيعاً</h2><a href="#">عرض الكل ←</a></div>
+  <div class="products">
+   <div class="prod"><div class="pic"><span class="badge">خصم 20%</span>📱</div><div class="body"><h3>هاتف Nova X — 256GB</h3><div class="stars">★★★★★</div><div class="price-row"><b>2,399 ر.س</b><s>2,999 ر.س</s></div><button class="buy">أضف للسلة</button></div></div>
+   <div class="prod"><div class="pic"><span class="badge new">جديد</span>💻</div><div class="body"><h3>لابتوب ProBook 14</h3><div class="stars">★★★★☆</div><div class="price-row"><b>4,150 ر.س</b><s>4,600 ر.س</s></div><button class="buy">أضف للسلة</button></div></div>
+   <div class="prod"><div class="pic">🎧</div><div class="body"><h3>سماعة AirBeat لاسلكية</h3><div class="stars">★★★★★</div><div class="price-row"><b>349 ر.س</b><s>449 ر.س</s></div><button class="buy">أضف للسلة</button></div></div>
+   <div class="prod"><div class="pic">⌚</div><div class="body"><h3>ساعة Fit 5 الذكية</h3><div class="stars">★★★★☆</div><div class="price-row"><b>599 ر.س</b></div><button class="buy">أضف للسلة</button></div></div>
+   <div class="prod"><div class="pic"><span class="badge">خصم 15%</span>🔊</div><div class="body"><h3>مكبر صوت Boom</h3><div class="stars">★★★★☆</div><div class="price-row"><b>229 ر.س</b><s>269 ر.س</s></div><button class="buy">أضف للسلة</button></div></div>
+   <div class="prod"><div class="pic">🎮</div><div class="body"><h3>يد تحكم GamePad</h3><div class="stars">★★★★★</div><div class="price-row"><b>189 ر.س</b></div><button class="buy">أضف للسلة</button></div></div>
+  </div>
+ </div>
+</section>
+<section>
+ <div class="wrap">
+  <div class="features">
+   <div class="feat"><b>🚚</b><div>شحن سريع<span>خلال 48 ساعة</span></div></div>
+   <div class="feat"><b>🛡️</b><div>ضمان سنة<span>على كل الأجهزة</span></div></div>
+   <div class="feat"><b>💳</b><div>دفع آمن<span>مدى وبطاقات وApple Pay</span></div></div>
+   <div class="feat"><b>↩️</b><div>إرجاع مجاني<span>خلال 14 يوم</span></div></div>
+  </div>
+ </div>
+</section>
+<section>
+ <div class="wrap">
+  <div class="banner">
+   <div><h2>خصم 10% على أول طلب</h2><p>اشترك في القائمة البريدية واستلم الكوبون فوراً.</p></div>
+   <a class="btn" href="#">اشترك الآن</a>
+  </div>
+ </div>
+</section>
+<footer>
+ <div class="wrap foot">
+  <div><b>تك ستور</b>إلكترونيات أصلية بضمان<br>الرياض، السعودية</div>
+  <div><b>روابط</b><a href="#">من نحن</a><a href="#">سياسة الشحن</a><a href="#">الدعم</a></div>
+  <div><b>تواصل</b><a href="tel:0500000000">050 000 0000</a><a href="mailto:info@example.com">info@example.com</a></div>
+  <div>© 2026 تك ستور</div>
+ </div>
+</footer>
+<script>document.querySelectorAll('.buy').forEach(function(b){b.addEventListener('click',function(){this.textContent='تمت الإضافة ✓';this.style.background='#13a36b';this.style.color='#fff';});});</script>
+</body>
+</html>

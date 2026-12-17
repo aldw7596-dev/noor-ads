@@ -2,160 +2,219 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>عيادة لمسة للأسنان | رعاية هادئة وابتسامة واثقة</title>
-<meta name="description" content="عيادة لمسة للأسنان: تجميل، تقويم، زراعة، وتبييض بأحدث الأجهزة وبتعامل هادئ.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لمسة للأسنان | عيادة أسنان</title>
+<meta name="description" content="عيادة أسنان حديثة: تبييض، تقويم، زراعة، وحجز موعد إلكتروني.">
 <style>
-:root{--bg:#f4faf9;--card:#fff;--ink:#0e2c2a;--mut:#5a7b77;--teal:#0f9187;--teal2:#12b3a6;--line:#dcecea;--mint:#e6f6f3}
+:root{--bg:#f5fbfd;--card:#fff;--line:#dcecf3;--txt:#10303c;--mut:#53707e;--acc:#0e94a8;--acc2:#17b6c9;--gl:rgba(245,251,253,.9);--gw:rgba(23,182,201,.16);--sh:0 22px 50px -28px rgba(14,80,100,.3)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:'Segoe UI',Tahoma,'Noto Kufi Arabic',system-ui,sans-serif;line-height:1.75;overflow-x:hidden}
+body{background:var(--bg);color:var(--txt);font-family:'Noto Kufi Arabic',Tahoma,system-ui,sans-serif;line-height:1.75;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:1100px;margin:auto;padding:0 20px}
-header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 0}
-.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:20px}
-.logo i{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--teal),var(--teal2));color:#fff;display:grid;place-items:center;font-style:normal;font-size:19px}
-.nav ul{display:flex;list-style:none;gap:22px;font-size:15px;color:var(--mut)}
-.nav ul a:hover{color:var(--teal)}
-.cta{background:var(--teal);color:#fff;font-weight:700;padding:10px 20px;border-radius:999px;font-size:14px}
-.cta:hover{background:#0c7c73}
-#mt{display:none}.burger{display:none;font-size:24px;cursor:pointer;color:var(--teal)}
-.hero{padding:62px 0 54px;background:radial-gradient(700px 360px at 85% 10%,#d9f2ee,transparent 70%)}
-.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
-.pill{display:inline-block;background:var(--mint);color:var(--teal);font-weight:700;font-size:13px;padding:5px 14px;border-radius:999px;margin-bottom:16px}
-h1{font-size:clamp(32px,5vw,54px);line-height:1.28;font-weight:800;letter-spacing:-.4px}
-h1 em{font-style:normal;color:var(--teal)}
-.lead{color:var(--mut);font-size:clamp(16px,2.2vw,19px);margin:16px 0 24px;max-width:50ch}
-.btns{display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-block;padding:13px 26px;border-radius:14px;font-weight:700;font-size:15px;border:1.5px solid var(--teal);color:var(--teal)}
-.btn.solid{background:var(--teal);color:#fff}
-.btn.solid:hover{background:#0c7c73;transform:translateY(-1px)}
-.btn:hover{border-color:#0c7c73}
-.trust{display:flex;gap:22px;flex-wrap:wrap;margin-top:30px;color:var(--mut);font-size:13px}
-.trust b{display:block;color:var(--ink);font-size:19px}
-.doc{position:relative;background:var(--card);border:1px solid var(--line);border-radius:30px;padding:30px;height:380px;display:grid;place-items:center;box-shadow:0 30px 60px -40px rgba(15,145,135,.45)}
-.doc svg{width:180px;height:200px}
-.doc .chip{position:absolute;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:13px;box-shadow:0 14px 30px -20px rgba(14,44,42,.35)}
-.doc .c1{top:26px;inset-inline-end:26px}
-.doc .c2{bottom:26px;inset-inline-start:26px}
-.doc .chip b{color:var(--teal)}
-section{padding:62px 0}
-.sec-head{text-align:center;max-width:620px;margin:0 auto 36px}
-.sec-head small{color:var(--teal);font-weight:700}
-.sec-head h2{font-size:clamp(26px,3.8vw,38px);margin:4px 0 8px}
-.sec-head p{color:var(--mut)}
-.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
-.srv{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;transition:.2s}
-.srv:hover{transform:translateY(-4px);box-shadow:0 20px 40px -30px rgba(15,145,135,.5)}
-.srv .ico{width:48px;height:48px;border-radius:14px;background:var(--mint);display:grid;place-items:center;font-size:23px;margin-bottom:14px}
-.srv h3{font-size:19px;margin-bottom:6px}
-.srv p{color:var(--mut);font-size:14px}
-.srv .more{display:inline-block;margin-top:12px;color:var(--teal);font-weight:700;font-size:13px}
-.about{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:30px;padding:36px}
-.about h2{font-size:clamp(26px,3.6vw,36px);margin-bottom:12px}
-.about p{color:var(--mut);margin-bottom:12px}
-.checks{display:grid;gap:10px;margin-top:16px}
-.checks div{display:flex;gap:10px;align-items:center;font-size:15px}
-.checks span{width:24px;height:24px;border-radius:50%;background:var(--mint);color:var(--teal);display:grid;place-items:center;font-size:13px;flex:none}
-.about-art{height:300px;border-radius:22px;background:linear-gradient(150deg,#c9efea,#7fd3ca 60%,#0f9187);display:grid;place-items:center;font-size:90px;color:#fff}
-.faq details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-bottom:10px}
-.faq summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:10px}
-.faq summary:after{content:'+';color:var(--teal);font-weight:800}
-.faq details[open] summary:after{content:'−'}
-.faq p{color:var(--mut);font-size:14px;margin-top:10px}
-.contact{background:var(--ink);color:#eaf7f5;border-radius:30px;padding:38px;display:grid;grid-template-columns:1fr 1fr;gap:30px}
-.contact h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:10px}
-.contact p{color:#a9cfc9;margin-bottom:8px}
-.contact form{display:grid;gap:12px}
-.contact input,.contact select{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);color:#fff;padding:12px 14px;border-radius:12px;font-family:inherit;font-size:15px;outline:none;width:100%}
-.contact input:focus,.contact select:focus{border-color:var(--teal2)}
-.contact .btn{background:var(--teal2);border:0;color:#04211f;width:100%;cursor:pointer}
-.hours{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:18px;margin-top:18px;font-size:14px}
-.hours div{display:flex;justify-content:space-between;padding:6px 0}
-footer{padding:32px 0 46px;text-align:center;color:var(--mut);font-size:14px;border-top:1px solid var(--line);margin-top:40px}
-@media(max-width:840px){.hero-grid,.about,.contact{grid-template-columns:1fr}.about{padding:24px}.doc{height:320px;order:-1}.nav ul{display:none;position:absolute;top:100%;inset-inline:0;background:#fff;border-bottom:1px solid var(--line);flex-direction:column;padding:16px 20px;gap:12px}#mt:checked~.nav ul{display:flex}.burger{display:block}.nav{position:relative}}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+.w{max-width:1140px;margin:auto;padding:0 20px}
+#pg{position:fixed;top:0;inset-inline-start:0;height:3px;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));z-index:99}
+header{position:sticky;top:0;z-index:40;background:var(--gl);backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:.3s}
+header.sc{border-color:var(--line);box-shadow:var(--sh)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;position:relative}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:19px}
+.logo i{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;place-items:center;font-style:normal;animation:fl 4s infinite}
+ul.nv{display:flex;gap:20px;list-style:none;font-size:15px;color:var(--mut)}
+.ic{width:36px;height:36px;border-radius:11px;border:1px solid var(--line);display:grid;place-items:center;font-size:16px}
+#bg{display:none}
+.ct{display:inline-flex;align-items:center;background:linear-gradient(135deg,var(--acc2),var(--acc));color:#fff;font-weight:800;padding:9px 18px;border-radius:99px;font-size:14px}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 24px;border-radius:13px;font-weight:800;font-size:15px;border:1px solid var(--line);transition:.25s;background:var(--card)}
+.bt.s{background:linear-gradient(135deg,var(--acc2),var(--acc));color:#fff;border:0;box-shadow:0 14px 34px -14px var(--acc2)}
+.bt.s:hover{transform:translateY(-3px)}
+.bt.g:hover{border-color:var(--acc);color:var(--acc)}
+@keyframes fl{50%{transform:translateY(-7px)}}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.88)}100%{opacity:1;transform:scale(1)}}
+.k{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
+.k.in{opacity:1;transform:none}
+.sec{padding:54px 0;border-top:1px solid var(--line)}
+.kh{text-align:center;max-width:620px;margin:0 auto 26px}
+.kh small{color:var(--acc);font-weight:700}
+.kh h2{font-size:clamp(23px,4vw,36px);line-height:1.3;margin:4px 0 6px}
+.kh p{color:var(--mut)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.f label{font-size:13px;color:var(--mut);display:block}
+.f input,.f select,.f textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;outline:none;transition:.2s}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--acc);box-shadow:0 0 0 3px var(--gw)}
+.bad{border-color:#e5533d!important}
+.ok{display:none;margin-top:8px;color:#0f9d6a;font-weight:700;font-size:14px;text-align:center}
+.ok.on{display:block;animation:pop .4s}
+.ok.err{color:#e5533d}
+footer{padding:30px 0 44px;border-top:1px solid var(--line);color:var(--mut);font-size:14px;text-align:center}
+@media(max-width:820px){ul.nv{position:absolute;top:100%;inset-inline:0;background:var(--bg);border:1px solid var(--line);border-radius:0 0 16px 16px;flex-direction:column;gap:12px;padding:16px 20px;display:none}body.open ul.nv{display:flex}#bg{display:grid}.ct{display:none}.row{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.k{opacity:1;transform:none}}
+.hero{padding:52px 0 46px;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;inset:-140px auto auto -10%;width:520px;height:520px;border-radius:50%;background:radial-gradient(closest-side,var(--gw),transparent)}
+.hg{display:grid;grid-template-columns:1.05fr .95fr;gap:32px;align-items:center}
+.kick{display:inline-flex;color:var(--acc);font-weight:700;font-size:14px;border:1px solid var(--line);background:var(--card);padding:5px 14px;border-radius:99px;margin-bottom:12px;animation:rise .7s both}
+h1{font-size:clamp(33px,5.2vw,54px);line-height:1.25;animation:rise .8s .08s both}
+h1 span{color:var(--acc2)}
+.lead{color:var(--mut);font-size:clamp(16px,2.2vw,19px);margin:12px 0 20px;max-width:50ch;animation:rise .8s .16s both}
+.btns{display:flex;gap:10px;flex-wrap:wrap;animation:rise .8s .24s both}
+.ha{position:relative;height:340px;display:grid;place-items:center}
+.tooth{width:220px;height:220px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff,#d5f1f7);border:1px solid var(--line);display:grid;place-items:center;font-size:92px;box-shadow:0 40px 80px -34px var(--acc);animation:fl 5s ease-in-out infinite}
+.ring{position:absolute;width:220px;height:220px;border-radius:50%;border:2px solid var(--acc);opacity:0;animation:rg 3s infinite}
+.ring:nth-child(2){animation-delay:1s}
+.ring:nth-child(3){animation-delay:2s}
+@keyframes rg{0%{transform:scale(.8);opacity:.5}100%{transform:scale(1.55);opacity:0}}
+.cf{position:absolute;background:var(--card);border:1px solid var(--line);padding:7px 12px;border-radius:13px;font-size:13px;box-shadow:var(--sh)}
+.c1{top:14px;inset-inline-start:0;animation:fl 5s .4s infinite}
+.c2{bottom:22px;inset-inline-end:0;animation:fl 5s 1.1s infinite}
+.tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:20px}
+.tab{padding:7px 17px;border-radius:99px;border:1px solid var(--line);font-size:14px;font-weight:700;color:var(--mut);background:var(--card)}
+.tab.on{background:linear-gradient(135deg,var(--acc2),var(--acc));color:#fff;border-color:transparent}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;transition:.3s}
+.card:hover{transform:translateY(-5px);box-shadow:var(--sh)}
+.card h3{font-size:17px}
+.card p{color:var(--mut);font-size:14px;margin:5px 0}
+.card .p{color:var(--acc);font-weight:800}
+.baw{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
+.ba{position:relative;height:250px;border-radius:20px;overflow:hidden;border:1px solid var(--line);--p:55%;background:linear-gradient(140deg,#dff3f8,#bfe6f0)}
+.ba .l{position:absolute;inset:0;display:grid;place-items:center;font-size:82px}
+.ba .a{background:linear-gradient(140deg,#fff8e0,#ffe6a3);clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.stats{display:flex;gap:24px;flex-wrap:wrap;margin-top:22px}
+.stats b{display:block;font-size:26px;color:var(--acc);line-height:1.3}
+.stats span{color:var(--mut);font-size:13px}
+.qa{max-width:720px;margin:0 auto}
+details{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:11px 16px;margin-bottom:9px}
+summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';color:var(--acc);font-size:20px}
+details[open] summary:after{content:'−'}
+details p{color:var(--mut);font-size:14px;margin-top:5px}
+.bk{display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:start}
+form{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;display:grid;gap:10px}
+@media(max-width:860px){.hg,.baw,.bk{grid-template-columns:1fr}.ha{height:290px;order:-1}}
 </style>
 </head>
-<body>
-<header>
- <div class="wrap nav">
-  <a class="logo" href="#"><i>🦷</i> لمسة للأسنان</a>
-  <input type="checkbox" id="mt"><label class="burger" for="mt">☰</label>
-  <ul><li><a href="#services">الخدمات</a></li><li><a href="#about">عن العيادة</a></li><li><a href="#faq">أسئلة</a></li><li><a href="#contact">تواصل</a></li></ul>
-  <a class="cta" href="#contact">احجز موعدك</a>
- </div>
-</header>
-<div class="hero">
- <div class="wrap hero-grid">
-  <div>
-   <span class="pill">رعاية هادئة · أحدث الأجهزة</span>
-   <h1>ابتسامة <em>تثق بها</em>،<br>بلمسة هادئة</h1>
-   <p class="lead">عيادة أسنان حديثة تجمع بين الخبرة والتعامل اللطيف. نخطط لعلاجك خطوة بخطوة، ونشرح لك كل شيء قبل أن نبدأ.</p>
-   <div class="btns"><a class="btn solid" href="#contact">احجز موعدك</a><a class="btn" href="#services">تعرّف على الخدمات</a></div>
-   <div class="trust"><div><b>+15</b>سنة خبرة</div><div><b>+4000</b>مريض سعيد</div><div><b>4.9</b>تقييم المرضى</div></div>
-  </div>
-  <div class="doc">
-   <svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg"><path d="M60 12c-14 0-22 8-34 8-14 0-18 12-16 30 2 18 8 26 12 44 4 18 8 34 16 34 9 0 8-24 22-24s13 24 22 24c8 0 12-16 16-34 4-18 10-26 12-44 2-18-2-30-16-30-12 0-20-8-34-8z" fill="#f2fbfa" stroke="#0f9187" stroke-width="6" stroke-linejoin="round"/><path d="M42 34c4-6 10-8 18-8" fill="none" stroke="#9adbd4" stroke-width="6" stroke-linecap="round"/></svg>
-   <div class="chip c1">تقويم شفاف <b>بلا حديد</b></div>
-   <div class="chip c2">تعقيم <b>بمعايير عالمية</b></div>
-  </div>
- </div>
+<body id="top">
+<div id="pg"></div>
+<header><div class="w nav">
+<a class="logo" href="#top"><i>🦷</i> لمسة للأسنان</a>
+<ul class="nv"><li><a href="#services">الخدمات</a></li><li><a href="#ba">قبل وبعد</a></li><li><a href="#faq">أسئلة</a></li><li><a href="#book">احجز</a></li></ul>
+<div style="display:flex;gap:7px;align-items:center">
+<a class="ct" href="#book">احجز موعد</a>
+<button class="ic" id="bg" aria-label="القائمة">☰</button>
+</div></div></header>
+
+<div class="hero w"><div class="hg">
+<div>
+<span class="kick">🦷 عيادة أسنان حديثة</span>
+<h1>ابتسامة <span>أجمل</span> بزيارة واحدة</h1>
+<p class="lead">أحدث أجهزة التصوير، تعقيم صارم، وفريق يشرح لك كل خطوة قبل ما تبدأ.</p>
+<div class="btns"><a class="bt s" href="#book">احجز موعدك</a><a class="bt g" href="#services">الخدمات</a></div>
+<div class="stats">
+<div><b data-n="11" data-suf="+">0</b><span>سنة خبرة</span></div>
+<div><b data-n="3500" data-suf="+">0</b><span>مريض سعيد</span></div>
+<div><b data-n="4.9" data-dec="1">0</b><span>تقييم المرضى</span></div>
 </div>
-<section id="services">
- <div class="wrap">
-  <div class="sec-head"><small>خدماتنا</small><h2>كل ما تحتاجه لابتسامة صحية</h2><p>خطة علاج واضحة وتكلفة معلومة من أول زيارة.</p></div>
-  <div class="services">
-   <div class="srv"><div class="ico">✨</div><h3>تبييض وتجميل</h3><p>تبييض احترافي وقشور خزفية بلون طبيعي يناسب وجهك.</p><span class="more">اعرف المزيد ←</span></div>
-   <div class="srv"><div class="ico">😁</div><h3>تقويم الأسنان</h3><p>تقويم شفاف وثابت لتصحيح اصطفاف الأسنان بدقة.</p><span class="more">اعرف المزيد ←</span></div>
-   <div class="srv"><div class="ico">🔩</div><h3>زراعة الأسنان</h3><p>زراعة بغرسات موثوقة وجراحة قليلة الألم وتخطيط رقمي.</p><span class="more">اعرف المزيد ←</span></div>
-   <div class="srv"><div class="ico">🛡️</div><h3>علاج ووقاية</h3><p>حشوات تجميلية، علاج جذور، وتنظيف دوري للأطفال والكبار.</p><span class="more">اعرف المزيد ←</span></div>
-  </div>
- </div>
-</section>
-<section id="about">
- <div class="wrap">
-  <div class="about">
-   <div>
-    <h2>لماذا يختارنا المرضى؟</h2>
-    <p>في لمسة للأسنان نؤمن أن زيارة الطبيب لا يجب أن تكون مقلقة. غرفنا هادئة، ومواعيدنا محترمة، وفريقنا يشرح كل خطوة بلغة بسيطة.</p>
-    <p>نستخدم التصوير الرقمي والأشعة ثلاثية الأبعاد لتخطيط العلاج بدقة قبل البدء.</p>
-    <div class="checks"><div><span>✓</span> مواعيد مرنة بدون انتظار طويل</div><div><span>✓</span> تعقيم صارم لكل أداة</div><div><span>✓</span> أسعار واضحة وخطة دفع ميسّرة</div></div>
-   </div>
-   <div class="about-art">🦷</div>
-  </div>
- </div>
-</section>
-<section id="faq">
- <div class="wrap" style="max-width:760px">
-  <div class="sec-head"><small>أسئلة شائعة</small><h2>إجابات سريعة</h2></div>
-  <div class="faq">
-   <details open><summary>هل الكشف يشمل خطة علاج مكتوبة؟</summary><p>نعم، بعد الكشف تحصل على خطة علاج مفصّلة مع التكلفة والمدة الزمنية قبل البدء.</p></details>
-   <details><summary>هل التبييض يؤلم؟</summary><p>التبييض في العيادة غير مؤلم عادةً، وقد تشعر بحساسية خفيفة مؤقتة تزول خلال يوم أو يومين.</p></details>
-   <details><summary>هل تستقبلون الأطفال؟</summary><p>نعم، لدينا فريق مخصص لطب أسنان الأطفال وتعامل لطيف يزرع الثقة من أول زيارة.</p></details>
-  </div>
- </div>
-</section>
-<section id="contact">
- <div class="wrap">
-  <div class="contact">
-   <div>
-    <h2>احجز موعدك</h2>
-    <p>اترك بياناتك وسنتصل بك لتأكيد الموعد المناسب.</p>
-    <p>📍 شارع التحلية، حي الياسمين، الرياض</p>
-    <p>📞 050 000 0000</p>
-    <div class="hours"><div><span>السبت - الخميس</span><b>9 ص - 9 م</b></div><div><span>الجمعة</span><b>مغلق</b></div></div>
-   </div>
-   <form onsubmit="event.preventDefault();this.reset();alert('تم استلام طلبك، سنتواصل معك قريباً');">
-    <input required placeholder="الاسم الكامل">
-    <input required type="tel" placeholder="رقم الجوال" dir="ltr">
-    <select><option>كشف عام</option><option>تبييض</option><option>تقويم</option><option>زراعة</option></select>
-    <input type="date">
-    <button class="btn" type="submit">إرسال طلب الموعد</button>
-   </form>
-  </div>
- </div>
-</section>
-<footer><div class="wrap">© 2026 عيادة لمسة للأسنان · جميع الحقوق محفوظة</div></footer>
+</div>
+<div class="ha">
+<span class="ring"></span><span class="ring"></span><span class="ring"></span>
+<div class="tooth">🦷</div>
+<span class="cf c1">تعقيم <b>بمعايير عالمية</b></span>
+<span class="cf c2">موعد خلال <b>24 ساعة</b></span>
+</div>
+</div></div>
+
+<section class="sec" id="services"><div class="w">
+<div class="kh k"><small>خدماتنا</small><h2>كل ما تحتاجه أسنانك</h2></div>
+<div class="tabs">
+<button class="tab on" data-cat="all">الكل</button>
+<button class="tab" data-cat="cos">تجميل</button>
+<button class="tab" data-cat="treat">علاج</button>
+<button class="tab" data-cat="kids">أطفال</button>
+</div>
+<div class="grid" id="sg">
+<div class="card" data-c="cos"><h3>تبييض الأسنان</h3><p>جلسة واحدة، نتيجة أوضح من أول زيارة.</p><span class="p">من 400 ر.س</span></div>
+<div class="card" data-c="cos"><h3>فينير خزفي</h3><p>تصميم ابتسامة رقمي قبل التنفيذ.</p><span class="p">من 900 ر.س</span></div>
+<div class="card" data-c="treat"><h3>زراعة أسنان</h3><p>غرسات سويسرية مع ضمان 5 سنوات.</p><span class="p">من 1800 ر.س</span></div>
+<div class="card" data-c="treat"><h3>حشوات تجميلية</h3><p>حشوة بلون السن بلا ألم.</p><span class="p">من 180 ر.س</span></div>
+<div class="card" data-c="kids"><h3>أسنان الأطفال</h3><p>جلسات لطيفة وفلورايد وشرح ممتع.</p><span class="p">من 150 ر.س</span></div>
+<div class="card" data-c="cos"><h3>تقويم شفاف</h3><p>خطة رقمية ومتابعة شهرية.</p><span class="p">من 4500 ر.س</span></div>
+</div>
+</div></section>
+
+<section class="sec" id="ba"><div class="w">
+<div class="kh k"><small>قبل وبعد</small><h2>اسحب لتشاهد الفرق</h2></div>
+<div class="baw">
+<div class="k">
+<div class="ba" id="ba"><div class="l">😬</div><div class="l a">😁</div></div>
+<input type="range" min="10" max="90" value="55" id="baR" style="width:100%;margin-top:12px;accent-color:var(--acc)" aria-label="مقارنة قبل وبعد">
+<div style="display:flex;justify-content:space-between;color:var(--mut);font-size:13px"><span>قبل</span><span>بعد</span></div>
+</div>
+<div class="k">
+<h3 style="font-size:22px">نتائج حقيقية من جلساتنا</h3>
+<p style="color:var(--mut);margin-top:8px">نصوّر لك خطة العلاج ونعرض نتيجة متوقعة قبل البدء، وبعد الجلسة تحصل على مقارنة رقمية لتحسّن الابتسامة.</p>
+<p style="color:var(--mut);margin-top:8px">متوسط جلسة التبييض 45 دقيقة، والمتابعة بعد أسبوع عبر الواتساب.</p>
+</div>
+</div>
+</div></section>
+
+<section class="sec" id="faq"><div class="w">
+<div class="kh k"><small>أسئلة شائعة</small><h2>أسئلة يسألها مرضانا</h2></div>
+<div class="qa k">
+<details open><summary>هل جلسة التبييض مؤلمة؟</summary><p>لا، نستخدم جل لطيفاً وواقياً للثة، وقد تشعر بحساسية خفيفة يومين فقط.</p></details>
+<details><summary>هل تقدمون تقسيطاً؟</summary><p>نعم، التقويم والزراعة على 3 دفعات بدون فوائد.</p></details>
+<details><summary>هل تستقبلون الحالات الطارئة؟</summary><p>نعم، مخصص لكل يوم موعدان للحالات العاجلة، اتصل بنا صباحاً.</p></details>
+</div>
+</div></section>
+
+<section class="sec" id="book"><div class="w">
+<div class="kh k"><small>احجز موعدك</small><h2>نراك في أقرب وقت</h2></div>
+<div class="bk">
+<form class="k" novalidate>
+<div class="row"><div class="f"><label>الاسم</label><input id="dn" placeholder="اسمك"></div><div class="f"><label>الجوال</label><input id="dp" placeholder="05X XXX XXXX" dir="ltr"></div></div>
+<div class="row"><div class="f"><label>الخدمة</label><select id="ds"><option>تبييض</option><option>تقويم</option><option>زراعة</option><option>كشف عام</option><option>أسنان أطفال</option></select></div><div class="f"><label>التاريخ المناسب</label><input id="dd" type="date"></div></div>
+<button class="bt s" type="button" id="db">تأكيد الحجز</button>
+<div class="ok" id="dok"></div>
+</form>
+<div class="k" style="background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px">
+<h3>ساعات العمل</h3>
+<p style="color:var(--mut)">السبت - الخميس: 9 صباحاً - 10 مساءً</p>
+<p style="color:var(--mut)">الجمعة: 4 عصراً - 10 مساءً</p>
+<p style="color:var(--mut)">حي النخيل، شارع التحلية</p>
+</div>
+</div>
+</div></section>
+
+<footer><div class="w">© 2026 لمسة للأسنان</div></footer>
+
+<script>
+(function(){var d=document,r=d.documentElement,t=d.querySelector('[data-th]');
+try{if(localStorage.getItem('noor-theme')==='light')r.setAttribute('data-theme','light');}catch(e){}
+function sy(){if(t)t.textContent=r.getAttribute('data-theme')==='light'?'☾':'☀';}sy();
+if(t)t.onclick=function(){var l=r.getAttribute('data-theme')==='light';if(l)r.removeAttribute('data-theme');else r.setAttribute('data-theme','light');try{localStorage.setItem('noor-theme',l?'':'light');}catch(e){}sy();};
+d.getElementById('bg').onclick=function(){d.body.classList.toggle('open');};
+d.querySelectorAll('ul.nv a').forEach(function(a){a.onclick=function(){d.body.classList.remove('open');};});
+var h=d.querySelector('header'),p=d.getElementById('pg');
+addEventListener('scroll',function(){var y=scrollY;h.classList.toggle('sc',y>20);if(p)p.style.width=y/((d.documentElement.scrollHeight-innerHeight)||1)*100+'%';},{passive:true});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var t=e.target;t.classList.add('in');
+if(t.hasAttribute('data-n')&&!t._c){t._c=1;var E=+t.getAttribute('data-n'),dc=+(t.getAttribute('data-dec')||0),sf=t.getAttribute('data-suf')||'',st=performance.now();
+requestAnimationFrame(function f(n){var q=Math.min(1,(n-st)/1200),k=1-Math.pow(1-q,3);t.textContent=(E*k).toFixed(dc)+sf;if(q<1)requestAnimationFrame(f);});}
+io.unobserve(t);});},{threshold:.2});
+d.querySelectorAll('.k,[data-n]').forEach(function(x){io.observe(x);});})();
+(function(){var d=document;
+d.querySelectorAll('.tab').forEach(function(t){t.onclick=function(){
+d.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on');});t.classList.add('on');
+var c=t.getAttribute('data-cat');
+d.querySelectorAll('#sg .card').forEach(function(el){el.style.display=(c==='all'||el.getAttribute('data-c')===c)?'':'none';});
+};});
+var br=d.getElementById('baR');br.oninput=function(){d.getElementById('ba').style.setProperty('--p',br.value+'%');};
+d.getElementById('db').onclick=function(){
+var n=d.getElementById('dn'),ph=d.getElementById('dp'),dt=d.getElementById('dd'),ok=true;
+[[n,n.value.trim().length>1],[ph,/^[0-9+\s-]{8,}$/.test(ph.value.trim())],[dt,!!dt.value]].forEach(function(x){var b=!x[1];x[0].classList.toggle('bad',b);if(b)ok=false;});
+var o=d.getElementById('dok');
+if(!ok){o.className='ok on err';o.textContent='أكمل الحقول المطلوبة';return;}
+o.className='ok on';o.textContent='تم حجز موعد '+d.getElementById('ds').value+' يا '+n.value.trim()+' ✅ يوم '+dt.value+' — سنأكد عبر الواتساب';
+};})();
+</script>
 </body>
 </html>

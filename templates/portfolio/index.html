@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>يوسف الخطيب | مصمم واجهات ومطور ويب</title>
+<meta name="description" content="معرض أعمال يوسف الخطيب: تصميم واجهات مستخدم وتطوير مواقع سريعة وأنيقة.">
+<style>
+:root{--bg:#f4f3ef;--ink:#111110;--card:#fff;--mut:#74736d;--acc:#5b46ff;--acc2:#ff7a59;--line:#e2e0d8}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'Segoe UI',Tahoma,'Noto Kufi Arabic',system-ui,sans-serif;line-height:1.75;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1100px;margin:auto;padding:0 22px}
+header{position:sticky;top:0;z-index:40;background:rgba(244,243,239,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0}
+.logo{font-weight:800;font-size:18px;letter-spacing:-.3px}
+.logo span{color:var(--acc)}
+.nav ul{display:flex;list-style:none;gap:22px;font-size:15px;color:var(--mut)}
+.nav ul a:hover{color:var(--ink)}
+.contact-btn{background:var(--ink);color:var(--bg);font-weight:700;padding:10px 18px;border-radius:999px;font-size:14px}
+#mt{display:none}.burger{display:none;font-size:24px;cursor:pointer}
+.hero{padding:80px 0 60px}
+.hero .avail{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#2d7a4a;background:#e3f4e9;border-radius:999px;padding:5px 14px;margin-bottom:18px}
+.hero .avail:before{content:'';width:8px;height:8px;background:#33a35d;border-radius:50%}
+h1{font-size:clamp(40px,7.5vw,86px);line-height:1.08;font-weight:800;letter-spacing:-2px}
+h1 em{font-style:normal;color:var(--acc)}
+.hero p{color:var(--mut);font-size:clamp(17px,2.3vw,21px);max-width:56ch;margin:20px 0 28px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:13px 26px;border-radius:12px;font-weight:700;font-size:15px;border:1.5px solid var(--ink)}
+.btn.solid{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn:hover{transform:translateY(-2px)}
+.marquee{border-block:1px solid var(--line);padding:14px 0;overflow:hidden;white-space:nowrap;font-size:15px;color:var(--mut);font-weight:600}
+.marquee span{display:inline-block;padding-inline:24px}
+section{padding:64px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.sec-head h2{font-size:clamp(26px,4vw,40px);letter-spacing:-.8px}
+.sec-head p{color:var(--mut);font-size:15px}
+.works{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.work{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:.2s}
+.work:hover{transform:translateY(-4px);box-shadow:0 24px 50px -36px rgba(17,17,16,.5)}
+.work .cover{height:200px;display:grid;place-items:center;font-size:52px;font-weight:800;color:#fff;letter-spacing:-1px}
+.w1{background:linear-gradient(135deg,#5b46ff,#a48bff)}
+.w2{background:linear-gradient(135deg,#ff7a59,#ffb199)}
+.w3{background:linear-gradient(135deg,#0f9d8a,#7ee0cf)}
+.w4{background:linear-gradient(135deg,#1d1d1f,#4b4b52)}
+.work .body{padding:20px}
+.work .body small{color:var(--mut);font-size:12px;font-weight:700;letter-spacing:.5px}
+.work .body h3{font-size:20px;margin:4px 0 4px}
+.work .body p{color:var(--mut);font-size:14px}
+.about{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:start}
+.about h2{font-size:clamp(26px,3.8vw,38px);margin-bottom:14px;letter-spacing:-.6px}
+.about p{color:var(--mut);margin-bottom:14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600}
+.side{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+.side h3{font-size:17px;margin-bottom:12px}
+.side .row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--mut)}
+.side .row:last-child{border:0}
+.side .row b{color:var(--ink)}
+.cta{background:var(--ink);color:var(--bg);border-radius:26px;padding:44px;text-align:center}
+.cta h2{font-size:clamp(28px,4.4vw,46px);letter-spacing:-1px;margin-bottom:10px}
+.cta p{color:#a9a8a0;margin-bottom:22px}
+.cta a{display:inline-block;background:var(--acc);color:#fff;font-weight:800;padding:14px 30px;border-radius:12px}
+footer{padding:32px 0 46px;text-align:center;color:var(--mut);font-size:14px;border-top:1px solid var(--line);margin-top:40px}
+@media(max-width:820px){.works{grid-template-columns:1fr}.about{grid-template-columns:1fr}.nav ul{display:none;position:absolute;top:100%;inset-inline:0;background:var(--bg);border-bottom:1px solid var(--line);flex-direction:column;padding:16px 20px;gap:12px}#mt:checked~.nav ul{display:flex}.burger{display:block}.nav{position:relative}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap nav">
+  <a class="logo" href="#">يوسف<span>.</span></a>
+  <input type="checkbox" id="mt"><label class="burger" for="mt">☰</label>
+  <ul><li><a href="#work">الأعمال</a></li><li><a href="#about">عني</a></li><li><a href="#contact">تواصل</a></li></ul>
+  <a class="contact-btn" href="#contact">لنعمل معاً</a>
+ </div>
+</header>
+<div class="hero wrap">
+ <span class="avail">متاح لمشاريع جديدة</span>
+ <h1>أصمم واجهات<br>تُباع <em>وتُحب</em></h1>
+ <p>يوسف الخطيب، مصمم واجهات ومطور ويب. أحوّل الأفكار إلى مواقع سريعة، أنيقة، وسهلة الاستخدام.</p>
+ <div class="btns"><a class="btn solid" href="#work">شاهد أعمالي</a><a class="btn" href="#contact">راسلني</a></div>
+</div>
+<div class="marquee"><span>تصميم واجهات</span><span>·</span><span>تطوير مواقع</span><span>·</span><span>متاجر إلكترونية</span><span>·</span><span>هوية بصرية</span><span>·</span><span>تحسين تجربة المستخدم</span></div>
+<section id="work">
+ <div class="wrap">
+  <div class="sec-head"><h2>أعمال مختارة</h2><p>مشاريع حديثة من مواقع ومتاجر ولوحات تحكم.</p></div>
+  <div class="works">
+   <a class="work" href="#"><div class="cover w1">01</div><div class="body"><small>متجر إلكتروني</small><h3>متجر أناقة</h3><p>تجربة شراء سلسة مع صفحة منتج سريعة.</p></div></a>
+   <a class="work" href="#"><div class="cover w2">02</div><div class="body"><small>موقع تعريفي</small><h3>عيادة نور</h3><p>حجز مواعيد بواجهة هادئة وسهلة.</p></div></a>
+   <a class="work" href="#"><div class="cover w3">03</div><div class="body"><small>تطبيق ويب</small><h3>لوحة تحليلات</h3><p>تصور بيانات واضح لمتخذي القرار.</p></div></a>
+   <a class="work" href="#"><div class="cover w4">04</div><div class="body"><small>هوية بصرية</small><h3>مقهى الرصيف</h3><p>هوية متكاملة وتصميم موقع حجوزات.</p></div></a>
+  </div>
+ </div>
+</section>
+<section id="about">
+ <div class="wrap about">
+  <div>
+   <h2>تصميم يخدم الهدف</h2>
+   <p>بدأت رحلتي في التصميم قبل سبع سنوات، ومنذها وأنا أركّز على شيء واحد: أن يخرج الموقع بأسرع وأجمل شكل ممكن، دون تعقيد على الزائر.</p>
+   <p>أعمل مع أصحاب الأعمال والأندية الصغيرة والفرق الناشئة، من الفكرة الأولى إلى الإطلاق.</p>
+   <div class="chips"><span class="chip">Figma</span><span class="chip">HTML/CSS</span><span class="chip">JavaScript</span><span class="chip">React</span><span class="chip">SEO</span><span class="chip">Motion</span></div>
+  </div>
+  <div class="side">
+   <h3>لمحة سريعة</h3>
+   <div class="row"><span>الخبرة</span><b>+7 سنوات</b></div>
+   <div class="row"><span>مشاريع منجزة</span><b>+60 مشروعاً</b></div>
+   <div class="row"><span>الرد</span><b>خلال 24 ساعة</b></div>
+   <div class="row"><span>الموقع</span><b>الرياض، عن بُعد</b></div>
+  </div>
+ </div>
+</section>
+<section id="contact">
+ <div class="wrap">
+  <div class="cta">
+   <h2>لديك مشروع في بالك؟</h2>
+   <p>أخبرني عنه في سطرين، وسأرد عليك بفكرة أولية خلال 24 ساعة.</p>
+   <a href="mailto:hello@example.com">hello@example.com</a>
+  </div>
+ </div>
+</section>
+<footer><div class="wrap">© 2026 يوسف الخطيب · صُمم بعناية</div></footer>
+</body>
+</html>

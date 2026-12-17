@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>النخبة للمحاماة والاستشارات القانونية</title>
+<meta name="description" content="مكتب النخبة للمحاماة: استشارات قانونية للشركات والأفراد، قضايا تجارية وعمالية وعقارية وتحكيم.">
+<style>
+:root{--bg:#f5f0e6;--card:#fffdf8;--green:#0d2b22;--green2:#144234;--gold:#b99045;--gold2:#d8b97c;--ink:#17231f;--mut:#6b7a73;--line:#e3dccd}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'Segoe UI',Tahoma,'Noto Kufi Arabic',system-ui,sans-serif;line-height:1.8;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:auto;padding:0 20px}
+header{position:sticky;top:0;z-index:40;background:var(--green);color:#f5f0e6;border-bottom:1px solid rgba(255,255,255,.08)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px}
+.logo i{width:36px;height:36px;border-radius:8px;border:1.5px solid var(--gold);color:var(--gold);display:grid;place-items:center;font-style:normal;font-size:17px}
+.nav ul{display:flex;list-style:none;gap:22px;font-size:15px;color:#c7d3cd}
+.nav ul a:hover{color:var(--gold2)}
+.cta{border:1.5px solid var(--gold);color:var(--gold2);font-weight:700;padding:9px 18px;border-radius:8px;font-size:14px}
+#mt{display:none}.burger{display:none;font-size:24px;cursor:pointer;color:var(--gold2)}
+.hero{padding:70px 0 56px;background:radial-gradient(700px 380px at 85% 0%,#e9dfc8,transparent 70%)}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:38px;align-items:center}
+.kicker{display:inline-block;border:1px solid var(--gold);color:var(--gold);font-weight:700;font-size:13px;padding:4px 14px;border-radius:999px;margin-bottom:18px}
+h1{font-size:clamp(30px,4.8vw,52px);line-height:1.35;font-weight:800;letter-spacing:-.3px}
+h1 span{color:var(--gold)}
+.lead{color:var(--mut);font-size:clamp(16px,2.2vw,18px);margin:16px 0 24px;max-width:50ch}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:13px 26px;border-radius:8px;font-weight:700;font-size:15px;background:var(--green);color:#f5f0e6;border:1.5px solid var(--green)}
+.btn.ghost{background:transparent;color:var(--green);border-color:var(--green)}
+.btn:hover{opacity:.92;transform:translateY(-1px)}
+.crest{height:360px;border-radius:14px;background:linear-gradient(160deg,var(--green2),var(--green));display:grid;place-items:center;border:1px solid rgba(185,144,69,.35);position:relative;overflow:hidden}
+.crest:after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 70% 20%,rgba(216,185,124,.25),transparent 45%)}
+.crest .mark{text-align:center;color:var(--gold2)}
+.crest .mark b{display:block;font-size:70px;line-height:1}
+.crest .mark span{letter-spacing:5px;font-size:14px;color:#c7d3cd}
+section{padding:62px 0}
+.sec-head{margin-bottom:32px;max-width:640px}
+.sec-head small{color:var(--gold);font-weight:700;letter-spacing:1px}
+.sec-head h2{font-size:clamp(26px,3.8vw,38px);margin-top:4px}
+.sec-head p{color:var(--mut);margin-top:8px}
+.areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.area{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;border-top:3px solid var(--gold)}
+.area b{font-size:22px;color:var(--gold)}
+.area h3{font-size:18px;margin:8px 0 6px}
+.area p{color:var(--mut);font-size:14px}
+.band{background:var(--green);color:#f5f0e6;border-radius:14px;padding:32px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+.band b{display:block;font-size:32px;color:var(--gold2)}
+.band span{color:#b9c7c0;font-size:13px}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.member{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;text-align:center}
+.member .av{width:74px;height:74px;border-radius:50%;background:linear-gradient(135deg,var(--green2),var(--green));color:var(--gold2);display:grid;place-items:center;font-size:24px;font-weight:800;margin:0 auto 12px}
+.member h3{font-size:18px}
+.member p{color:var(--mut);font-size:13px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.step:before{counter-increment:s;content:'0' counter(s);color:var(--gold);font-weight:800;font-size:14px}
+.step h3{font-size:17px;margin:6px 0}
+.step p{color:var(--mut);font-size:14px}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start}
+.contact form{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;display:grid;gap:12px}
+.contact input,.contact textarea,.contact select{width:100%;border:1px solid var(--line);background:#fff;padding:12px 14px;border-radius:10px;font-family:inherit;font-size:15px;outline:none}
+.contact input:focus,.contact textarea:focus{border-color:var(--gold)}
+.contact button{background:var(--green);color:#f5f0e6;border:0;padding:14px;border-radius:10px;font-weight:800;font-family:inherit;font-size:15px;cursor:pointer}
+.info h3{font-size:20px;margin-bottom:12px}
+.info p{color:var(--mut);font-size:15px;margin-bottom:10px}
+.info p b{color:var(--ink)}
+footer{background:var(--green);color:#b9c7c0;padding:28px 0;font-size:14px;text-align:center;margin-top:20px}
+@media(max-width:820px){.hero-grid,.contact{grid-template-columns:1fr}.crest{height:280px;order:-1}.band{grid-template-columns:1fr 1fr}.nav ul{display:none;position:absolute;top:100%;inset-inline:0;background:var(--green);flex-direction:column;padding:16px 20px;gap:12px}#mt:checked~.nav ul{display:flex}.burger{display:block}.nav{position:relative}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap nav">
+  <a class="logo" href="#"><i>⚖</i> النخبة للمحاماة</a>
+  <input type="checkbox" id="mt"><label class="burger" for="mt">☰</label>
+  <ul><li><a href="#areas">مجالات العمل</a></li><li><a href="#team">الفريق</a></li><li><a href="#process">كيف نعمل</a></li><li><a href="#contact">استشارة</a></li></ul>
+  <a class="cta" href="#contact">احجز استشارة</a>
+ </div>
+</header>
+<div class="hero">
+ <div class="wrap hero-grid">
+  <div>
+   <span class="kicker">محامون ومستشارون قانونيون</span>
+   <h1>خبرة <span>تحمي حقوقك</span>،<br>وثقة تبني قرارك</h1>
+   <p class="lead">نرافق الشركات والأفراد في قضاياهم التجارية والعمالية والعقارية، بصياغة دقيقة واستراتيجية واضحة من أول جلسة.</p>
+   <div class="btns"><a class="btn" href="#contact">احجز استشارة</a><a class="btn ghost" href="#areas">مجالات العمل</a></div>
+  </div>
+  <div class="crest">
+   <div class="mark"><b>⚖</b><span>النخبة</span></div>
+  </div>
+ </div>
+</div>
+<section id="areas">
+ <div class="wrap">
+  <div class="sec-head"><small>ممارساتنا</small><h2>مجالات العمل</h2><p>نتعامل مع القضايا المعقدة بمنهجية هادئة ونتائج مدروسة.</p></div>
+  <div class="areas">
+   <div class="area"><b>01</b><h3>القضايا التجارية</h3><p>العقود، النزاعات التجارية، التأسيس وحماية العلامات التجارية.</p></div>
+   <div class="area"><b>02</b><h3>قضايا العمل</h3><p>عقود الموظفين، الفصل التعسفي، والتسويات العمالية.</p></div>
+   <div class="area"><b>03</b><h3>الأحوال الشخصية</h3><p>قضايا الأسرة والحضانة والوصايا بتعامل إنساني وسري.</p></div>
+   <div class="area"><b>04</b><h3>العقارات</h3><p>نقل الملكية، نزاعات الإيجار، ومشاريع التطوير العقاري.</p></div>
+   <div class="area"><b>05</b><h3>التحكيم</h3><p>تمثيل العملاء أمام هيئات التحكيم المحلية والدولية.</p></div>
+   <div class="area"><b>06</b><h3>الاستشارات القانونية</h3><p>عقود ومراجعات وامتثال مستمر للشركات مقابل أتعاب شهرية.</p></div>
+  </div>
+ </div>
+</section>
+<section>
+ <div class="wrap">
+  <div class="band">
+   <div><b>+18</b><span>سنة ممارسة</span></div>
+   <div><b>+600</b><span>قضية منجزة</span></div>
+   <div><b>%92</b><span>نسبة نجاح</span></div>
+   <div><b>24/7</b><span>تواصل للعملاء</span></div>
+  </div>
+ </div>
+</section>
+<section id="team">
+ <div class="wrap">
+  <div class="sec-head"><small>فريقنا</small><h2>محامون بخبرة عملية</h2></div>
+  <div class="team">
+   <div class="member"><div class="av">ع.م</div><h3>عبدالله المنصور</h3><p>شريك مؤسس · المحاماة التجارية</p></div>
+   <div class="member"><div class="av">س.ح</div><h3>سارة الحامد</h3><p>شريكة · التحكيم والنزاعات</p></div>
+   <div class="member"><div class="av">م.ق</div><h3>محمد القحطاني</h3><p>مستشار · العقارات والعمل</p></div>
+  </div>
+ </div>
+</section>
+<section id="process">
+ <div class="wrap">
+  <div class="sec-head"><small>منهجيتنا</small><h2>كيف نعمل</h2></div>
+  <div class="steps">
+   <div class="step"><h3>جلسة استماع</h3><p>نفهم القصة كاملة ونحدد المستندات المطلوبة.</p></div>
+   <div class="step"><h3>تقييم قانوني</h3><p>رأي مكتوب يشرح الخيارات والمخاطر بصراحة.</p></div>
+   <div class="step"><h3>خطة عمل</h3><p>نحدد الخطوات والجدول والتكلفة قبل البدء.</p></div>
+   <div class="step"><h3>متابعة مستمرة</h3><p>تحديثات دورية من فريقك المختص حتى الإغلاق.</p></div>
+  </div>
+ </div>
+</section>
+<section id="contact">
+ <div class="wrap contact">
+  <div>
+   <div class="sec-head" style="margin-bottom:16px"><small>تواصل</small><h2>احجز استشارتك</h2><p>أخبرنا باختصار عن موضوعك، وسيعود إليك أحد محامينا خلال يوم عمل.</p></div>
+   <div class="info">
+    <h3>المكتب الرئيسي</h3>
+    <p>برج المملكة، طريق الملك فهد، الرياض</p>
+    <p><b>الهاتف:</b> 011 000 0000</p>
+    <p><b>البريد:</b> info@example.com</p>
+    <p><b>الدوام:</b> الأحد - الخميس، 8 ص - 5 م</p>
+   </div>
+  </div>
+  <form onsubmit="event.preventDefault();this.reset();alert('تم استلام طلبك، سنتواصل معك قريباً');">
+   <input required placeholder="الاسم الكامل">
+   <input required type="tel" placeholder="رقم الجوال" dir="ltr">
+   <select><option>قضية تجارية</option><option>قضية عمالية</option><option>أحوال شخصية</option><option>عقاري</option><option>استشارة عامة</option></select>
+   <textarea rows="4" placeholder="وصف مختصر لموضوعك"></textarea>
+   <button type="submit">أرسل الطلب</button>
+  </form>
+ </div>
+</section>
+<footer><div class="wrap">© 2026 مكتب النخبة للمحاماة والاستشارات القانونية · جميع الحقوق محفوظة</div></footer>
+</body>
+</html>

@@ -4,54 +4,120 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>قوالبك المستقبلية | قوالب مواقع جاهزة بالعربية</title>
-<meta name="description" content="قوالب مواقع جاهزة بالعربية: 23 قالباً بصفحة واحدة لكل مجال، معاينة محمية وشراء فوري.">
+<meta name="description" content="قوالب مواقع جاهزة بالعربية: 27 قالباً بصفحة واحدة لكل مجال، معاينة محمية وشراء فوري.">
 <style>
-:root{--blue:#1e3a8a;--blue2:#2563eb;--brown:#7c4a21;--brown2:#a3662e;--cream:#fdfaf5;--white:#ffffff;--ink:#1c2434;--mut:#5b667a;--line:#e4dcd0}
+:root{--blue:#1e3a8a;--blue2:#2563eb;--blue3:#3b82f6;--brown:#7c4a21;--brown2:#a3662e;--cream:#fdfaf5;--white:#ffffff;--ink:#1c2434;--mut:#5b667a;--line:#e4dcd0;--gold:#c98a3c}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--cream);color:var(--ink);font-family:'Noto Kufi Arabic','Segoe UI',system-ui,Tahoma,sans-serif;line-height:1.75}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:'Noto Kufi Arabic','Segoe UI',system-ui,Tahoma,sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-header.top{background:linear-gradient(135deg,var(--blue) 0%,#0f2557 60%,#362414 100%);color:#fff;padding:16px 0;position:sticky;top:0;z-index:10;box-shadow:0 4px 20px rgba(15,37,87,.25)}
+
+/* ===== Header ===== */
+header.top{background:linear-gradient(135deg,rgba(30,58,138,.97) 0%,rgba(15,37,87,.97) 55%,rgba(54,36,20,.97) 100%);color:#fff;padding:14px 0;position:sticky;top:0;z-index:30;box-shadow:0 4px 24px rgba(15,37,87,.28);backdrop-filter:blur(12px)}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;letter-spacing:.3px}
-.brand i{display:inline-block;width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#fff,var(--brown2));box-shadow:inset 0 0 0 3px rgba(255,255,255,.35)}
-.nav a{color:#fff;font-weight:600;opacity:.9;font-size:15px}
-.hero{padding:56px 0 34px;text-align:center}
-.hero h1{font-size:clamp(28px,5.4vw,48px);margin:0 0 8px;color:var(--blue);font-weight:800;line-height:1.25}
-.hero h1 span{color:var(--brown2)}
-.hero p{color:var(--mut);font-size:clamp(15px,2.4vw,19px);max-width:640px;margin:0 auto}
-.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:20px}
-.chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--blue);font-weight:600}
-.grid{display:grid;gap:24px;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));padding:12px 0 44px}
-.card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(30,58,138,.08);transition:transform .25s,box-shadow .25s;display:flex;flex-direction:column}
-.card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(30,58,138,.16)}
+.brand i{display:inline-block;width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#fff,var(--brown2));box-shadow:inset 0 0 0 3px rgba(255,255,255,.35),0 6px 16px rgba(0,0,0,.25);animation:logoPulse 5s ease-in-out infinite}
+.nav-links{display:flex;gap:14px;align-items:center}
+.nav a{color:#fff;font-weight:600;opacity:.92;font-size:15px;position:relative}
+.nav a.acct{border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 14px;transition:.25s}
+.nav a.acct:hover{background:rgba(255,255,255,.14);opacity:1}
+
+/* ===== Hero ===== */
+.hero{position:relative;padding:64px 0 44px;text-align:center;overflow:hidden;isolation:isolate}
+.hero:before,.hero:after{content:'';position:absolute;z-index:-1;border-radius:50%;filter:blur(60px);opacity:.5;animation:drift 14s ease-in-out infinite alternate}
+.hero:before{width:420px;height:420px;background:radial-gradient(circle,rgba(59,130,246,.45),transparent 68%);top:-180px;inset-inline-start:-120px}
+.hero:after{width:360px;height:360px;background:radial-gradient(circle,rgba(201,138,60,.42),transparent 68%);bottom:-160px;inset-inline-end:-100px;animation-delay:-6s}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 16px;font-size:13px;font-weight:700;color:var(--brown);box-shadow:0 8px 22px rgba(30,58,138,.08);margin-bottom:14px}
+.hero-badge i{width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,var(--blue2),var(--gold));animation:blink 2.4s ease-in-out infinite}
+.hero h1{font-size:clamp(30px,5.6vw,52px);margin:0 0 12px;color:var(--blue);font-weight:800;line-height:1.25;letter-spacing:-.5px}
+.hero h1 span{background:linear-gradient(110deg,var(--blue2),var(--gold),var(--brown2),var(--blue2));background-size:280% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+.hero p{color:var(--mut);font-size:clamp(15px,2.4vw,19px);max-width:660px;margin:0 auto}
+.hero-stats{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:24px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 20px;min-width:110px;box-shadow:0 8px 24px rgba(30,58,138,.07);transition:transform .25s,box-shadow .25s}
+.stat:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(30,58,138,.13)}
+.stat b{display:block;font-size:21px;color:var(--blue);line-height:1.3}
+.stat span{font-size:12px;color:var(--mut);font-weight:600}
+
+/* ===== Toolbar ===== */
+.toolbar{background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px 16px;box-shadow:0 10px 30px rgba(30,58,138,.07);margin:8px 0 22px;display:flex;flex-direction:column;gap:12px}
+.toolbar-top{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.search-box{flex:1;min-width:220px;position:relative}
+.search-box input{width:100%;border:1px solid var(--line);background:var(--cream);border-radius:12px;padding:10px 40px 10px 14px;font:inherit;font-size:15px;color:var(--ink);outline:none;transition:.2s}
+.search-box input:focus{border-color:var(--blue2);box-shadow:0 0 0 3px rgba(37,99,235,.12);background:#fff}
+.search-box span{position:absolute;inset-inline-end:13px;top:50%;transform:translateY(-50%);opacity:.55;font-size:15px}
+.count{font-size:14px;color:var(--mut);font-weight:600;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--cream);border:1px solid var(--line);border-radius:999px;padding:6px 15px;font-size:14px;color:var(--blue);font-weight:700;cursor:pointer;font-family:inherit;transition:.2s}
+.chip:hover{border-color:var(--blue2);color:var(--blue2)}
+.chip.on{background:linear-gradient(135deg,var(--blue),var(--blue2));border-color:transparent;color:#fff;box-shadow:0 6px 16px rgba(37,99,235,.25)}
+
+/* ===== Grid & Cards ===== */
+.grid{display:grid;gap:24px;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));padding:4px 0 44px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(30,58,138,.08);transition:transform .3s cubic-bezier(.2,.7,.3,1),box-shadow .3s,border-color .3s;display:flex;flex-direction:column;position:relative}
+.card:hover{transform:translateY(-7px);box-shadow:0 22px 46px rgba(30,58,138,.17);border-color:rgba(37,99,235,.35)}
+.card.reveal{opacity:0;transform:translateY(26px)}
+.card.reveal.in{opacity:1;transform:none;transition:opacity .6s,transform .6s cubic-bezier(.2,.7,.3,1)}
+.card.reveal.in:hover{transform:translateY(-7px)}
+.card.hide{display:none}
 .frame{position:relative;height:230px;background:#eef2fb;border-bottom:1px solid var(--line);overflow:hidden}
-.frame iframe{position:absolute;top:0;right:0;border:0;transform-origin:top right;pointer-events:none;background:#fff}
+.frame iframe{position:absolute;top:0;right:0;border:0;transform-origin:top right;pointer-events:none;background:#fff;transition:transform .5s}
+.frame:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 70%,rgba(15,37,87,.12));opacity:0;transition:.3s;pointer-events:none}
+.card:hover .frame:after{opacity:1}
+.badge{position:absolute;top:10px;inset-inline-start:10px;z-index:2;font-size:11px;font-weight:800;color:#fff;padding:3px 10px;border-radius:999px;background:linear-gradient(135deg,var(--brown2),var(--brown));box-shadow:0 5px 14px rgba(124,74,33,.35)}
+.badge.hot{background:linear-gradient(135deg,var(--blue2),var(--blue))}
 .card-body{padding:16px 18px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
 .head-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .tag{background:#eff4ff;color:var(--blue2);font-size:13px;font-weight:700;border-radius:999px;padding:3px 12px}
 .tag.new{background:#fff4e6;color:#b45309}
-.price{color:var(--brown);font-weight:800;font-size:18px}
-.card h3{margin:4px 0 0;font-size:20px;color:var(--blue)}
+.price{color:var(--brown);font-weight:800;font-size:18px;letter-spacing:-.3px}
+.card h3{margin:4px 0 0;font-size:20px;color:var(--blue);line-height:1.4}
 .card p{margin:0;color:var(--mut);font-size:15px;flex:1}
 .actions{display:flex;gap:10px;margin-top:12px}
-.btn{flex:1;text-align:center;text-decoration:none;font-weight:700;border-radius:12px;padding:10px 12px;font-size:15px}
+.btn{flex:1;text-align:center;text-decoration:none;font-weight:700;border-radius:12px;padding:10px 12px;font-size:15px;transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
 .btn.primary{background:#fff;color:var(--blue2);border:2px solid var(--blue2)}
+.btn.primary:hover{background:#eff4ff;box-shadow:0 8px 20px rgba(37,99,235,.18)}
 .btn.secondary{background:var(--brown2);color:#fff}
-footer{background:var(--blue);color:#cfd9ee;padding:30px 0;text-align:center;font-size:15px}
-footer b{color:#fff}
+.btn.secondary:hover{background:var(--brown);box-shadow:0 8px 20px rgba(124,74,33,.28)}
+.empty{display:none;text-align:center;color:var(--mut);padding:40px 10px 60px;font-size:16px}
+.empty.on{display:block}
+
+/* ===== Footer ===== */
+footer{background:linear-gradient(135deg,var(--blue) 0%,#0f2557 70%,#362414 100%);color:#cfd9ee;padding:36px 0 26px;font-size:15px;margin-top:10px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:flex-start}
+.foot b{color:#fff;font-size:19px;display:block;margin-bottom:4px}
+.foot p{margin:0;max-width:420px;font-size:14px;opacity:.85}
+.foot-links{display:flex;flex-direction:column;gap:6px;font-size:14px}
+.foot-links a{opacity:.85;transition:.2s}
+.foot-links a:hover{opacity:1;color:#fff}
+.copy{border-top:1px solid rgba(255,255,255,.14);margin-top:22px;padding-top:14px;font-size:13px;opacity:.7;text-align:center}
+
+@keyframes shine{to{background-position:280% 50%}}
+@keyframes drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(40px,26px,0) scale(1.12)}}
+@keyframes blink{50%{opacity:.35;transform:scale(.75)}}
+@keyframes logoPulse{50%{transform:rotate(6deg) scale(1.05)}}
+
 @media (max-width:640px){
  .wrap{padding:0 14px}
- .hero{padding:34px 0 20px}
+ .hero{padding:36px 0 24px}
  .hero h1{font-size:26px}
  .hero p{font-size:14px}
- .chips{gap:6px;margin-top:14px}
+ .hero-stats{gap:6px;margin-top:16px}
+ .stat{padding:7px 12px;min-width:86px;border-radius:12px}
+ .stat b{font-size:16px}
+ .stat span{font-size:10px}
+ .toolbar{padding:10px;border-radius:16px;gap:9px;margin-bottom:14px}
+ .search-box input{font-size:13px;padding:8px 34px 8px 10px}
+ .count{font-size:11px}
+ .chips{gap:6px}
  .chip{font-size:11px;padding:4px 10px}
  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:8px 0 30px}
  .card{border-radius:14px}
  .card:hover{transform:none}
+ .card.reveal.in:hover{transform:none}
  .frame{height:150px}
+ .badge{top:7px;inset-inline-start:7px;font-size:9px;padding:2px 7px}
  .card-body{padding:10px 10px 12px;gap:4px}
  .tag{font-size:10px;padding:1px 8px}
  .price{font-size:13px}
@@ -61,7 +127,14 @@ footer b{color:#fff}
  .btn{padding:7px 6px;font-size:12px;border-radius:9px}
  .brand{font-size:16px}
  .brand i{width:26px;height:26px}
- .nav a{font-size:13px}
+ .nav a{font-size:12px}
+ .nav-links{gap:8px}
+ .nav a.acct{padding:4px 10px}
+ .foot{flex-direction:column;gap:14px}
+}
+@media (prefers-reduced-motion:reduce){
+ *{animation:none!important;transition:none!important}
+ .card.reveal{opacity:1;transform:none}
 }
 </style>
 </head>
@@ -69,53 +142,86 @@ footer b{color:#fff}
 <header class="top">
   <div class="wrap nav">
     <div class="brand"><i></i> قوالبك المستقبلية</div>
-    <span style="display:flex;gap:14px;align-items:center"><a href="https://noor-pay-innovations8.vercel.app/api/account">حسابي</a><a href="#templates">القوالب (٢٣)</a></span>
+    <span class="nav-links"><a class="acct" href="https://noor-pay-innovations8.vercel.app/api/account">حسابي</a><a href="#templates">القوالب (٢٧)</a></span>
   </div>
 </header>
 
 <section class="hero wrap">
+  <span class="hero-badge"><i></i> قوالب HTML عربية جاهزة للنشر في دقائق</span>
   <h1>قوالب مواقع <span>جاهزة</span> لكل مشروع</h1>
-  <p>ثلاثة وعشرون قالباً بصفحة واحدة بالعربية، كل قالب ملف HTML واحد بدون أي اعتماد خارجي، بحركة وتفاعل حقيقي. عاين مجاناً ثم اشترِ القالب الذي يعجبك.</p>
-  <div class="chips">
-    <span class="chip">٢٣ قالباً</span>
-    <span class="chip">عربي RTL</span>
-    <span class="chip">متوافق مع الجوال</span>
-    <span class="chip">من ١٠$ إلى ٢٥$</span>
-    <span class="chip">حركة وتفاعل</span>
+  <p>سبعة وعشرون قالباً بصفحة واحدة بالعربية، كل قالب ملف HTML واحد بدون أي اعتماد خارجي، بحركة وتفاعل حقيقي. عاين مجاناً ثم اشترِ القالب الذي يعجبك.</p>
+  <div class="hero-stats">
+    <div class="stat"><b>٢٧</b><span>قالباً جاهزاً</span></div>
+    <div class="stat"><b>RTL</b><span>عربي أصلي</span></div>
+    <div class="stat"><b>100%</b><span>متوافق مع الجوال</span></div>
+    <div class="stat"><b>10$–25$</b><span>سعر مرة واحدة</span></div>
   </div>
 </section>
 
 <main class="wrap" id="templates">
-  <div class="grid">
-    <article class="card"><div class="frame"><iframe loading="lazy" src="templates/academy/" title="أكاديمية نُخبة"></iframe></div><div class="card-body"><div class="head-row"><span class="tag">تعليم</span><span class="price">20$</span></div><h3>أكاديمية نُخبة</h3><p>دورات عملية بمسارات واضحة، خطط اشتراك، وآراء متدربين.</p><div class="actions"><a class="btn primary" href="preview.html?t=academy">معاينة</a><a class="btn secondary" href="https://noor-pay-innovations8.vercel.app/api/pay?t=academy&a=20">اشترِ — 20$</a></div></div></article>
-    <article class="card"><div class="frame"><iframe loading="lazy" src="templates/cars/" title="معرض الواحة للسيارات"></iframe></div><div class="card-body"><div class="head-row"><span class="tag">سيارات</span><span class="price">20$</span></div><h3>معرض الواحة للسيارات</h3><p>عرض سيارات مع فلترة، أقساط تقريبية، ونموذج بيع سيارتك.</p><div class="actions"><a class="btn primary" href="preview.html?t=cars">معاينة</a><a class="btn secondary" href="https://noor-pay-innovations8.vercel.app/api/pay?t=cars&a=20">اشترِ — 20$</a></div></div></article>
-    <article class="card"><div class="frame"><iframe loading="lazy" src="templates/travel/" title="رحلات"></iframe></div><div class="card-body"><div class="head-row"><span class="tag">سفر وسياحة</span><span class="price">15$</span></div><h3>رحلات</h3><p>وجهات وباقات سفر مع خطة رحلة واضحة ونموذج حجز.</p><div class="actions"><a class="btn primary" href="preview.html?t=travel">معاينة</a><a class="btn secondary" href="https://noor-pay-innovations8.vercel.app/api/pay?t=travel&a=15">اشترِ — 15$</a></div></div></article>
-    <article class="card"><div class="frame"><iframe loading="lazy" src="templates/clinic/" title="عيادة الشفاء"></iframe></div><div class="card-body"><div class="head-row"><span class="tag">صحة</span><span class="price">20$</span></div><h3>عيادة الشفاء</h3><p>خدمات طبية، فريق أطباء، وحجز موعد بخطوات بسيطة.</p><div class="actions"><a class="btn primary" href="preview.html?t=clinic">معاينة</a><a class="btn secondary" href="https://noor-pay-innovations8.vercel.app/api/pay?t=clinic&a=20">اشترِ — 20$</a></div></div></article>
-    <article class="card"><div class="frame"><iframe loading="lazy" src="templates/barber/" title="باربر رويال"></iframe></div><div class="card-body"><div class="head-row"><span class="tag">حلاقة</span><span class="price">12$</span></div><h3>باربر رويال</h3><p>قائمة خدمات بأسعارها، فريق، معرض أعمال، وحجز موعد.</p><div class="actions"><a class="btn primary" href="preview.html?t=barber">معاينة</a><a class="btn secondary" href="https://noor-pay-innovations8.vercel.app/api/pay?t=barber&a=12">اشترِ — 12$</a></div></div></article>
-    <article class="card"><div class="frame"><iframe loading="lazy" src="templates/events/" title="لمسة فرح"></iframe></div><div class="card-body"><div class="head-row"><span class="tag">مناسبات وأعراس</span><span class="price">15$</span></div><h3>لمسة فرح</h3><p>تنظيم أعراس ومناسبات مع باقات ومعرض صور ونموذج عرض سعر.</p><div class="actions"><a class="btn primary" href="preview.html?t=events">معاينة</a><a class="btn secondary" href="https://noor-pay-innovations8.vercel.app/api/pay?t=events&a=15">اشترِ — 15$</a></div></div></article>
-    <article class="card"><div class="frame"><iframe loading="lazy" src="templates/consulting/" title="مدار للاستشارات"></iframe></div><div class="card-body"><div class="head-row"><span class="tag">استشارات</span><span class="price">20$</span></div><h3>مدار للاستشارات</h3><p>خدمات استشارية مع مؤشرات أداء ومنهجية عمل وحالة نجاح.</p><div class="actions"><a class="btn primary" href="preview.html?t=consulting">معاينة</a><a class="btn secondary" href="https://noor-pay-innovations8.vercel.app/api/pay?t=consulting&a=20">اشترِ — 20$</a></div></div></article>
-    <article class="card"><div class="frame"><iframe loading="lazy" src="templates/app/" title="مِذكرة"></iframe></div><div class="card-body"><div class="head-row"><span class="tag">تطبيق جوال</span><span class="price">20$</span></div><h3>مِذكرة</h3><p>صفحة هبوط لتطبيق جوال مع محاكاة هاتف ومزايا وأسئلة شائعة.</p><div class="actions"><a class="btn primary" href="preview.html?t=app">معاينة</a><a class="btn secondary" href="https://noor-pay-innovations8.vercel.app/api/pay?t=app&a=20">اشترِ — 20$</a></div></div></article>
-    <article class="card"><div class="frame"><iframe loading="lazy" src="templates/construction/" title="أساس للمقاولات"></iframe></div><div class="card-body"><div class="head-row"><span class="tag">مقاولات</span><span class="price">15$</span></div><h3>أساس للمقاولات</h3><p>خدمات بناء وتشطيبات مع مشاريع منجزة ونموذج طلب عرض سعر.</p><div class="actions"><a class="btn primary" href="preview.html?t=construction">معاينة</a><a class="btn secondary" href="https://noor-pay-innovations8.vercel.app/api/pay?t=construction&a=15">اشترِ — 15$</a></div></div></article>
-    <article class="card"><div class="frame"><iframe loading="lazy" src="templates/delivery/" title="دليفري"></iframe></div><div class="card-body"><div class="head-row"><span class="tag">توصيل وطلبات</span><span class="price">18$</span></div><h3>دليفري</h3><p>قائمة طعام بأسعار مع سلة تفاعلية ونموذج طلب وتوصيل.</p><div class="actions"><a class="btn primary" href="preview.html?t=delivery">معاينة</a><a class="btn secondary" href="https://noor-pay-innovations8.vercel.app/api/pay?t=delivery&a=18">اشترِ — 18$</a></div></div></article>
-    <article class="card"><div class="frame"><iframe loading="lazy" src="templates/restaurant/" title="نار وطين"></iframe></div><div class="card-body"><div class="head-row"><span class="tag">مطاعم</span><span class="price">15$</span></div><h3>نار وطين</h3><p>مشاوي على الحطب وأطباق شرقية، مع قائمة أسعار وحجز طاولة وأوقات عمل.</p><div class="actions"><a class="btn primary" href="preview.html?t=restaurant">معاينة</a><a class="btn secondary" href="https://noor-pay-innovations8.vercel.app/api/pay?t=restaurant&a=15">اشترِ — 15$</a></div></div></article>
-    <article class="card"><div class="frame"><iframe loading="lazy" src="templates/coffee/" title="قهوة الرصيف"></iframe></div><div class="card-body"><div class="head-row"><span class="tag">مقاهي</span><span class="price">12$</span></div><h3>قهوة الرصيف</h3><p>محمصة مختصة بمنيو واضح وأوقات عمل وحجز طاولة بتصميم دافئ.</p><div class="actions"><a class="btn primary" href="preview.html?t=coffee">معاينة</a><a class="btn secondary" href="https://noor-pay-innovations8.vercel.app/api/pay?t=coffee&a=12">اشترِ — 12$</a></div></div></article>
-    <article class="card"><div class="frame"><iframe loading="lazy" src="templates/dental/" title="لمسة للأسنان"></iframe></div><div class="card-body"><div class="head-row"><span class="tag">عيادات</span><span class="price">15$</span></div><h3>لمسة للأسنان</h3><p>خدمات الأسنان، أسئلة شائعة ونموذج حجز موعد.</p><div class="actions"><a class="btn primary" href="preview.html?t=dental">معاينة</a><a class="btn secondary" href="https://noor-pay-innovations8.vercel.app/api/pay?t=dental&a=15">اشترِ — 15$</a></div></div></article>
-    <article class="card"><div class="frame"><iframe loading="lazy" src="templates/realestate/" title="دار العقارية"></iframe></div><div class="card-body"><div class="head-row"><span class="tag">عقارات</span><span class="price">18$</span></div><h3>دار العقارية</h3><p>عروض شقق وفلل بأسلوب راقٍ، بحث سريع وخدمات إدارة أملاك.</p><div class="actions"><a class="btn primary" href="preview.html?t=realestate">معاينة</a><a class="btn secondary" href="https://noor-pay-innovations8.vercel.app/api/pay?t=realestate&a=18">اشترِ — 18$</a></div></div></article>
-    <article class="card"><div class="frame"><iframe loading="lazy" src="templates/law/" title="النخبة للمحاماة"></iframe></div><div class="card-body"><div class="head-row"><span class="tag">محاماة</span><span class="price">15$</span></div><h3>النخبة للمحاماة</h3><p>مجالات العمل، الفريق، منهجية واضحة ونموذج استشارة قانونية.</p><div class="actions"><a class="btn primary" href="preview.html?t=law">معاينة</a><a class="btn secondary" href="https://noor-pay-innovations8.vercel.app/api/pay?t=law&a=15">اشترِ — 15$</a></div></div></article>
-    <article class="card"><div class="frame"><iframe loading="lazy" src="templates/salon/" title="صالون غادة"></iframe></div><div class="card-body"><div class="head-row"><span class="tag">صالونات</span><span class="price">12$</span></div><h3>صالون غادة</h3><p>خدمات الشعر والمكياج والأظافر بقائمة أسعار، معرض أعمال وحجز.</p><div class="actions"><a class="btn primary" href="preview.html?t=salon">معاينة</a><a class="btn secondary" href="https://noor-pay-innovations8.vercel.app/api/pay?t=salon&a=12">اشترِ — 12$</a></div></div></article>
-    <article class="card"><div class="frame"><iframe loading="lazy" src="templates/gym/" title="حديد جيم"></iframe></div><div class="card-body"><div class="head-row"><span class="tag">نوادٍ رياضية</span><span class="price">12$</span></div><h3>حديد جيم</h3><p>خطط اشتراك، جدول حصص أسبوعي، مدربون وتصميم عصري جريء.</p><div class="actions"><a class="btn primary" href="preview.html?t=gym">معاينة</a><a class="btn secondary" href="https://noor-pay-innovations8.vercel.app/api/pay?t=gym&a=12">اشترِ — 12$</a></div></div></article>
-    <article class="card"><div class="frame"><iframe loading="lazy" src="templates/portfolio/" title="يوسف الخطيب"></iframe></div><div class="card-body"><div class="head-row"><span class="tag">بورتفوليو شخصي</span><span class="price">10$</span></div><h3>يوسف الخطيب</h3><p>معرض أعمال شخصي أنيق لمصمم أو مطور مع نبذة ومهارات وتواصل.</p><div class="actions"><a class="btn primary" href="preview.html?t=portfolio">معاينة</a><a class="btn secondary" href="https://noor-pay-innovations8.vercel.app/api/pay?t=portfolio&a=10">اشترِ — 10$</a></div></div></article>
-    <article class="card"><div class="frame"><iframe loading="lazy" src="templates/electronics/" title="تك ستور"></iframe></div><div class="card-body"><div class="head-row"><span class="tag">متاجر إلكترونية</span><span class="price">25$</span></div><h3>تك ستور</h3><p>واجهة متجر إلكتروني بمنتجات وعروض وتقييمات وأقسام تسوّق.</p><div class="actions"><a class="btn primary" href="preview.html?t=electronics">معاينة</a><a class="btn secondary" href="https://noor-pay-innovations8.vercel.app/api/pay?t=electronics&a=25">اشترِ — 25$</a></div></div></article>
-    <article class="card"><div class="frame"><iframe loading="lazy" src="templates/charity/" title="جمعية خيركم"></iframe></div><div class="card-body"><div class="head-row"><span class="tag">جمعيات خيرية</span><span class="price">10$</span></div><h3>جمعية خيركم</h3><p>مشاريع تبرع بنسب إنجاز، بطاقة تبرّع سريعة وقسم شفافية.</p><div class="actions"><a class="btn primary" href="preview.html?t=charity">معاينة</a><a class="btn secondary" href="https://noor-pay-innovations8.vercel.app/api/pay?t=charity&a=10">اشترِ — 10$</a></div></div></article>
-    <article class="card"><div class="frame"><iframe loading="lazy" src="templates/pharmacy/" title="صيدلية النور"></iframe></div><div class="card-body"><div class="head-row"><span class="tag new">جديد · صيدليات</span><span class="price">18$</span></div><h3>صيدلية النور</h3><p>منتجات وعناية مع بحث وسلة تفاعلية وطلب وصفة طبية.</p><div class="actions"><a class="btn primary" href="preview.html?t=pharmacy">معاينة</a><a class="btn secondary" href="https://noor-pay-innovations8.vercel.app/api/pay?t=pharmacy&a=18">اشترِ — 18$</a></div></div></article>
-    <article class="card"><div class="frame"><iframe loading="lazy" src="templates/school/" title="مدرسة الأفق"></iframe></div><div class="card-body"><div class="head-row"><span class="tag new">جديد · مدارس</span><span class="price">20$</span></div><h3>مدرسة الأفق</h3><p>مراحل دراسية، خطوات تسجيل، فعاليات ونموذج تقديم.</p><div class="actions"><a class="btn primary" href="preview.html?t=school">معاينة</a><a class="btn secondary" href="https://noor-pay-innovations8.vercel.app/api/pay?t=school&a=20">اشترِ — 20$</a></div></div></article>
-    <article class="card"><div class="frame"><iframe loading="lazy" src="templates/photography/" title="استوديو لقطة"></iframe></div><div class="card-body"><div class="head-row"><span class="tag new">جديد · تصوير</span><span class="price">15$</span></div><h3>استوديو لقطة</h3><p>معرض أعمال بفلترة وتكبير الصور، حجز جلسة وآراء عملاء.</p><div class="actions"><a class="btn primary" href="preview.html?t=photography">معاينة</a><a class="btn secondary" href="https://noor-pay-innovations8.vercel.app/api/pay?t=photography&a=15">اشترِ — 15$</a></div></div></article>
+  <div class="toolbar">
+    <div class="toolbar-top">
+      <label class="search-box"><input id="q" type="search" placeholder="ابحث عن قالب أو مجال…" autocomplete="off"><span>⌕</span></label>
+      <span class="count" id="count">عرض ٢٧ من ٢٧</span>
+    </div>
+    <div class="chips" id="chips">
+      <button class="chip on" data-cat="all">الكل</button>
+      <button class="chip" data-cat="food">مطاعم</button>
+      <button class="chip" data-cat="clinic">عيادات</button>
+      <button class="chip" data-cat="shop">متاجر</button>
+      <button class="chip" data-cat="estate">عقارات</button>
+      <button class="chip" data-cat="service">خدمات</button>
+      <button class="chip" data-cat="other">أخرى</button>
+    </div>
   </div>
+
+  <div class="grid" id="grid">
+    <article class="card reveal" data-cat="other" data-name="أكاديمية نُخبة تعليم دورات"><div class="frame"><iframe loading="lazy" src="templates/academy/" title="أكاديمية نُخبة"></iframe></div><div class="card-body"><div class="head-row"><span class="tag">تعليم</span><span class="price">20$</span></div><h3>أكاديمية نُخبة</h3><p>دورات عملية بمسارات واضحة، خطط اشتراك، وآراء متدربين.</p><div class="actions"><a class="btn primary" href="preview.html?t=academy">معاينة</a><a class="btn secondary" href="https://noor-pay-innovations8.vercel.app/api/pay?t=academy&a=20">اشترِ — 20$</a></div></div></article>
+    <article class="card reveal" data-cat="shop" data-name="معرض الواحة للسيارات سيارات"><div class="frame"><iframe loading="lazy" src="templates/cars/" title="معرض الواحة للسيارات"></iframe></div><div class="card-body"><div class="head-row"><span class="tag">سيارات</span><span class="price">20$</span></div><h3>معرض الواحة للسيارات</h3><p>عرض سيارات مع فلترة، أقساط تقريبية، ونموذج بيع سيارتك.</p><div class="actions"><a class="btn primary" href="preview.html?t=cars">معاينة</a><a class="btn secondary" href="https://noor-pay-innovations8.vercel.app/api/pay?t=cars&a=20">اشترِ — 20$</a></div></div></article>
+    <article class="card reveal" data-cat="service" data-name="رحلات سفر سياحة"><div class="frame"><iframe loading="lazy" src="templates/travel/" title="رحلات"></iframe></div><div class="card-body"><div class="head-row"><span class="tag">سفر وسياحة</span><span class="price">15$</span></div><h3>رحلات</h3><p>وجهات وباقات سفر مع خطة رحلة واضحة ونموذج حجز.</p><div class="actions"><a class="btn primary" href="preview.html?t=travel">معاينة</a><a class="btn secondary" href="https://noor-pay-innovations8.vercel.app/api/pay?t=travel&a=15">اشترِ — 15$</a></div></div></article>
+    <article class="card reveal" data-cat="clinic" data-name="عيادة الشفاء صحة"><div class="frame"><iframe loading="lazy" src="templates/clinic/" title="عيادة الشفاء"></iframe></div><div class="card-body"><div class="head-row"><span class="tag">صحة</span><span class="price">20$</span></div><h3>عيادة الشفاء</h3><p>خدمات طبية، فريق أطباء، وحجز موعد بخطوات بسيطة.</p><div class="actions"><a class="btn primary" href="preview.html?t=clinic">معاينة</a><a class="btn secondary" href="https://noor-pay-innovations8.vercel.app/api/pay?t=clinic&a=20">اشترِ — 20$</a></div></div></article>
+    <article class="card reveal" data-cat="service" data-name="باربر رويال حلاقة"><div class="frame"><iframe loading="lazy" src="templates/barber/" title="باربر رويال"></iframe></div><div class="card-body"><div class="head-row"><span class="tag">حلاقة</span><span class="price">12$</span></div><h3>باربر رويال</h3><p>قائمة خدمات بأسعارها، فريق، معرض أعمال، وحجز موعد.</p><div class="actions"><a class="btn primary" href="preview.html?t=barber">معاينة</a><a class="btn secondary" href="https://noor-pay-innovations8.vercel.app/api/pay?t=barber&a=12">اشترِ — 12$</a></div></div></article>
+    <article class="card reveal" data-cat="service" data-name="لمسة فرح مناسبات أعراس"><div class="frame"><iframe loading="lazy" src="templates/events/" title="لمسة فرح"></iframe></div><div class="card-body"><div class="head-row"><span class="tag">مناسبات وأعراس</span><span class="price">15$</span></div><h3>لمسة فرح</h3><p>تنظيم أعراس ومناسبات مع باقات ومعرض صور ونموذج عرض سعر.</p><div class="actions"><a class="btn primary" href="preview.html?t=events">معاينة</a><a class="btn secondary" href="https://noor-pay-innovations8.vercel.app/api/pay?t=events&a=15">اشترِ — 15$</a></div></div></article>
+    <article class="card reveal" data-cat="service" data-name="مدار للاستشارات"><div class="frame"><iframe loading="lazy" src="templates/consulting/" title="مدار للاستشارات"></iframe></div><div class="card-body"><div class="head-row"><span class="tag">استشارات</span><span class="price">20$</span></div><h3>مدار للاستشارات</h3><p>خدمات استشارية مع مؤشرات أداء ومنهجية عمل وحالة نجاح.</p><div class="actions"><a class="btn primary" href="preview.html?t=consulting">معاينة</a><a class="btn secondary" href="https://noor-pay-innovations8.vercel.app/api/pay?t=consulting&a=20">اشترِ — 20$</a></div></div></article>
+    <article class="card reveal" data-cat="other" data-name="مِذكرة تطبيق جوال"><div class="frame"><iframe loading="lazy" src="templates/app/" title="مِذكرة"></iframe></div><div class="card-body"><div class="head-row"><span class="tag">تطبيق جوال</span><span class="price">20$</span></div><h3>مِذكرة</h3><p>صفحة هبوط لتطبيق جوال مع محاكاة هاتف ومزايا وأسئلة شائعة.</p><div class="actions"><a class="btn primary" href="preview.html?t=app">معاينة</a><a class="btn secondary" href="https://noor-pay-innovations8.vercel.app/api/pay?t=app&a=20">اشترِ — 20$</a></div></div></article>
+    <article class="card reveal" data-cat="estate" data-name="أساس للمقاولات"><div class="frame"><iframe loading="lazy" src="templates/construction/" title="أساس للمقاولات"></iframe></div><div class="card-body"><div class="head-row"><span class="tag">مقاولات</span><span class="price">15$</span></div><h3>أساس للمقاولات</h3><p>خدمات بناء وتشطيبات مع مشاريع منجزة ونموذج طلب عرض سعر.</p><div class="actions"><a class="btn primary" href="preview.html?t=construction">معاينة</a><a class="btn secondary" href="https://noor-pay-innovations8.vercel.app/api/pay?t=construction&a=15">اشترِ — 15$</a></div></div></article>
+    <article class="card reveal" data-cat="food" data-name="دليفري توصيل طلبات"><div class="frame"><iframe loading="lazy" src="templates/delivery/" title="دليفري"></iframe></div><div class="card-body"><div class="head-row"><span class="tag">توصيل وطلبات</span><span class="price">18$</span></div><h3>دليفري</h3><p>قائمة طعام بأسعار مع سلة تفاعلية ونموذج طلب وتوصيل.</p><div class="actions"><a class="btn primary" href="preview.html?t=delivery">معاينة</a><a class="btn secondary" href="https://noor-pay-innovations8.vercel.app/api/pay?t=delivery&a=18">اشترِ — 18$</a></div></div></article>
+    <article class="card reveal" data-cat="food" data-name="نار وطين مطاعم مشاوي"><div class="frame"><iframe loading="lazy" src="templates/restaurant/" title="نار وطين"></iframe><span class="badge hot">الأكثر طلباً</span></div><div class="card-body"><div class="head-row"><span class="tag">مطاعم</span><span class="price">15$</span></div><h3>نار وطين</h3><p>مشاوي على الحطب وأطباق شرقية، مع قائمة أسعار وحجز طاولة وأوقات عمل.</p><div class="actions"><a class="btn primary" href="preview.html?t=restaurant">معاينة</a><a class="btn secondary" href="https://noor-pay-innovations8.vercel.app/api/pay?t=restaurant&a=15">اشترِ — 15$</a></div></div></article>
+    <article class="card reveal" data-cat="food" data-name="قهوة الرصيف مقاهي"><div class="frame"><iframe loading="lazy" src="templates/coffee/" title="قهوة الرصيف"></iframe><span class="badge hot">الأكثر طلباً</span></div><div class="card-body"><div class="head-row"><span class="tag">مقاهي</span><span class="price">12$</span></div><h3>قهوة الرصيف</h3><p>محمصة مختصة بمنيو واضح وأوقات عمل وحجز طاولة بتصميم دافئ.</p><div class="actions"><a class="btn primary" href="preview.html?t=coffee">معاينة</a><a class="btn secondary" href="https://noor-pay-innovations8.vercel.app/api/pay?t=coffee&a=12">اشترِ — 12$</a></div></div></article>
+    <article class="card reveal" data-cat="clinic" data-name="لمسة للأسنان عيادات"><div class="frame"><iframe loading="lazy" src="templates/dental/" title="لمسة للأسنان"></iframe><span class="badge hot">الأكثر طلباً</span></div><div class="card-body"><div class="head-row"><span class="tag">عيادات</span><span class="price">15$</span></div><h3>لمسة للأسنان</h3><p>خدمات الأسنان، أسئلة شائعة ونموذج حجز موعد.</p><div class="actions"><a class="btn primary" href="preview.html?t=dental">معاينة</a><a class="btn secondary" href="https://noor-pay-innovations8.vercel.app/api/pay?t=dental&a=15">اشترِ — 15$</a></div></div></article>
+    <article class="card reveal" data-cat="estate" data-name="دار العقارية عقارات"><div class="frame"><iframe loading="lazy" src="templates/realestate/" title="دار العقارية"></iframe></div><div class="card-body"><div class="head-row"><span class="tag">عقارات</span><span class="price">18$</span></div><h3>دار العقارية</h3><p>عروض شقق وفلل بأسلوب راقٍ، بحث سريع وخدمات إدارة أملاك.</p><div class="actions"><a class="btn primary" href="preview.html?t=realestate">معاينة</a><a class="btn secondary" href="https://noor-pay-innovations8.vercel.app/api/pay?t=realestate&a=18">اشترِ — 18$</a></div></div></article>
+    <article class="card reveal" data-cat="service" data-name="النخبة للمحاماة"><div class="frame"><iframe loading="lazy" src="templates/law/" title="النخبة للمحاماة"></iframe></div><div class="card-body"><div class="head-row"><span class="tag">محاماة</span><span class="price">15$</span></div><h3>النخبة للمحاماة</h3><p>مجالات العمل، الفريق، منهجية واضحة ونموذج استشارة قانونية.</p><div class="actions"><a class="btn primary" href="preview.html?t=law">معاينة</a><a class="btn secondary" href="https://noor-pay-innovations8.vercel.app/api/pay?t=law&a=15">اشترِ — 15$</a></div></div></article>
+    <article class="card reveal" data-cat="service" data-name="صالون غادة صالونات"><div class="frame"><iframe loading="lazy" src="templates/salon/" title="صالون غادة"></iframe></div><div class="card-body"><div class="head-row"><span class="tag">صالونات</span><span class="price">12$</span></div><h3>صالون غادة</h3><p>خدمات الشعر والمكياج والأظافر بقائمة أسعار، معرض أعمال وحجز.</p><div class="actions"><a class="btn primary" href="preview.html?t=salon">معاينة</a><a class="btn secondary" href="https://noor-pay-innovations8.vercel.app/api/pay?t=salon&a=12">اشترِ — 12$</a></div></div></article>
+    <article class="card reveal" data-cat="service" data-name="حديد جيم نوادي رياضية"><div class="frame"><iframe loading="lazy" src="templates/gym/" title="حديد جيم"></iframe></div><div class="card-body"><div class="head-row"><span class="tag">نوادٍ رياضية</span><span class="price">12$</span></div><h3>حديد جيم</h3><p>خطط اشتراك، جدول حصص أسبوعي، مدربون وتصميم عصري جريء.</p><div class="actions"><a class="btn primary" href="preview.html?t=gym">معاينة</a><a class="btn secondary" href="https://noor-pay-innovations8.vercel.app/api/pay?t=gym&a=12">اشترِ — 12$</a></div></div></article>
+    <article class="card reveal" data-cat="other" data-name="يوسف الخطيب بورتفوليو شخصي"><div class="frame"><iframe loading="lazy" src="templates/portfolio/" title="يوسف الخطيب"></iframe></div><div class="card-body"><div class="head-row"><span class="tag">بورتفوليو شخصي</span><span class="price">10$</span></div><h3>يوسف الخطيب</h3><p>معرض أعمال شخصي أنيق لمصمم أو مطور مع نبذة ومهارات وتواصل.</p><div class="actions"><a class="btn primary" href="preview.html?t=portfolio">معاينة</a><a class="btn secondary" href="https://noor-pay-innovations8.vercel.app/api/pay?t=portfolio&a=10">اشترِ — 10$</a></div></div></article>
+    <article class="card reveal" data-cat="shop" data-name="تك ستور متاجر إلكترونية"><div class="frame"><iframe loading="lazy" src="templates/electronics/" title="تك ستور"></iframe><span class="badge hot">الأكثر طلباً</span></div><div class="card-body"><div class="head-row"><span class="tag">متاجر إلكترونية</span><span class="price">25$</span></div><h3>تك ستور</h3><p>واجهة متجر إلكتروني بمنتجات وعروض وتقييمات وأقسام تسوّق.</p><div class="actions"><a class="btn primary" href="preview.html?t=electronics">معاينة</a><a class="btn secondary" href="https://noor-pay-innovations8.vercel.app/api/pay?t=electronics&a=25">اشترِ — 25$</a></div></div></article>
+    <article class="card reveal" data-cat="other" data-name="جمعية خيركم جمعيات خيرية"><div class="frame"><iframe loading="lazy" src="templates/charity/" title="جمعية خيركم"></iframe></div><div class="card-body"><div class="head-row"><span class="tag">جمعيات خيرية</span><span class="price">10$</span></div><h3>جمعية خيركم</h3><p>مشاريع تبرع بنسب إنجاز، بطاقة تبرّع سريعة وقسم شفافية.</p><div class="actions"><a class="btn primary" href="preview.html?t=charity">معاينة</a><a class="btn secondary" href="https://noor-pay-innovations8.vercel.app/api/pay?t=charity&a=10">اشترِ — 10$</a></div></div></article>
+    <article class="card reveal" data-cat="clinic" data-name="صيدلية النور صيدليات"><div class="frame"><iframe loading="lazy" src="templates/pharmacy/" title="صيدلية النور"></iframe><span class="badge">جديد</span></div><div class="card-body"><div class="head-row"><span class="tag new">جديد · صيدليات</span><span class="price">18$</span></div><h3>صيدلية النور</h3><p>منتجات وعناية مع بحث وسلة تفاعلية وطلب وصفة طبية.</p><div class="actions"><a class="btn primary" href="preview.html?t=pharmacy">معاينة</a><a class="btn secondary" href="https://noor-pay-innovations8.vercel.app/api/pay?t=pharmacy&a=18">اشترِ — 18$</a></div></div></article>
+    <article class="card reveal" data-cat="other" data-name="مدرسة الأفق مدارس"><div class="frame"><iframe loading="lazy" src="templates/school/" title="مدرسة الأفق"></iframe><span class="badge">جديد</span></div><div class="card-body"><div class="head-row"><span class="tag new">جديد · مدارس</span><span class="price">20$</span></div><h3>مدرسة الأفق</h3><p>مراحل دراسية، خطوات تسجيل، فعاليات ونموذج تقديم.</p><div class="actions"><a class="btn primary" href="preview.html?t=school">معاينة</a><a class="btn secondary" href="https://noor-pay-innovations8.vercel.app/api/pay?t=school&a=20">اشترِ — 20$</a></div></div></article>
+    <article class="card reveal" data-cat="service" data-name="استوديو لقطة تصوير"><div class="frame"><iframe loading="lazy" src="templates/photography/" title="استوديو لقطة"></iframe><span class="badge">جديد</span></div><div class="card-body"><div class="head-row"><span class="tag new">جديد · تصوير</span><span class="price">15$</span></div><h3>استوديو لقطة</h3><p>معرض أعمال بفلترة وتكبير الصور، حجز جلسة وآراء عملاء.</p><div class="actions"><a class="btn primary" href="preview.html?t=photography">معاينة</a><a class="btn secondary" href="https://noor-pay-innovations8.vercel.app/api/pay?t=photography&a=15">اشترِ — 15$</a></div></div></article>
+    <article class="card reveal" data-cat="service" data-name="فندق السدرة hotel"><div class="frame"><iframe loading="lazy" src="templates/hotel/" title="فندق السدرة"></iframe><span class="badge">جديد</span></div><div class="card-body"><div class="head-row"><span class="tag new">جديد · فنادق</span><span class="price">20$</span></div><h3>فندق السدرة</h3><p>حجز غرف بتواريخ وتوفر حي، غرف بصور وجولة، وخدمات الفندق.</p><div class="actions"><a class="btn primary" href="preview.html?t=hotel">معاينة</a><a class="btn secondary" href="https://noor-pay-innovations8.vercel.app/api/pay?t=hotel&a=20">اشترِ — 20$</a></div></div></article>
+    <article class="card reveal" data-cat="service" data-name="مساحة مدى coworking عمل مشترك"><div class="frame"><iframe loading="lazy" src="templates/coworking/" title="مساحة مدى"></iframe><span class="badge">جديد</span></div><div class="card-body"><div class="head-row"><span class="tag new">جديد · مساحات عمل</span><span class="price">15$</span></div><h3>مساحة مدى</h3><p>خطط عضوية بأسعار، مقارنة باقات، جدول قاعات وحجز جولة.</p><div class="actions"><a class="btn primary" href="preview.html?t=coworking">معاينة</a><a class="btn secondary" href="https://noor-pay-innovations8.vercel.app/api/pay?t=coworking&a=15">اشترِ — 15$</a></div></div></article>
+    <article class="card reveal" data-cat="food" data-name="عربة الذوق foodtruck شاحنة طعام"><div class="frame"><iframe loading="lazy" src="templates/foodtruck/" title="عربة الذوق"></iframe><span class="badge">جديد</span></div><div class="card-body"><div class="head-row"><span class="tag new">جديد · عربات طعام</span><span class="price">12$</span></div><h3>عربة الذوق</h3><p>منيو متحرك مع سلة وطلب، جدول مواقع العربة، وحجز مناسبات.</p><div class="actions"><a class="btn primary" href="preview.html?t=foodtruck">معاينة</a><a class="btn secondary" href="https://noor-pay-innovations8.vercel.app/api/pay?t=foodtruck&a=12">اشترِ — 12$</a></div></div></article>
+    <article class="card reveal" data-cat="other" data-name="منصّة سحابة saas برمجيات"><div class="frame"><iframe loading="lazy" src="templates/saas/" title="منصّة سحابة"></iframe><span class="badge">جديد</span></div><div class="card-body"><div class="head-row"><span class="tag new">جديد · برمجيات SaaS</span><span class="price">25$</span></div><h3>منصّة سحابة</h3><p>صفحة هبوط لمنتج SaaS: مزايا، أسعار بتبديل شهري/سنوي، وحاسبة توفير.</p><div class="actions"><a class="btn primary" href="preview.html?t=saas">معاينة</a><a class="btn secondary" href="https://noor-pay-innovations8.vercel.app/api/pay?t=saas&a=25">اشترِ — 25$</a></div></div></article>
+  </div>
+  <div class="empty" id="empty">لا يوجد قالب يطابق بحثك — جرّب كلمة أخرى أو اختر «الكل».</div>
 </main>
 
 <footer>
-  <div class="wrap"><b>قوالبك المستقبلية</b> · قوالب مواقع عربية جاهزة للاستخدام</div>
+  <div class="wrap foot">
+    <div>
+      <b>قوالبك المستقبلية</b>
+      <p>قوالب مواقع عربية جاهزة للاستخدام: ملف HTML واحد لكل قالب، حركة وتفاعل حقيقي، ومعاينة محمية قبل الشراء.</p>
+    </div>
+    <div class="foot-links">
+      <a href="#templates">كل القوالب (٢٧)</a>
+      <a href="https://noor-pay-innovations8.vercel.app/api/account">حسابي</a>
+      <a href="#top">أعلى الصفحة</a>
+    </div>
+  </div>
+  <div class="wrap copy">© 2026 قوالبك المستقبلية · جميع الحقوق محفوظة</div>
 </footer>
+
 <script>
 function fit(){
   var m=window.matchMedia('(max-width:640px)').matches;
@@ -133,6 +239,59 @@ function fit(){
 window.addEventListener('load',function(){fit();setTimeout(fit,350);});
 window.addEventListener('resize',fit);
 fit();
+
+(function(){
+  var grid=document.getElementById('grid');
+  var cards=Array.prototype.slice.call(grid.querySelectorAll('.card'));
+  var chips=Array.prototype.slice.call(document.querySelectorAll('#chips .chip'));
+  var q=document.getElementById('q');
+  var count=document.getElementById('count');
+  var empty=document.getElementById('empty');
+  var cat='all';
+  function ar(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d];});}
+  function apply(){
+    var term=(q.value||'').trim().toLowerCase();
+    var shown=0;
+    cards.forEach(function(c){
+      var okCat=cat==='all'||c.getAttribute('data-cat')===cat;
+      var hay=(c.getAttribute('data-name')+' '+c.textContent).toLowerCase();
+      var okQ=!term||hay.indexOf(term)>-1;
+      var show=okCat&&okQ;
+      c.classList.toggle('hide',!show);
+      if(show){shown++;c.classList.add('in');}
+    });
+    count.textContent='عرض '+ar(shown)+' من '+ar(cards.length);
+    empty.classList.toggle('on',shown===0);
+  }
+  chips.forEach(function(ch){
+    ch.addEventListener('click',function(){
+      chips.forEach(function(x){x.classList.remove('on');});
+      ch.classList.add('on');
+      cat=ch.getAttribute('data-cat');
+      apply();
+    });
+  });
+  q.addEventListener('input',apply);
+  apply();
+})();
+
+(function(){
+  if(!('IntersectionObserver' in window)){
+    document.querySelectorAll('.card.reveal').forEach(function(c){c.classList.add('in');});
+    return;
+  }
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting){
+      e.target.classList.add('in');
+      setTimeout(function(){e.target.style.transitionDelay='';},800);
+      io.unobserve(e.target);
+    }});
+  },{threshold:.08,rootMargin:'0px 0px -30px 0px'});
+  document.querySelectorAll('.card.reveal').forEach(function(c,i){
+    c.style.transitionDelay=(i%6)*35+'ms';
+    io.observe(c);
+  });
+})();
 </script>
 </body>
 </html>

@@ -1,0 +1,70 @@
+name: store-fix
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/store-fix.yml
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore store homepage and move shoes template
+        run: |
+          python3 - <<'PY'
+          import pathlib, shutil
+
+          root = pathlib.Path('.')
+
+          # 1) restore the store homepage from index-old.html and add the shoes card
+          old = (root / 'index-old.html').read_bytes().decode('utf-8')
+          card = ('    <article class="card reveal" data-cat="shop" data-name="متجر النخبة أحذية">'
+                  '<div class="frame"><iframe loading="lazy" src="templates/shoes/" title="متجر النخبة"></iframe>'
+                  '<span class="badge">جديد</span></div>'
+                  '<div class="card-body"><div class="head-row">'
+                  '<span class="tag new">جديد · أحذية</span><span class="price">15$</span></div>'
+                  '<h3>متجر النخبة</h3>'
+                  '<p>أحذية رياضية ورسمية وبوتات ومعاطف وحقائب، مع خصومات وطلب مباشر.</p>'
+                  '<div class="actions"><a class="btn primary" href="preview.html?t=shoes">معاينة</a>'
+                  '<a class="btn secondary" href="https://noor-pay-innovations8.vercel.app/api/pay?t=shoes&a=15">اشترِ — 15$</a>'
+                  '</div></div></article>\n')
+          if 'templates/shoes/' not in old:
+              marker = '  </div>\n  <div class="empty"'
+              assert marker in old, 'grid end marker not found'
+              old = old.replace(marker, card + marker, 1)
+              old = old.replace('\u0662\u0667', '\u0662\u0668')
+              old = old.replace('27 \u0642\u0627\u0644\u0628\u0627\u064b', '28 \u0642\u0627\u0644\u0628\u0627\u064b')
+          (root / 'index.html').write_bytes(old.encode('utf-8'))
+
+          # 2) the shoes page moves into templates/shoes with local image paths
+          shoes = (root / 'nokhba-store.html').read_bytes().decode('utf-8')
+          shoes = shoes.replace('nokhba/img-', 'img/img-')
+          dest = root / 'templates' / 'shoes'
+          (dest / 'img').mkdir(parents=True, exist_ok=True)
+          (dest / 'index.html').write_bytes(shoes.encode('utf-8'))
+          for n in range(1, 9):
+              shutil.copyfile(root / 'nokhba' / ('img-%d.webp' % n), dest / 'img' / ('img-%d.webp' % n))
+
+          # 3) allow the shoes template in the preview page
+          pv_path = root / 'preview.html'
+          pv = pv_path.read_bytes().decode('utf-8')
+          slugs = pv.split('SLUGS=[', 1)[1].split(']', 1)[0]
+          if "'shoes'" not in slugs:
+              assert slugs.rstrip().endswith("'saas'"), slugs[-40:]
+              pv = pv.replace("'saas']", "'saas','shoes']", 1)
+              pv_path.write_bytes(pv.encode('utf-8'))
+
+          print('ok')
+          PY
+      - name: Commit and remove workflow
+        run: |
+          git rm -q .github/workflows/store-fix.yml
+          git add -A
+          git config user.name "pally-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Restore store homepage, move shoes template to templates/shoes, add shoes card and preview slug"
+          git push

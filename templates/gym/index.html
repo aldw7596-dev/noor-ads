@@ -2,139 +2,188 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>حديد جيم | قوّة تبدأ من قرار</title>
-<meta name="description" content="حديد جيم: نادٍ رياضي بأجهزة حديثة ومدربين معتمدين، خطط شهرية وسنوية وحصص جماعية.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حديد جيم | نوادٍ رياضية</title>
+<meta name="description" content="حديد جيم: خطط اشتراك، جدول حصص أسبوعي، مدربون وتصميم جريء.">
 <style>
-:root{--bg:#0a0a0b;--card:#141416;--line:#26262a;--txt:#f4f4f2;--mut:#9b9ba3;--lime:#c8ff2e;--orange:#ff6a2b}
+:root{--bg:#0b0d0c;--card:#141816;--line:#26302b;--txt:#f2f7f4;--mut:#9db3a8;--acc:#c8ff3d;--acc2:#6ee02a;--gl:rgba(11,13,12,.85);--gw:rgba(200,255,61,.16);--sh:0 22px 50px -26px #000}
+[data-theme=light]{--bg:#f7fbf4;--card:#fff;--line:#dbe7d4;--txt:#14200f;--mut:#5d6f55;--gl:rgba(247,251,244,.9);--gw:rgba(110,224,42,.2);--sh:0 22px 50px -28px rgba(40,70,10,.25)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--txt);font-family:'Segoe UI',Tahoma,'Noto Kufi Arabic',system-ui,sans-serif;line-height:1.7;overflow-x:hidden}
+body{background:var(--bg);color:var(--txt);font-family:'Noto Kufi Arabic',Tahoma,system-ui,sans-serif;line-height:1.75;overflow-x:hidden;transition:.4s}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:1120px;margin:auto;padding:0 20px}
-header{position:sticky;top:0;z-index:40;background:rgba(10,10,11,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 0}
-.logo{display:flex;align-items:center;gap:9px;font-weight:900;font-size:21px;letter-spacing:-.5px}
-.logo i{width:36px;height:36px;background:var(--lime);color:#0a0a0b;border-radius:8px;display:grid;place-items:center;font-style:normal;font-size:19px;transform:rotate(-6deg)}
-.nav ul{display:flex;list-style:none;gap:22px;font-size:15px;color:var(--mut)}
-.nav ul a:hover{color:var(--lime)}
-.cta{background:var(--lime);color:#0a0a0b;font-weight:900;padding:10px 20px;border-radius:8px;font-size:14px;transform:skewX(-6deg)}
-#mt{display:none}.burger{display:none;font-size:24px;cursor:pointer;color:var(--lime)}
-.hero{padding:70px 0 50px;position:relative;overflow:hidden}
-.hero:before{content:'';position:absolute;inset-inline-start:-10%;top:0;width:55%;height:100%;background:linear-gradient(120deg,rgba(200,255,46,.07),transparent 70%);transform:skewX(-12deg)}
-.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;position:relative}
-.kicker{display:inline-block;background:#1a1a1c;border:1px solid #303036;color:var(--lime);font-weight:800;font-size:13px;padding:5px 14px;border-radius:6px;margin-bottom:16px}
-h1{font-size:clamp(40px,7.5vw,84px);line-height:1.05;font-weight:900;letter-spacing:-2px}
-h1 span{color:var(--lime)}
-.lead{color:var(--mut);font-size:clamp(16px,2.2vw,19px);margin:18px 0 24px;max-width:48ch}
-.btns{display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-block;padding:14px 28px;border-radius:8px;font-weight:900;font-size:15px;border:1.5px solid var(--line)}
-.btn.solid{background:var(--lime);color:#0a0a0b;border-color:var(--lime)}
-.btn:hover{transform:translateY(-2px)}
-.visual{height:380px;border-radius:20px;background:linear-gradient(150deg,#1d1d21,#0f0f11);border:1px solid var(--line);display:grid;place-items:center;position:relative;overflow:hidden}
-.visual:after{content:'';position:absolute;width:380px;height:380px;border-radius:50%;background:radial-gradient(closest-side,rgba(200,255,46,.22),transparent);}
-.visual .big{font-size:110px;filter:grayscale(1) drop-shadow(0 10px 20px rgba(0,0,0,.5));position:relative}
-.visual .badge{position:absolute;bottom:20px;inset-inline-end:20px;background:var(--orange);color:#1a0a03;font-weight:900;font-size:13px;padding:6px 12px;border-radius:6px}
-section{padding:62px 0}
-.sec-head{margin-bottom:30px}
-.sec-head small{color:var(--lime);font-weight:800;letter-spacing:1px}
-.sec-head h2{font-size:clamp(28px,4vw,44px);font-weight:900;letter-spacing:-.5px}
-.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.plan{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;position:relative}
-.plan.hot{border-color:var(--lime);background:linear-gradient(180deg,rgba(200,255,46,.08),var(--card) 45%)}
-.plan .tag{position:absolute;top:-12px;inset-inline-start:24px;background:var(--lime);color:#0a0a0b;font-size:12px;font-weight:900;padding:3px 10px;border-radius:4px}
-.plan h3{font-size:19px;color:var(--mut);font-weight:700}
-.plan .price{font-size:44px;font-weight:900;letter-spacing:-1px;margin:8px 0}
-.plan .price span{font-size:15px;color:var(--mut);font-weight:600}
-.plan ul{list-style:none;display:grid;gap:8px;margin:14px 0 20px;color:var(--mut);font-size:14px}
-.plan ul li:before{content:'✓ ';color:var(--lime)}
-.plan a{display:block;text-align:center;padding:12px;border-radius:8px;font-weight:900;background:#1e1e22}
-.plan.hot a{background:var(--lime);color:#0a0a0b}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
-.schedule{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.schedule table{width:100%;border-collapse:collapse;font-size:14px}
-.schedule th{background:#1a1a1e;color:var(--lime);text-align:start;padding:12px 14px;font-size:13px}
-.schedule td{padding:11px 14px;border-top:1px solid var(--line);color:var(--mut)}
-.schedule td:first-child{color:var(--txt);font-weight:700}
-.coaches{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.coach{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;text-align:center}
-.coach .av{width:70px;height:70px;border-radius:16px;background:linear-gradient(135deg,#2a2a30,#141416);display:grid;place-items:center;font-size:32px;margin:0 auto 12px;border:1px solid var(--line)}
-.coach h3{font-size:18px}
-.coach p{color:var(--mut);font-size:13px}
-.band{background:var(--lime);color:#0a0a0b;border-radius:16px;padding:32px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
-.band h2{font-size:clamp(24px,3.6vw,36px);font-weight:900;letter-spacing:-.5px}
-.band a{background:#0a0a0b;color:var(--lime);font-weight:900;padding:14px 28px;border-radius:8px;white-space:nowrap}
-footer{padding:32px 0 46px;text-align:center;color:var(--mut);font-size:14px;border-top:1px solid var(--line);margin-top:40px}
-@media(max-width:840px){.hero-grid,.split{grid-template-columns:1fr}.plans,.coaches{grid-template-columns:1fr}.visual{height:300px;order:-1}.nav ul{display:none;position:absolute;top:100%;inset-inline:0;background:#111;border-bottom:1px solid var(--line);flex-direction:column;padding:16px 20px;gap:12px}#mt:checked~.nav ul{display:flex}.burger{display:block}.nav{position:relative}}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+.w{max-width:1140px;margin:auto;padding:0 20px}
+#pg{position:fixed;top:0;inset-inline-start:0;height:3px;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));z-index:99}
+header{position:sticky;top:0;z-index:40;background:var(--gl);backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:.3s}
+header.sc{border-color:var(--line);box-shadow:var(--sh)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;position:relative}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:19px}
+.logo i{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;place-items:center;font-style:normal;animation:fl 4s infinite}
+ul.nv{display:flex;gap:20px;list-style:none;font-size:15px;color:var(--mut)}
+.ic{width:36px;height:36px;border-radius:11px;border:1px solid var(--line);display:grid;place-items:center;font-size:16px}
+#bg{display:none}
+.ct{display:inline-flex;align-items:center;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#10200a;font-weight:800;padding:9px 18px;border-radius:99px;font-size:14px}
+.bt{display:inline-flex;align-items:center;justify-content:center;padding:12px 24px;border-radius:13px;font-weight:800;font-size:15px;border:1px solid var(--line);transition:.25s}
+.bt.s{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#10200a;border:0;box-shadow:0 14px 34px -14px var(--acc2)}
+.bt.s:hover{transform:translateY(-3px)}
+@keyframes fl{50%{transform:translateY(-7px)}}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.88)}100%{opacity:1;transform:scale(1)}}
+@keyframes grad{50%{background-position:200% 50%}}
+@keyframes pul{50%{opacity:.45}}
+.k{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
+.k.in{opacity:1;transform:none}
+.sec{padding:54px 0;border-top:1px solid var(--line)}
+.kh{text-align:center;max-width:620px;margin:0 auto 26px}
+.kh small{color:var(--acc);font-weight:700}
+.kh h2{font-size:clamp(23px,4vw,36px);line-height:1.3;margin:4px 0 6px}
+.kh p{color:var(--mut)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.f label{font-size:13px;color:var(--mut);display:block}
+.f input,.f select,.f textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;outline:none}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--acc);box-shadow:0 0 0 3px var(--gw)}
+.bad{border-color:#e5533d!important}
+.ok{display:none;margin-top:8px;color:#3fbb74;font-weight:700;font-size:14px;text-align:center}
+.ok.on{display:block;animation:pop .4s}
+.ok.err{color:#e5533d}
+footer{padding:30px 0 44px;border-top:1px solid var(--line);color:var(--mut);font-size:14px;text-align:center}
+@media(max-width:820px){ul.nv{position:absolute;top:100%;inset-inline:0;background:var(--bg);border:1px solid var(--line);border-radius:0 0 16px 16px;flex-direction:column;gap:12px;padding:16px 20px;display:none}body.open ul.nv{display:flex}#bg{display:grid}.ct{display:none}.row{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.k{opacity:1;transform:none}}
+.hero{padding:52px 0 46px;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;inset:-140px auto auto -10%;width:500px;height:500px;border-radius:50%;background:radial-gradient(closest-side,var(--gw),transparent)}
+.hg{display:grid;grid-template-columns:1.05fr .95fr;gap:32px;align-items:center}
+.kick{display:inline-flex;color:var(--acc);font-weight:700;font-size:14px;border:1px solid var(--line);background:var(--card);padding:5px 14px;border-radius:99px;margin-bottom:12px;animation:rise .7s both}
+h1{font-size:clamp(34px,5.6vw,58px);line-height:1.15;font-weight:800;animation:rise .8s .08s both}
+h1 span{color:var(--acc)}
+.lead{color:var(--mut);font-size:clamp(16px,2.2vw,19px);margin:12px 0 20px;max-width:50ch;animation:rise .8s .16s both}
+.btns{display:flex;gap:10px;flex-wrap:wrap;animation:rise .8s .24s both}
+.ha{position:relative;height:340px;display:grid;place-items:center}
+.ringR{position:absolute;width:220px;height:220px;border-radius:50%;border:2px solid var(--acc);opacity:0;animation:rg 2.6s infinite}
+@keyframes rg{0%{transform:scale(.8);opacity:.5}100%{transform:scale(1.5);opacity:0}}
+.iron{width:200px;height:200px;border-radius:50%;background:radial-gradient(circle at 40% 35%,var(--card),var(--bg));border:1px solid var(--line);display:grid;place-items:center;font-size:88px;box-shadow:0 40px 80px -30px #000,inset 0 0 50px var(--gw);animation:fl 4s ease-in-out infinite}
+.stats{display:flex;gap:24px;flex-wrap:wrap;margin-top:22px}
+.stats b{display:block;font-size:26px;color:var(--acc);line-height:1.3}
+.stats span{color:var(--mut);font-size:13px}
+.tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:18px}
+.tab{padding:7px 17px;border-radius:99px;border:1px solid var(--line);font-size:14px;font-weight:700;color:var(--mut)}
+.tab.on{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#10200a;border-color:transparent}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.pl{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;transition:.3s}
+.pl:hover{transform:translateY(-5px);border-color:var(--acc)}
+.pl.best{border-color:var(--acc);box-shadow:0 20px 50px -26px var(--acc)}
+.pl h3{font-size:18px}
+.pl .pr{font-size:34px;font-weight:800;color:var(--acc);margin:8px 0}
+.pl .pr small{font-size:14px;color:var(--mut);font-weight:400}
+.pl p{color:var(--mut);font-size:14px}
+.cls{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:8px;display:flex;justify-content:space-between;gap:10px;align-items:center;animation:pop .35s both}
+.cls span{color:var(--mut);font-size:13px}
+.cls b{color:var(--acc)}
+form{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;display:grid;gap:10px;max-width:640px;margin:auto}
+@media(max-width:860px){.hg{grid-template-columns:1fr}.ha{height:280px;order:-1}}
 </style>
 </head>
-<body>
-<header>
- <div class="wrap nav">
-  <a class="logo" href="#"><i>💪</i> حديد جيم</a>
-  <input type="checkbox" id="mt"><label class="burger" for="mt">☰</label>
-  <ul><li><a href="#plans">الخطط</a></li><li><a href="#classes">الحصص</a></li><li><a href="#coaches">المدربون</a></li></ul>
-  <a class="cta" href="#join">ابدأ الآن</a>
- </div>
-</header>
-<div class="hero">
- <div class="wrap hero-grid">
-  <div>
-   <span class="kicker">نادٍ رياضي · أجهزة حديثة · مدربون معتمدون</span>
-   <h1>لا أعذار.<br><span>قوّة</span> تبدأ من قرار</h1>
-   <p class="lead">قاعة مجهزة بالكامل، حصص جماعية يومية، وبرنامج تدريبي مخصص لك. أول أسبوع تجربة مجانية.</p>
-   <div class="btns"><a class="btn solid" href="#join">احجز تجربتك المجانية</a><a class="btn" href="#plans">شاهد الخطط</a></div>
-  </div>
-  <div class="visual"><span class="big">🏋️</span><span class="badge">أول أسبوع مجاناً</span></div>
- </div>
+<body id="top">
+<div id="pg"></div>
+<header><div class="w nav">
+<a class="logo" href="#top"><i>💪</i> حديد جيم</a>
+<ul class="nv"><li><a href="#plans">الخطط</a></li><li><a href="#sch">الجدول</a></li><li><a href="#join">انضم</a></li></ul>
+<div style="display:flex;gap:7px;align-items:center">
+<button class="ic" data-th aria-label="تبديل الوضع">☀</button>
+<a class="ct" href="#join">ابدأ الآن</a>
+<button class="ic" id="bg" aria-label="القائمة">☰</button>
+</div></div></header>
+
+<div class="hero w"><div class="hg">
+<div>
+<span class="kick">💪 قوّتك تبدأ من هنا</span>
+<h1>تدرّب <span>بحديد</span>، ارجع أقوى</h1>
+<p class="lead">أجهزة حديثة، مدربون معتمدون، وحصص جماعية طاقة عالية. أول جلسة تجربة مجانية.</p>
+<div class="btns"><a class="bt s" href="#plans">شاهد الخطط</a><a class="bt" href="#sch">جدول الحصص</a></div>
+<div class="stats">
+<div><b data-n="6" data-suf="+">0</b><span>سنوات تشغيل</span></div>
+<div><b data-n="900" data-suf="+">0</b><span>مشترك</span></div>
+<div><b data-n="12" data-suf="+">0</b><span>مدرب معتمد</span></div>
 </div>
-<section id="plans">
- <div class="wrap">
-  <div class="sec-head"><small>الاشتراكات</small><h2>اختر خطتك</h2></div>
-  <div class="plans">
-   <div class="plan"><h3>شهري</h3><div class="price">250 <span>ر.س</span></div><ul><li>دخول غير محدود للقاعة</li><li>حصص جماعية</li><li>قياس لياقة شهري</li></ul><a href="#join">اشترك</a></div>
-   <div class="plan hot"><span class="tag">الأكثر اختياراً</span><h3>ربع سنوي</h3><div class="price">600 <span>ر.س</span></div><ul><li>كل مزايا الشهري</li><li>جلستان تدريب شخصي</li><li>تخطيط غذائي مبسط</li><li>تجميد أسبوعين</li></ul><a href="#join">اشترك</a></div>
-   <div class="plan"><h3>سنوي</h3><div class="price">1,900 <span>ر.س</span></div><ul><li>كل مزايا الربع سنوي</li><li>شهر مجاني إضافي</li><li>خصم 15% على المتجر</li></ul><a href="#join">اشترك</a></div>
-  </div>
- </div>
-</section>
-<section id="classes">
- <div class="wrap split">
-  <div>
-   <div class="sec-head"><small>الحصص اليومية</small><h2>جدولنا الأسبوعي</h2></div>
-   <p style="color:var(--mut)">حصص جماعية حماسية مع مدربين متخصصين، لكل المستويات.</p>
-   <div class="btns" style="margin-top:18px"><a class="btn solid" href="#join">احجز مقعدك</a></div>
-  </div>
-  <div class="schedule">
-   <table>
-    <tr><th>اليوم</th><th>الحصة</th><th>الوقت</th></tr>
-    <tr><td>السبت</td><td>HIIT</td><td>7:00 م</td></tr>
-    <tr><td>الأحد</td><td>رفع أثقال</td><td>6:00 م</td></tr>
-    <tr><td>الاثنين</td><td>كارديو</td><td>7:00 م</td></tr>
-    <tr><td>الثلاثاء</td><td>يوغا</td><td>8:00 م</td></tr>
-    <tr><td>الأربعاء</td><td>ملاكمة</td><td>7:30 م</td></tr>
-   </table>
-  </div>
- </div>
-</section>
-<section id="coaches">
- <div class="wrap">
-  <div class="sec-head"><small>الفريق</small><h2>مدربون معتمدون</h2></div>
-  <div class="coaches">
-   <div class="coach"><div class="av">👨‍🏫</div><h3>خالد</h3><p>تدريب قوة وتحمل · شهادة دولية</p></div>
-   <div class="coach"><div class="av">👩‍🏫</div><h3>ريم</h3><p>لياقة نسائية وتغذية</p></div>
-   <div class="coach"><div class="av">🥊</div><h3>عمر</h3><p>ملاكمة وتمارين HIIT</p></div>
-  </div>
- </div>
-</section>
-<section id="join">
- <div class="wrap">
-  <div class="band">
-   <div><h2>جاهز تبدأ اليوم؟</h2><p style="color:#2b3a05">أول أسبوع تجربة مجانية، بدون التزام. مكانك محجوز.</p></div>
-   <a href="tel:0500000000">050 000 0000</a>
-  </div>
- </div>
-</section>
-<footer><div class="wrap">© 2026 حديد جيم · جميع الحقوق محفوظة</div></footer>
+</div>
+<div class="ha"><span class="ringR"></span><div class="iron">🏋️</div></div>
+</div></div>
+
+<section class="sec" id="plans"><div class="w">
+<div class="kh k"><small>الخطط</small><h2>اختر مدة اشتراكك</h2></div>
+<div class="tabs">
+<button class="tab on" data-m="mo">شهري</button>
+<button class="tab" data-m="yr">سنوي — وفّر شهرين</button>
+</div>
+<div class="plans">
+<div class="pl"><h3>أساسي</h3><div class="pr"><span data-p="150">150</span><small> ر.س</small></div><p>صالة الأوزان + الكارديو في أوقات محددة.</p></div>
+<div class="pl best"><h3>متقدم</h3><div class="pr"><span data-p="250">250</span><small> ر.س</small></div><p>كل الأوقات + حصص جماعية + برنامج غذائي.</p></div>
+<div class="pl"><h3>نخبة</h3><div class="pr"><span data-p="420">420</span><small> ر.س</small></div><p>مدرب شخصي 4 جلسات شهرياً + متابعة كاملة.</p></div>
+</div>
+</div></section>
+
+<section class="sec" id="sch"><div class="w">
+<div class="kh k"><small>الجدول</small><h2>حصص هذا الأسبوع</h2></div>
+<div class="tabs">
+<button class="tab on" data-day="all">الكل</button>
+<button class="tab" data-day="sat">السبت</button>
+<button class="tab" data-day="mon">الاثنين</button>
+<button class="tab" data-day="wed">الأربعاء</button>
+</div>
+<div id="list">
+<div class="cls" data-day="sat"><div><b>صباح الحديد</b><br><span>6:00 — 7:00</span></div><span>مدرب خالد</span></div>
+<div class="cls" data-day="sat"><div><b>HIIT</b><br><span>8:00 — 8:45</span></div><span>مدربة ليلى</span></div>
+<div class="cls" data-day="mon"><div><b>كارديو مستمر</b><br><span>6:30 — 7:30</span></div><span>مدرب سامي</span></div>
+<div class="cls" data-day="mon"><div><b>قوة أرجل</b><br><span>18:00 — 19:00</span></div><span>مدرب خالد</span></div>
+<div class="cls" data-day="wed"><div><b>تمارين ظهر</b><br><span>7:00 — 8:00</span></div><span>مدربة ليلى</span></div>
+<div class="cls" data-day="wed"><div><b>مود كيمياء</b><br><span>19:30 — 20:15</span></div><span>مدرب سامي</span></div>
+</div>
+</div></section>
+
+<section class="sec" id="join"><div class="w">
+<div class="kh k"><small>انضم</small><h2>احجز جلستك الأولى مجاناً</h2></div>
+<form class="k" novalidate>
+<div class="row"><div class="f"><label>الاسم</label><input id="gn" placeholder="اسمك"></div><div class="f"><label>الجوال</label><input id="gp" placeholder="05X XXX XXXX" dir="ltr"></div></div>
+<div class="f"><label>الخطة</label><select id="gpl"><option>أساسي</option><option>متقدم</option><option>نخبة</option></select></div>
+<button class="bt s" type="button" id="gb">احجز الجلسة</button>
+<div class="ok" id="gok"></div>
+</form>
+</div></section>
+
+<footer><div class="w">© 2026 حديد جيم</div></footer>
+
+<script>
+(function(){var d=document,r=d.documentElement,t=d.querySelector('[data-th]');
+try{if(localStorage.getItem('noor-theme')==='light')r.setAttribute('data-theme','light');}catch(e){}
+function sy(){if(t)t.textContent=r.getAttribute('data-theme')==='light'?'☾':'☀';}sy();
+if(t)t.onclick=function(){var l=r.getAttribute('data-theme')==='light';if(l)r.removeAttribute('data-theme');else r.setAttribute('data-theme','light');try{localStorage.setItem('noor-theme',l?'':'light');}catch(e){}sy();};
+d.getElementById('bg').onclick=function(){d.body.classList.toggle('open');};
+d.querySelectorAll('ul.nv a').forEach(function(a){a.onclick=function(){d.body.classList.remove('open');};});
+var h=d.querySelector('header'),p=d.getElementById('pg');
+addEventListener('scroll',function(){var y=scrollY;h.classList.toggle('sc',y>20);p.style.width=y/((d.documentElement.scrollHeight-innerHeight)||1)*100+'%';},{passive:true});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var t=e.target;t.classList.add('in');
+if(t.hasAttribute('data-n')&&!t._c){t._c=1;var E=+t.getAttribute('data-n'),dc=+(t.getAttribute('data-dec')||0),sf=t.getAttribute('data-suf')||'',st=performance.now();
+requestAnimationFrame(function f(n){var q=Math.min(1,(n-st)/1200),k=1-Math.pow(1-q,3);t.textContent=(E*k).toFixed(dc)+sf;if(q<1)requestAnimationFrame(f);});}
+io.unobserve(t);});},{threshold:.2});
+d.querySelectorAll('.k,[data-n]').forEach(function(x){io.observe(x);});})();
+(function(){var d=document;
+d.querySelectorAll('#plans .tab').forEach(function(b){b.onclick=function(){
+d.querySelectorAll('#plans .tab').forEach(function(x){x.classList.remove('on');});b.classList.add('on');
+var yr=b.getAttribute('data-m')==='yr';
+d.querySelectorAll('.pr span').forEach(function(s){var v=+s.getAttribute('data-p');s.textContent=yr?Math.round(v*10):v;});
+};});
+d.querySelectorAll('[data-day]').forEach(function(b){b.onclick=function(){
+var day=b.getAttribute('data-day');
+d.querySelectorAll('[data-day]').forEach(function(x){if(x.classList.contains('tab'))x.classList.remove('on');});b.classList.add('on');
+d.querySelectorAll('#list .cls').forEach(function(c){c.style.display=(day==='all'||c.getAttribute('data-day')===day)?'':'none';});
+};});
+d.getElementById('gb').onclick=function(){
+var n=d.getElementById('gn'),ph=d.getElementById('gp'),ok=true;
+[[n,n.value.trim().length>1],[ph,/^[0-9+\s-]{8,}$/.test(ph.value.trim())]].forEach(function(x){var b=!x[1];x[0].classList.toggle('bad',b);if(b)ok=false;});
+var o=d.getElementById('gok');if(!ok){o.className='ok on err';o.textContent='أكمل الاسم والجوال';return;}
+o.className='ok on';o.textContent='تم حجز جلستك المجانية يا '+n.value.trim()+' ✅ على خطة '+d.getElementById('gpl').value+' — سنتواصل عبر الواتساب';};
+})();
+</script>
 </body>
 </html>

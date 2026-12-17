@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عيادة لمسة للأسنان | رعاية هادئة وابتسامة واثقة</title>
+<meta name="description" content="عيادة لمسة للأسنان: تجميل، تقويم، زراعة، وتبييض بأحدث الأجهزة وبتعامل هادئ.">
+<style>
+:root{--bg:#f4faf9;--card:#fff;--ink:#0e2c2a;--mut:#5a7b77;--teal:#0f9187;--teal2:#12b3a6;--line:#dcecea;--mint:#e6f6f3}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'Segoe UI',Tahoma,'Noto Kufi Arabic',system-ui,sans-serif;line-height:1.75;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1100px;margin:auto;padding:0 20px}
+header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 0}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:20px}
+.logo i{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--teal),var(--teal2));color:#fff;display:grid;place-items:center;font-style:normal;font-size:19px}
+.nav ul{display:flex;list-style:none;gap:22px;font-size:15px;color:var(--mut)}
+.nav ul a:hover{color:var(--teal)}
+.cta{background:var(--teal);color:#fff;font-weight:700;padding:10px 20px;border-radius:999px;font-size:14px}
+.cta:hover{background:#0c7c73}
+#mt{display:none}.burger{display:none;font-size:24px;cursor:pointer;color:var(--teal)}
+.hero{padding:62px 0 54px;background:radial-gradient(700px 360px at 85% 10%,#d9f2ee,transparent 70%)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
+.pill{display:inline-block;background:var(--mint);color:var(--teal);font-weight:700;font-size:13px;padding:5px 14px;border-radius:999px;margin-bottom:16px}
+h1{font-size:clamp(32px,5vw,54px);line-height:1.28;font-weight:800;letter-spacing:-.4px}
+h1 em{font-style:normal;color:var(--teal)}
+.lead{color:var(--mut);font-size:clamp(16px,2.2vw,19px);margin:16px 0 24px;max-width:50ch}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:13px 26px;border-radius:14px;font-weight:700;font-size:15px;border:1.5px solid var(--teal);color:var(--teal)}
+.btn.solid{background:var(--teal);color:#fff}
+.btn.solid:hover{background:#0c7c73;transform:translateY(-1px)}
+.btn:hover{border-color:#0c7c73}
+.trust{display:flex;gap:22px;flex-wrap:wrap;margin-top:30px;color:var(--mut);font-size:13px}
+.trust b{display:block;color:var(--ink);font-size:19px}
+.doc{position:relative;background:var(--card);border:1px solid var(--line);border-radius:30px;padding:30px;height:380px;display:grid;place-items:center;box-shadow:0 30px 60px -40px rgba(15,145,135,.45)}
+.doc svg{width:180px;height:200px}
+.doc .chip{position:absolute;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:13px;box-shadow:0 14px 30px -20px rgba(14,44,42,.35)}
+.doc .c1{top:26px;inset-inline-end:26px}
+.doc .c2{bottom:26px;inset-inline-start:26px}
+.doc .chip b{color:var(--teal)}
+section{padding:62px 0}
+.sec-head{text-align:center;max-width:620px;margin:0 auto 36px}
+.sec-head small{color:var(--teal);font-weight:700}
+.sec-head h2{font-size:clamp(26px,3.8vw,38px);margin:4px 0 8px}
+.sec-head p{color:var(--mut)}
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.srv{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;transition:.2s}
+.srv:hover{transform:translateY(-4px);box-shadow:0 20px 40px -30px rgba(15,145,135,.5)}
+.srv .ico{width:48px;height:48px;border-radius:14px;background:var(--mint);display:grid;place-items:center;font-size:23px;margin-bottom:14px}
+.srv h3{font-size:19px;margin-bottom:6px}
+.srv p{color:var(--mut);font-size:14px}
+.srv .more{display:inline-block;margin-top:12px;color:var(--teal);font-weight:700;font-size:13px}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:30px;padding:36px}
+.about h2{font-size:clamp(26px,3.6vw,36px);margin-bottom:12px}
+.about p{color:var(--mut);margin-bottom:12px}
+.checks{display:grid;gap:10px;margin-top:16px}
+.checks div{display:flex;gap:10px;align-items:center;font-size:15px}
+.checks span{width:24px;height:24px;border-radius:50%;background:var(--mint);color:var(--teal);display:grid;place-items:center;font-size:13px;flex:none}
+.about-art{height:300px;border-radius:22px;background:linear-gradient(150deg,#c9efea,#7fd3ca 60%,#0f9187);display:grid;place-items:center;font-size:90px;color:#fff}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-bottom:10px}
+.faq summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:10px}
+.faq summary:after{content:'+';color:var(--teal);font-weight:800}
+.faq details[open] summary:after{content:'−'}
+.faq p{color:var(--mut);font-size:14px;margin-top:10px}
+.contact{background:var(--ink);color:#eaf7f5;border-radius:30px;padding:38px;display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.contact h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:10px}
+.contact p{color:#a9cfc9;margin-bottom:8px}
+.contact form{display:grid;gap:12px}
+.contact input,.contact select{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);color:#fff;padding:12px 14px;border-radius:12px;font-family:inherit;font-size:15px;outline:none;width:100%}
+.contact input:focus,.contact select:focus{border-color:var(--teal2)}
+.contact .btn{background:var(--teal2);border:0;color:#04211f;width:100%;cursor:pointer}
+.hours{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:18px;margin-top:18px;font-size:14px}
+.hours div{display:flex;justify-content:space-between;padding:6px 0}
+footer{padding:32px 0 46px;text-align:center;color:var(--mut);font-size:14px;border-top:1px solid var(--line);margin-top:40px}
+@media(max-width:840px){.hero-grid,.about,.contact{grid-template-columns:1fr}.about{padding:24px}.doc{height:320px;order:-1}.nav ul{display:none;position:absolute;top:100%;inset-inline:0;background:#fff;border-bottom:1px solid var(--line);flex-direction:column;padding:16px 20px;gap:12px}#mt:checked~.nav ul{display:flex}.burger{display:block}.nav{position:relative}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap nav">
+  <a class="logo" href="#"><i>🦷</i> لمسة للأسنان</a>
+  <input type="checkbox" id="mt"><label class="burger" for="mt">☰</label>
+  <ul><li><a href="#services">الخدمات</a></li><li><a href="#about">عن العيادة</a></li><li><a href="#faq">أسئلة</a></li><li><a href="#contact">تواصل</a></li></ul>
+  <a class="cta" href="#contact">احجز موعدك</a>
+ </div>
+</header>
+<div class="hero">
+ <div class="wrap hero-grid">
+  <div>
+   <span class="pill">رعاية هادئة · أحدث الأجهزة</span>
+   <h1>ابتسامة <em>تثق بها</em>،<br>بلمسة هادئة</h1>
+   <p class="lead">عيادة أسنان حديثة تجمع بين الخبرة والتعامل اللطيف. نخطط لعلاجك خطوة بخطوة، ونشرح لك كل شيء قبل أن نبدأ.</p>
+   <div class="btns"><a class="btn solid" href="#contact">احجز موعدك</a><a class="btn" href="#services">تعرّف على الخدمات</a></div>
+   <div class="trust"><div><b>+15</b>سنة خبرة</div><div><b>+4000</b>مريض سعيد</div><div><b>4.9</b>تقييم المرضى</div></div>
+  </div>
+  <div class="doc">
+   <svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg"><path d="M60 12c-14 0-22 8-34 8-14 0-18 12-16 30 2 18 8 26 12 44 4 18 8 34 16 34 9 0 8-24 22-24s13 24 22 24c8 0 12-16 16-34 4-18 10-26 12-44 2-18-2-30-16-30-12 0-20-8-34-8z" fill="#f2fbfa" stroke="#0f9187" stroke-width="6" stroke-linejoin="round"/><path d="M42 34c4-6 10-8 18-8" fill="none" stroke="#9adbd4" stroke-width="6" stroke-linecap="round"/></svg>
+   <div class="chip c1">تقويم شفاف <b>بلا حديد</b></div>
+   <div class="chip c2">تعقيم <b>بمعايير عالمية</b></div>
+  </div>
+ </div>
+</div>
+<section id="services">
+ <div class="wrap">
+  <div class="sec-head"><small>خدماتنا</small><h2>كل ما تحتاجه لابتسامة صحية</h2><p>خطة علاج واضحة وتكلفة معلومة من أول زيارة.</p></div>
+  <div class="services">
+   <div class="srv"><div class="ico">✨</div><h3>تبييض وتجميل</h3><p>تبييض احترافي وقشور خزفية بلون طبيعي يناسب وجهك.</p><span class="more">اعرف المزيد ←</span></div>
+   <div class="srv"><div class="ico">😁</div><h3>تقويم الأسنان</h3><p>تقويم شفاف وثابت لتصحيح اصطفاف الأسنان بدقة.</p><span class="more">اعرف المزيد ←</span></div>
+   <div class="srv"><div class="ico">🔩</div><h3>زراعة الأسنان</h3><p>زراعة بغرسات موثوقة وجراحة قليلة الألم وتخطيط رقمي.</p><span class="more">اعرف المزيد ←</span></div>
+   <div class="srv"><div class="ico">🛡️</div><h3>علاج ووقاية</h3><p>حشوات تجميلية، علاج جذور، وتنظيف دوري للأطفال والكبار.</p><span class="more">اعرف المزيد ←</span></div>
+  </div>
+ </div>
+</section>
+<section id="about">
+ <div class="wrap">
+  <div class="about">
+   <div>
+    <h2>لماذا يختارنا المرضى؟</h2>
+    <p>في لمسة للأسنان نؤمن أن زيارة الطبيب لا يجب أن تكون مقلقة. غرفنا هادئة، ومواعيدنا محترمة، وفريقنا يشرح كل خطوة بلغة بسيطة.</p>
+    <p>نستخدم التصوير الرقمي والأشعة ثلاثية الأبعاد لتخطيط العلاج بدقة قبل البدء.</p>
+    <div class="checks"><div><span>✓</span> مواعيد مرنة بدون انتظار طويل</div><div><span>✓</span> تعقيم صارم لكل أداة</div><div><span>✓</span> أسعار واضحة وخطة دفع ميسّرة</div></div>
+   </div>
+   <div class="about-art">🦷</div>
+  </div>
+ </div>
+</section>
+<section id="faq">
+ <div class="wrap" style="max-width:760px">
+  <div class="sec-head"><small>أسئلة شائعة</small><h2>إجابات سريعة</h2></div>
+  <div class="faq">
+   <details open><summary>هل الكشف يشمل خطة علاج مكتوبة؟</summary><p>نعم، بعد الكشف تحصل على خطة علاج مفصّلة مع التكلفة والمدة الزمنية قبل البدء.</p></details>
+   <details><summary>هل التبييض يؤلم؟</summary><p>التبييض في العيادة غير مؤلم عادةً، وقد تشعر بحساسية خفيفة مؤقتة تزول خلال يوم أو يومين.</p></details>
+   <details><summary>هل تستقبلون الأطفال؟</summary><p>نعم، لدينا فريق مخصص لطب أسنان الأطفال وتعامل لطيف يزرع الثقة من أول زيارة.</p></details>
+  </div>
+ </div>
+</section>
+<section id="contact">
+ <div class="wrap">
+  <div class="contact">
+   <div>
+    <h2>احجز موعدك</h2>
+    <p>اترك بياناتك وسنتصل بك لتأكيد الموعد المناسب.</p>
+    <p>📍 شارع التحلية، حي الياسمين، الرياض</p>
+    <p>📞 050 000 0000</p>
+    <div class="hours"><div><span>السبت - الخميس</span><b>9 ص - 9 م</b></div><div><span>الجمعة</span><b>مغلق</b></div></div>
+   </div>
+   <form onsubmit="event.preventDefault();this.reset();alert('تم استلام طلبك، سنتواصل معك قريباً');">
+    <input required placeholder="الاسم الكامل">
+    <input required type="tel" placeholder="رقم الجوال" dir="ltr">
+    <select><option>كشف عام</option><option>تبييض</option><option>تقويم</option><option>زراعة</option></select>
+    <input type="date">
+    <button class="btn" type="submit">إرسال طلب الموعد</button>
+   </form>
+  </div>
+ </div>
+</section>
+<footer><div class="wrap">© 2026 عيادة لمسة للأسنان · جميع الحقوق محفوظة</div></footer>
+</body>
+</html>

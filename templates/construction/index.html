@@ -2,191 +2,177 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>أساس للمقاولات | بناء وتشطيبات بعقود واضحة</title>
-<meta name="description" content="أساس للمقاولات: مقاولات عامة وبناء وتسليم مفتاح وتشطيبات داخلية وترميم، بجدول زمني ملتزم وضمان سنتين.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أساس للمقاولات | بناء وتشطيبات</title>
+<meta name="description" content="أساس للمقاولات: بناء وتشطيبات، مشاريع منجزة، وحاسبة تقديرية لطلب عرض سعر.">
 <style>
-:root{--sl:#111827;--sl2:#1f2937;--amber:#f59e0b;--amber2:#fbbf24;--bg:#f5f6f8;--card:#fff;--ink:#111827;--mut:#5b6677;--line:#e3e7ee}
+:root{--bg:#121314;--card:#1c1e20;--line:#31363a;--txt:#f3f5f6;--mut:#a9b2b9;--acc:#f5b301;--acc2:#e07a1f;--gl:rgba(18,19,20,.86);--gw:rgba(245,179,1,.18);--sh:0 22px 50px -26px #000}
+[data-theme=light]{--bg:#f7f8f9;--card:#fff;--line:#e0e4e8;--txt:#191d21;--mut:#5d6871;--gl:rgba(247,248,249,.9);--gw:rgba(245,179,1,.2);--sh:0 22px 50px -28px rgba(40,50,60,.25)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:'Noto Kufi Arabic','Segoe UI',Tahoma,system-ui,sans-serif;line-height:1.8;overflow-x:hidden}
+body{background:var(--bg);color:var(--txt);font-family:'Noto Kufi Arabic',Tahoma,system-ui,sans-serif;line-height:1.75;overflow-x:hidden;transition:.4s}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:1140px;margin:auto;padding:0 20px}
-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;position:relative;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--sl)}
-.logo i{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:var(--amber);color:#2a1b00;font-style:normal;font-size:18px}
-.nav ul{display:flex;gap:22px;list-style:none;font-size:15px;color:var(--mut);font-weight:600}
-.nav ul a:hover{color:var(--amber)}
-.cta{background:var(--sl);color:#fff;padding:10px 22px;border-radius:999px;font-weight:800;font-size:14px}
-.cta:hover{background:var(--amber);color:#2a1b00}
-#mt{display:none}.burger{display:none;font-size:24px;cursor:pointer}
-.hero{padding:60px 0 46px;position:relative;overflow:hidden}
-.hero:before{content:'';position:absolute;inset-inline-start:-12%;top:-220px;width:600px;height:600px;border-radius:50%;background:radial-gradient(closest-side,rgba(245,158,11,.16),transparent)}
-.hg{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center;position:relative}
-.kick{display:inline-block;color:#8a5300;background:#fff4dd;border:1px solid #f3ddb0;padding:5px 14px;border-radius:99px;font-size:13px;font-weight:700;margin-bottom:16px}
-h1{font-size:clamp(32px,5vw,54px);line-height:1.26;font-weight:800;letter-spacing:-.5px;color:var(--sl)}
-h1 span{color:var(--amber)}
-.lead{color:var(--mut);font-size:clamp(15px,2vw,18px);margin:16px 0 26px;max-width:46ch}
-.btns{display:flex;gap:12px;flex-wrap:wrap}
-.btn{padding:13px 26px;border-radius:14px;font-weight:800;font-size:15px;transition:.2s;display:inline-block}
-.btn.solid{background:var(--amber);color:#2a1b00;box-shadow:0 14px 30px -16px rgba(245,158,11,.9)}
-.btn.solid:hover{transform:translateY(-2px)}
-.btn.ghost{border:1px solid #cfd6e0;background:#fff;color:var(--sl)}
-.btn.ghost:hover{border-color:var(--amber);color:#8a5300}
-.stats{display:flex;gap:28px;margin-top:30px;flex-wrap:wrap}
-.stats b{display:block;font-size:24px;color:var(--sl)}
-.stats span{font-size:13px;color:var(--mut)}
-.pcard{background:var(--sl);color:#fff;border-radius:24px;padding:24px;box-shadow:0 34px 70px -36px rgba(17,24,39,.8);position:relative;overflow:hidden}
-.pcard:before{content:'';position:absolute;inset-inline-end:-40px;top:-50px;width:180px;height:180px;border-radius:50%;background:rgba(245,158,11,.18)}
-.pcard .big{font-size:64px;line-height:1}
-.pcard h3{font-size:22px;margin-top:10px}
-.pcard p{color:#aeb9ca;font-size:14px}
-.pcard .bar{height:8px;border-radius:99px;background:#273247;margin-top:16px;overflow:hidden}
-.pcard .bar i{display:block;height:100%;width:92%;background:linear-gradient(90deg,var(--amber2),var(--amber));border-radius:99px}
-.pcard .rows{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
-.pcard .rows div{background:#1b2432;border:1px solid #2c384c;border-radius:14px;padding:10px 14px;font-size:12px;color:#aeb9ca}
-.pcard .rows b{display:block;color:#fff;font-size:15px}
-.sec{padding:60px 0}
-.sec-head{text-align:center;margin-bottom:32px}
-.sec-head small{color:#b26b00;font-weight:800;letter-spacing:1px;font-size:13px}
-.sec-head h2{font-size:clamp(26px,4vw,38px);margin-top:4px;color:var(--sl)}
-.sec-head p{color:var(--mut);max-width:56ch;margin:10px auto 0}
-.sv{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
-.svc{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;transition:.25s;border-top:3px solid transparent}
-.svc:hover{transform:translateY(-5px);border-top-color:var(--amber);box-shadow:0 22px 44px -30px rgba(17,24,39,.4)}
-.svc i{display:grid;place-items:center;width:46px;height:46px;border-radius:13px;background:#fff4dd;font-style:normal;font-size:22px;margin-bottom:12px}
-.svc h3{font-size:18px;margin-bottom:4px;color:var(--sl)}
-.svc p{color:var(--mut);font-size:14px}
-.pj{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-.proj{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;transition:.25s}
-.proj:hover{transform:translateY(-5px);box-shadow:0 24px 48px -30px rgba(17,24,39,.45)}
-.proj .top{height:130px;display:grid;place-items:center;font-size:52px;position:relative}
-.p1{background:linear-gradient(160deg,#3a4457,#1b2333)}
-.p2{background:linear-gradient(160deg,#4d4436,#241f17)}
-.p3{background:linear-gradient(160deg,#2c3c4f,#141d28)}
-.p4{background:linear-gradient(160deg,#413a57,#1d192b)}
-.proj .top span{position:absolute;top:12px;inset-inline-start:12px;background:rgba(0,0,0,.45);color:#fff;font-size:12px;padding:3px 10px;border-radius:99px}
-.proj .b{padding:18px}
-.proj h3{font-size:19px;color:var(--sl)}
-.proj .meta{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-top:6px}
-.proj .meta b{color:var(--sl)}
-.proc{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.step{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px}
-.step b{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:var(--sl);color:var(--amber2);font-size:15px;margin-bottom:10px}
-.step h3{font-size:16px;margin-bottom:4px;color:var(--sl)}
-.step p{color:var(--mut);font-size:13px}
-.why{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
-.w{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px}
-.w b{display:block;font-size:22px;margin-bottom:6px}
-.w h3{font-size:16px;color:var(--sl)}
-.w p{color:var(--mut);font-size:14px}
-.qt{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
-.qt h2{font-size:clamp(26px,3.6vw,36px);color:var(--sl)}
-.qt p{color:var(--mut);margin-top:10px}
-form{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px;display:grid;gap:12px;box-shadow:0 22px 46px -34px rgba(17,24,39,.5)}
-label{font-size:13px;color:var(--mut);display:block;margin-bottom:5px}
-input,select,textarea{width:100%;border:1px solid var(--line);background:#f8fafc;border-radius:12px;padding:11px 14px;font-family:inherit;font-size:15px;outline:0;color:var(--ink)}
-input:focus,select:focus,textarea:focus{border-color:var(--amber)}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-form button{border:0;background:var(--sl);color:#fff;padding:13px;border-radius:12px;font-weight:800;font-size:16px;cursor:pointer}
-form button:hover{background:var(--amber);color:#2a1b00}
-.msg{display:none;text-align:center;color:#0f7a4d;font-size:14px}
-footer{padding:34px 0 50px;text-align:center;color:var(--mut);font-size:14px;border-top:1px solid var(--line);margin-top:20px}
-@media(max-width:900px){.hg,.qt{grid-template-columns:1fr}.proc{grid-template-columns:repeat(2,1fr)}.nav ul{position:absolute;top:100%;inset-inline:0;background:#fff;border-bottom:1px solid var(--line);flex-direction:column;gap:0;padding:10px 20px;display:none}.nav ul li{padding:8px 0}.burger{display:block}#mt:checked~ul{display:flex}}
-@media(max-width:560px){.pj{grid-template-columns:1fr}.row2{grid-template-columns:1fr}.proc{grid-template-columns:1fr 1fr}}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+.w{max-width:1140px;margin:auto;padding:0 20px}
+#pg{position:fixed;top:0;inset-inline-start:0;height:3px;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));z-index:99}
+header{position:sticky;top:0;z-index:40;background:var(--gl);backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:.3s}
+header.sc{border-color:var(--line);box-shadow:var(--sh)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;position:relative}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:19px}
+.logo i{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;place-items:center;font-style:normal;animation:fl 4s infinite}
+ul.nv{display:flex;gap:20px;list-style:none;font-size:15px;color:var(--mut)}
+.ic{width:36px;height:36px;border-radius:11px;border:1px solid var(--line);display:grid;place-items:center;font-size:16px}
+#bg{display:none}
+.ct{display:inline-flex;align-items:center;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#1a1203;font-weight:800;padding:9px 18px;border-radius:99px;font-size:14px}
+.bt{display:inline-flex;align-items:center;justify-content:center;padding:12px 24px;border-radius:13px;font-weight:800;font-size:15px;border:1px solid var(--line);transition:.25s}
+.bt.s{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#1a1203;border:0;box-shadow:0 14px 34px -14px var(--acc2)}
+.bt.s:hover{transform:translateY(-3px)}
+@keyframes fl{50%{transform:translateY(-7px)}}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.88)}100%{opacity:1;transform:scale(1)}}
+.k{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
+.k.in{opacity:1;transform:none}
+.sec{padding:54px 0;border-top:1px solid var(--line)}
+.kh{text-align:center;max-width:620px;margin:0 auto 26px}
+.kh small{color:var(--acc);font-weight:700}
+.kh h2{font-size:clamp(23px,4vw,36px);line-height:1.3;margin:4px 0 6px}
+.kh p{color:var(--mut)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.f label{font-size:13px;color:var(--mut);display:block}
+.f input,.f select,.f textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;outline:none}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--acc);box-shadow:0 0 0 3px var(--gw)}
+.bad{border-color:#e5533d!important}
+.ok{display:none;margin-top:8px;color:#3fbb74;font-weight:700;font-size:14px;text-align:center}
+.ok.on{display:block;animation:pop .4s}
+.ok.err{color:#e5533d}
+footer{padding:30px 0 44px;border-top:1px solid var(--line);color:var(--mut);font-size:14px;text-align:center}
+@media(max-width:820px){ul.nv{position:absolute;top:100%;inset-inline:0;background:var(--bg);border:1px solid var(--line);border-radius:0 0 16px 16px;flex-direction:column;gap:12px;padding:16px 20px;display:none}body.open ul.nv{display:flex}#bg{display:grid}.ct{display:none}.row{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.k{opacity:1;transform:none}}
+.hero{padding:52px 0 46px;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;inset:-140px auto auto -10%;width:500px;height:500px;border-radius:50%;background:radial-gradient(closest-side,var(--gw),transparent)}
+.hg{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center}
+.kick{display:inline-flex;color:var(--acc);font-weight:700;font-size:14px;border:1px solid var(--line);background:var(--card);padding:5px 14px;border-radius:99px;margin-bottom:12px;animation:rise .7s both}
+h1{font-size:clamp(32px,5.2vw,52px);line-height:1.2;animation:rise .8s .08s both}
+h1 span{color:var(--acc)}
+.lead{color:var(--mut);font-size:clamp(16px,2.2vw,19px);margin:12px 0 20px;max-width:50ch;animation:rise .8s .16s both}
+.btns{display:flex;gap:10px;flex-wrap:wrap;animation:rise .8s .24s both}
+.ha{position:relative;height:320px;display:grid;place-items:center}
+.crane{width:230px;height:230px;border-radius:26px;background:linear-gradient(150deg,var(--card),var(--bg));border:1px solid var(--line);display:grid;place-items:center;font-size:96px;box-shadow:0 40px 80px -30px #000,inset 0 0 60px var(--gw);animation:fl 5s ease-in-out infinite}
+.stats{display:flex;gap:24px;flex-wrap:wrap;margin-top:22px}
+.stats b{display:block;font-size:26px;color:var(--acc);line-height:1.3}
+.stats span{color:var(--mut);font-size:13px}
+.tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:18px}
+.tab{padding:7px 17px;border-radius:99px;border:1px solid var(--line);font-size:14px;font-weight:700;color:var(--mut)}
+.tab.on{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#1a1203;border-color:transparent}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.pj{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:.3s;animation:pop .4s both}
+.pj:hover{transform:translateY(-5px);box-shadow:var(--sh)}
+.pj .cv{height:115px;display:grid;place-items:center;font-size:50px;background:linear-gradient(135deg,var(--line),var(--card))}
+.pj .in{padding:15px}
+.pj h3{font-size:16px}
+.pj p{color:var(--mut);font-size:13px}
+.pj b{color:var(--acc);font-size:13px}
+.est{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;display:grid;gap:10px;max-width:680px;margin:auto}
+.big{font-size:28px;color:var(--acc);font-weight:800}
+form{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;display:grid;gap:10px;max-width:680px;margin:auto}
+@media(max-width:860px){.hg{grid-template-columns:1fr}.ha{height:260px;order:-1}}
 </style>
 </head>
-<body>
-<header>
- <div class="wrap nav">
-  <a class="logo" href="#top"><i>🏗️</i> أساس للمقاولات</a>
-  <input type="checkbox" id="mt">
-  <label class="burger" for="mt">☰</label>
-  <ul><li><a href="#services">الخدمات</a></li><li><a href="#projects">مشاريعنا</a></li><li><a href="#how">منهجيتنا</a></li></ul>
-  <a class="cta" href="#quote">اطلب عرض سعر</a>
- </div>
-</header>
+<body id="top">
+<div id="pg"></div>
+<header><div class="w nav">
+<a class="logo" href="#top"><i>🏗️</i> أساس</a>
+<ul class="nv"><li><a href="#pj">المشاريع</a></li><li><a href="#est">التقدير</a></li><li><a href="#quote">عرض سعر</a></li></ul>
+<div style="display:flex;gap:7px;align-items:center">
+<button class="ic" data-th aria-label="تبديل الوضع">☀</button>
+<a class="ct" href="#quote">اطلب عرض سعر</a>
+<button class="ic" id="bg" aria-label="القائمة">☰</button>
+</div></div></header>
 
-<section class="hero" id="top">
- <div class="wrap hg">
-  <div>
-   <span class="kick">✦ مقاولات عامة وتشطيبات منذ 2011</span>
-   <h1>نبني <span>بثقة</span> ونسلّم في الوقت</h1>
-   <p class="lead">مشاريع سكنية وتجارية من الأساس حتى التشطيب، بعقود واضحة وجدول زمني ملتزم وتقارير أسبوعية بالصور.</p>
-   <div class="btns"><a class="btn solid" href="#quote">اطلب عرض سعر</a><a class="btn ghost" href="#projects">شاهد مشاريعنا</a></div>
-   <div class="stats"><div><b>+170</b><span>مشروع منجز</span></div><div><b>15</b><span>سنة خبرة</span></div><div><b>98%</b><span>تسليم في الموعد</span></div></div>
-  </div>
-  <div class="pcard" aria-hidden="true">
-   <div class="big">🏗️</div>
-   <h3>فيلا سكنية — حي النرجس</h3>
-   <p>قيد التنفيذ · التشطيب الأخير</p>
-   <div class="bar"><i></i></div>
-   <div class="rows"><div>المساحة<b>420 م²</b></div><div>التسليم<b>مارس 2026</b></div></div>
-  </div>
- </div>
-</section>
+<div class="hero w"><div class="hg">
+<div>
+<span class="kick">🏗️ بناء وتشطيبات بضمان</span>
+<h1>نبني لك <span>أساساً متيناً</span> وتشطيباً يفرّح</h1>
+<p class="lead">فرق عمل متخصصة، جدول زمني واضح، وتقرير تقدّم مصوّر كل أسبوع.</p>
+<div class="btns"><a class="bt s" href="#quote">اطلب عرض سعر</a><a class="bt" href="#pj">شاهد مشاريعنا</a></div>
+<div class="stats">
+<div><b data-n="180" data-suf="+">0</b><span>مشروع منجز</span></div>
+<div><b data-n="16" data-suf="+">0</b><span>سنة خبرة</span></div>
+<div><b data-n="98" data-suf="%">0</b><span>تسليم في الموعد</span></div>
+</div>
+</div>
+<div class="ha"><div class="crane">🏗️</div></div>
+</div></div>
 
-<section class="sec" id="services">
- <div class="wrap">
-  <div class="sec-head"><small>الخدمات</small><h2>من الحفر إلى المفتاح</h2></div>
-  <div class="sv">
-   <div class="svc"><i>🧱</i><h3>بناء وتسليم مفتاح</h3><p>تنفيذ كامل للمشروع من العظم حتى التسليم النهائي.</p></div>
-   <div class="svc"><i>🎨</i><h3>تشطيبات داخلية</h3><p>دهان، جبس، أرضيات، ومطابخ بتشطيب يليق بالمكان.</p></div>
-   <div class="svc"><i>🔧</i><h3>ترميم وتجديد</h3><p>تجديد المباني القديمة بمعالجة إنشائية وتشطيب عصري.</p></div>
-   <div class="svc"><i>⚡</i><h3>كهرباء وسباكة</h3><p>تمديدات معتمدة وفحص شامل قبل التسليم.</p></div>
-   <div class="svc"><i>📐</i><h3>تصميم وإشراف هندسي</h3><p>مخططات وإشراف على التنفيذ مع تقارير أسبوعية.</p></div>
-   <div class="svc"><i>🛠️</i><h3>صيانة دورية</h3><p>عقود صيانة سنوية للمباني والمرافق.</p></div>
-  </div>
- </div>
-</section>
+<section class="sec" id="pj"><div class="w">
+<div class="kh k"><small>مشاريع منجزة</small><h2>أعمال نتفتخر بها</h2></div>
+<div class="tabs">
+<button class="tab on" data-c="all">الكل</button>
+<button class="tab" data-c="villa">فلل</button>
+<button class="tab" data-c="finish">تشطيبات</button>
+<button class="tab" data-c="comm">تجاري</button>
+</div>
+<div class="grid" id="pg4">
+<div class="pj" data-c="villa"><div class="cv">🏡</div><div class="in"><h3>فيلا سكنية</h3><p>حي الروضة · 380م² · تسليم مفتاح</p><b>10 أشهر</b></div></div>
+<div class="pj" data-c="finish"><div class="cv">🎨</div><div class="in"><h3>تشطيب شقة</h3><p>الملقا · 180م² · باركيه وإضاءة</p><b>75 يوماً</b></div></div>
+<div class="pj" data-c="comm"><div class="cv">🏬</div><div class="in"><h3>معرض تجاري</h3><p>الطريق الدائري · واجهة زجاجية</p><b>95 يوماً</b></div></div>
+<div class="pj" data-c="finish"><div class="cv">🛁</div><div class="in"><h3>ترميم حمامات</h3><p>3 حمامات · عزل وتسليك</p><b>35 يوماً</b></div></div>
+</div>
+</div></section>
 
-<section class="sec" id="projects">
- <div class="wrap">
-  <div class="sec-head"><small>مشاريعنا</small><h2>أعمال نتحدث عنها بالأرقام</h2></div>
-  <div class="pj">
-   <div class="proj"><div class="top p1">🏢<span>مكتمل</span></div><div class="b"><h3>مجمع سكني — الرياض</h3><div class="meta"><span><b>3,200</b> م²</span><span><b>18</b> شهراً</span><span><b>4.2م</b> ر.س</span></div></div></div>
-   <div class="proj"><div class="top p2">🏡<span>مكتمل</span></div><div class="b"><h3>فيلا خاصة — جدة</h3><div class="meta"><span><b>420</b> م²</span><span><b>10</b> أشهر</span><span><b>980</b> ألف ر.س</span></div></div></div>
-   <div class="proj"><div class="top p3">🏬<span>قيد التنفيذ</span></div><div class="b"><h3>مجمع تجاري — الدمام</h3><div class="meta"><span><b>1,450</b> م²</span><span><b>12</b> شهراً</span><span><b>2.1م</b> ر.س</span></div></div></div>
-   <div class="proj"><div class="top p4">🏫<span>قيد التنفيذ</span></div><div class="b"><h3>مدرسة أهلية — الرياض</h3><div class="meta"><span><b>5,000</b> م²</span><span><b>20</b> شهراً</span><span><b>6.5م</b> ر.س</span></div></div></div>
-  </div>
- </div>
-</section>
+<section class="sec" id="est"><div class="w">
+<div class="kh k"><small>تقدير أولي</small><h2>قدّر تكلفة مشروعك</h2></div>
+<div class="est k">
+<div class="row">
+<div class="f"><label>نوع العمل</label><select id="et2"><option data-r="850">تشطيب اقتصادي</option><option data-r="1150">تشطيب ممتاز</option><option data-r="1400">بناء جديد</option></select></div>
+<div class="f"><label>المساحة (م²)</label><input id="ea" type="number" min="20" value="150"></div>
+</div>
+<div>التقدير التقريبي: <div class="big"><span id="epx">0</span> ر.س</div></div>
+<p style="color:var(--mut);font-size:13px">تقدير مبدئي فقط، ويتحدّد السعر النهائي بعد المعاينة.</p>
+</div>
+</div></section>
 
-<section class="sec" id="how">
- <div class="wrap">
-  <div class="sec-head"><small>منهجيتنا</small><h2>أربع مراحل لا مفاجآت فيها</h2></div>
-  <div class="proc">
-   <div class="step"><b>1</b><h3>معاينة وقياس</h3><p>زيارة الموقع ورفع المقاسات وتحديد المتطلبات.</p></div>
-   <div class="step"><b>2</b><h3>عرض سعر مفصّل</h3><p>بنود واضحة لكل مرحلة بلا تكاليف مخفية.</p></div>
-   <div class="step"><b>3</b><h3>تنفيذ بجدول ملزم</h3><p>فريق مقيم وتقرير أسبوعي بالصور والتقدم.</p></div>
-   <div class="step"><b>4</b><h3>تسليم وضمان</h3><p>فحص نهائي وتسليم مع ضمان سنتين على الأعمال.</p></div>
-  </div>
- </div>
-</section>
+<section class="sec" id="quote"><div class="w">
+<div class="kh k"><small>عرض سعر</small><h2>احكِ لنا عن مشروعك</h2></div>
+<form class="k" novalidate>
+<div class="row"><div class="f"><label>الاسم</label><input id="cn2" placeholder="اسمك"></div><div class="f"><label>الجوال</label><input id="cp2" placeholder="05X XXX XXXX" dir="ltr"></div></div>
+<div class="row"><div class="f"><label>نوع المشروع</label><select id="ct2"><option>تشطيب</option><option>بناء جديد</option><option>ترميم</option></select></div><div class="f"><label>المدينة/الحي</label><input id="ca2" placeholder="مثلاً النخيل"></div></div>
+<button class="bt s" type="button" id="cb3">أرسل الطلب</button>
+<div class="ok" id="cok2"></div>
+</form>
+</div></section>
 
-<section class="sec">
- <div class="wrap">
-  <div class="sec-head"><small>لماذا أساس</small><h2>وضوح من أول يوم لآخره</h2></div>
-  <div class="why">
-   <div class="w"><b>🛡️</b><h3>ضمان سنتين</h3><p>ضمان مكتوب على الإنشاء والتشطيب بعد التسليم.</p></div>
-   <div class="w"><b>📄</b><h3>عقود واضحة</h3><p>بنود مفصّلة ودفعات مرحلية مربوطة بالإنجاز.</p></div>
-   <div class="w"><b>👷</b><h3>فريق مقيم</h3><p>مشرف مقيم بالموقع وفريق عمالة مدرب.</p></div>
-   <div class="w"><b>📸</b><h3>تقرير أسبوعي</h3><p>صور وتقدم مراحل يصلح للمتابعة من أي مكان.</p></div>
-  </div>
- </div>
-</section>
+<footer><div class="w">© 2026 أساس للمقاولات</div></footer>
 
-<section class="sec" id="quote">
- <div class="wrap qt">
-  <div><span class="kick">اطلب عرض سعر</span><h2>مشروعك يبدأ بمكالمة</h2><p>أرسل تفاصيل المشروع ونتواصل معك لتحديد موعد معاينة مجانية.</p><p style="margin-top:14px">أو اتصل مباشرة:<br><b>050 000 0000</b></p></div>
-  <form><div class="row2"><div><label>الاسم</label><input required placeholder="اسمك"></div><div><label>الجوال</label><input required dir="ltr" placeholder="05X XXX XXXX"></div></div><div class="row2"><div><label>نوع المشروع</label><select><option>بناء وتسليم مفتاح</option><option>تشطيبات داخلية</option><option>ترميم وتجديد</option><option>كهرباء وسباكة</option><option>تصميم وإشراف</option><option>صيانة</option></select></div><div><label>المساحة (م²)</label><input type="number" min="20" placeholder="420"></div></div><div><label>المدينة</label><input required placeholder="الرياض"></div><button type="submit">أرسل طلب العرض</button><div class="msg">وصلنا طلبك، سنتواصل معك خلال يوم عمل.</div></form>
- </div>
-</section>
-
-<footer><div class="wrap"><b>أساس للمقاولات</b> · بناء وتشطيبات بعقود واضحة</div></footer>
 <script>
-document.querySelector('form').addEventListener('submit',function(e){e.preventDefault();this.querySelector('.msg').style.display='block';this.reset();});
+(function(){var d=document,r=d.documentElement,t=d.querySelector('[data-th]');
+try{if(localStorage.getItem('noor-theme')==='light')r.setAttribute('data-theme','light');}catch(e){}
+function sy(){if(t)t.textContent=r.getAttribute('data-theme')==='light'?'☾':'☀';}sy();
+if(t)t.onclick=function(){var l=r.getAttribute('data-theme')==='light';if(l)r.removeAttribute('data-theme');else r.setAttribute('data-theme','light');try{localStorage.setItem('noor-theme',l?'':'light');}catch(e){}sy();};
+d.getElementById('bg').onclick=function(){d.body.classList.toggle('open');};
+d.querySelectorAll('ul.nv a').forEach(function(a){a.onclick=function(){d.body.classList.remove('open');};});
+var h=d.querySelector('header'),p=d.getElementById('pg');
+addEventListener('scroll',function(){var y=scrollY;h.classList.toggle('sc',y>20);p.style.width=y/((d.documentElement.scrollHeight-innerHeight)||1)*100+'%';},{passive:true});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var t=e.target;t.classList.add('in');
+if(t.hasAttribute('data-n')&&!t._c){t._c=1;var E=+t.getAttribute('data-n'),dc=+(t.getAttribute('data-dec')||0),sf=t.getAttribute('data-suf')||'',st=performance.now();
+requestAnimationFrame(function f(n){var q=Math.min(1,(n-st)/1200),k=1-Math.pow(1-q,3);t.textContent=(E*k).toFixed(dc)+sf;if(q<1)requestAnimationFrame(f);});}
+io.unobserve(t);});},{threshold:.2});
+d.querySelectorAll('.k,[data-n]').forEach(function(x){io.observe(x);});})();
+(function(){var d=document;
+d.querySelectorAll('.tabs .tab').forEach(function(t){t.onclick=function(){
+d.querySelectorAll('.tabs .tab').forEach(function(x){x.classList.remove('on');});t.classList.add('on');
+var c=t.getAttribute('data-c');
+d.querySelectorAll('#pg4 .pj').forEach(function(el){el.style.display=(c==='all'||el.getAttribute('data-c')===c)?'':'none';});
+};});
+function est(){var s=d.getElementById('et2'),r=+s.options[s.selectedIndex].getAttribute('data-r'),a=Math.max(20,+d.getElementById('ea').value||0);d.getElementById('epx').textContent=(r*a).toLocaleString('en-US');}
+['et2','ea'].forEach(function(id){d.getElementById(id).oninput=est;d.getElementById(id).onchange=est;});est();
+d.getElementById('cb3').onclick=function(){
+var n=d.getElementById('cn2'),ph=d.getElementById('cp2'),a=d.getElementById('ca2'),ok=true;
+[[n,n.value.trim().length>1],[ph,/^[0-9+\s-]{8,}$/.test(ph.value.trim())],[a,a.value.trim().length>1]].forEach(function(x){var b=!x[1];x[0].classList.toggle('bad',b);if(b)ok=false;});
+var o=d.getElementById('cok2');if(!ok){o.className='ok on err';o.textContent='أكمل الحقول المطلوبة';return;}
+o.className='ok on';o.textContent='وصل طلبك يا '+n.value.trim()+' ✅ مشروع '+d.getElementById('ct2').value+' في '+a.value.trim()+' — سنحدد موعد معاينة خلال 24 ساعة';
+};})();
 </script>
 </body>
 </html>

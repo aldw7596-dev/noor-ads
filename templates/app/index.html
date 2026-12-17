@@ -2,200 +2,176 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>مِذكرة | تطبيقك لترتيب المهام</title>
-<meta name="description" content="مِذكرة: تطبيق بسيط لتنظيم المهام والتذكيرات ومتابعة إنجاز اليوم من الجوال.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مِذكرة | تطبيق مهام بسيط</title>
+<meta name="description" content="مذكرة: تطبيق مهام بصفحة هبوط أنيقة، محاكاة هاتف، أسئلة شائعة وقائمة انتظار.">
 <style>
-:root{--v:#5b2fd9;--v2:#8a5cf6;--coral:#ff6b6b;--bg:#f7f5ff;--card:#fff;--ink:#1b1636;--mut:#665e8c;--line:#e6e0fa}
+:root{--bg:#0e0a1f;--card:#181233;--line:#2e2560;--txt:#f3f0ff;--mut:#aba3d8;--acc:#a78bfa;--acc2:#f472b6;--gl:rgba(14,10,31,.86);--gw:rgba(167,139,250,.2);--sh:0 22px 50px -26px #000}
+[data-theme=light]{--bg:#f8f6ff;--card:#fff;--line:#e5dff8;--txt:#1a1436;--mut:#61588c;--gl:rgba(248,246,255,.9);--gw:rgba(167,139,250,.22);--sh:0 22px 50px -28px rgba(70,50,150,.25)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:'Noto Kufi Arabic','Segoe UI',Tahoma,system-ui,sans-serif;line-height:1.8;overflow-x:hidden}
+body{background:var(--bg);color:var(--txt);font-family:'Noto Kufi Arabic',Tahoma,system-ui,sans-serif;line-height:1.75;overflow-x:hidden;transition:.4s}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:1140px;margin:auto;padding:0 20px}
-header{position:sticky;top:0;z-index:50;background:rgba(247,245,255,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;position:relative;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--v)}
-.logo i{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--v2),var(--v));color:#fff;font-style:normal;font-size:18px}
-.nav ul{display:flex;gap:22px;list-style:none;font-size:15px;color:var(--mut);font-weight:600}
-.nav ul a:hover{color:var(--v)}
-.cta{background:linear-gradient(135deg,var(--v2),var(--v));color:#fff;padding:10px 22px;border-radius:999px;font-weight:800;font-size:14px;box-shadow:0 12px 24px -14px rgba(91,47,217,.8)}
-.cta:hover{transform:translateY(-2px)}
-#mt{display:none}.burger{display:none;font-size:24px;cursor:pointer}
-.hero{padding:56px 0 44px;position:relative;overflow:hidden}
-.hero:before{content:'';position:absolute;inset-inline-start:-12%;top:-200px;width:600px;height:600px;border-radius:50%;background:radial-gradient(closest-side,rgba(138,92,246,.2),transparent)}
-.hero:after{content:'';position:absolute;inset-inline-end:-10%;bottom:-240px;width:500px;height:500px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,107,107,.16),transparent)}
-.hg{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center;position:relative}
-.kick{display:inline-block;color:var(--v);background:#ede7ff;border:1px solid #d6c8ff;padding:5px 14px;border-radius:99px;font-size:13px;font-weight:700;margin-bottom:16px}
-h1{font-size:clamp(32px,5vw,54px);line-height:1.27;font-weight:800;letter-spacing:-.5px}
-h1 span{background:linear-gradient(90deg,var(--v2),var(--coral));-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{color:var(--mut);font-size:clamp(15px,2vw,18px);margin:16px 0 24px;max-width:46ch}
-.store-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
-.store{display:flex;align-items:center;gap:10px;background:#17122b;color:#fff;border-radius:14px;padding:10px 18px;font-weight:700;font-size:14px;transition:.2s}
-.store:hover{transform:translateY(-2px)}
-.store small{display:block;font-size:11px;opacity:.7;font-weight:600}
-.store i{font-style:normal;font-size:22px}
-.proof{display:flex;gap:26px;margin-top:26px;flex-wrap:wrap}
-.proof b{display:block;font-size:22px;color:var(--v)}
-.proof span{font-size:13px;color:var(--mut)}
-.phone-wrap{position:relative;display:grid;place-items:center;min-height:480px}
-.phone{width:250px;height:500px;border-radius:40px;background:#17122b;padding:10px;box-shadow:0 40px 80px -34px rgba(50,20,120,.6);position:relative;animation:bob 6s ease-in-out infinite}
-.phone .notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:86px;height:22px;background:#17122b;border-radius:0 0 14px 14px;z-index:3}
-.screen{height:100%;border-radius:32px;background:linear-gradient(180deg,#fbf9ff,#efe9ff);padding:26px 14px 14px;overflow:hidden;position:relative}
-.scr-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-.scr-top b{color:var(--v);font-size:15px}
-.scr-top span{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--v2),var(--coral))}
-.prog{background:#fff;border-radius:16px;padding:12px;box-shadow:0 10px 24px -18px rgba(50,20,120,.5)}
-.prog small{color:var(--mut);font-size:11px}
-.prog b{display:block;font-size:20px;color:var(--v)}
-.prog .bar{height:7px;border-radius:99px;background:#ece6ff;margin-top:8px;overflow:hidden}
-.prog .bar i{display:block;height:100%;width:72%;background:linear-gradient(90deg,var(--v2),var(--coral));border-radius:99px}
-.task{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:10px 12px;margin-top:10px;font-size:13px;box-shadow:0 8px 20px -18px rgba(50,20,120,.5)}
-.task i{width:18px;height:18px;border-radius:6px;border:2px solid #cfc4f5;flex:none;font-style:normal;display:grid;place-items:center;font-size:11px}
-.task.done i{background:var(--v);border-color:var(--v);color:#fff}
-.task.done span{text-decoration:line-through;color:var(--mut)}
-.bubble{position:absolute;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 14px;font-size:13px;box-shadow:0 18px 36px -24px rgba(50,20,120,.5)}
-.bubble b{color:var(--v)}
-.b1{top:40px;inset-inline-end:0}
-.b2{bottom:70px;inset-inline-start:0}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-.sec{padding:60px 0}
-.sec-head{text-align:center;margin-bottom:32px}
-.sec-head small{color:var(--v);font-weight:800;letter-spacing:1px;font-size:13px}
-.sec-head h2{font-size:clamp(26px,4vw,38px);margin-top:4px}
-.sec-head p{color:var(--mut);max-width:56ch;margin:10px auto 0}
-.ft{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
-.fc{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;transition:.25s}
-.fc:hover{transform:translateY(-5px);box-shadow:0 22px 44px -30px rgba(50,20,120,.4)}
-.fc i{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:#efeaff;font-style:normal;font-size:22px;margin-bottom:12px}
-.fc h3{font-size:18px;margin-bottom:4px}
-.fc p{color:var(--mut);font-size:14px}
-.steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.st{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
-.st b{display:block;font-size:28px;color:var(--v2);margin-bottom:4px}
-.st h3{font-size:17px;margin-bottom:4px}
-.st p{color:var(--mut);font-size:14px}
-.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.q{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px}
-.q p{font-size:15px}
-.q span{display:block;color:var(--mut);font-size:12px;margin-top:10px}
-.faq{max-width:740px;margin:auto;display:grid;gap:10px}
-details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px}
-summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:10px}
-summary:after{content:'+';color:var(--v);font-weight:800}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+.w{max-width:1140px;margin:auto;padding:0 20px}
+#pg{position:fixed;top:0;inset-inline-start:0;height:3px;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));z-index:99}
+header{position:sticky;top:0;z-index:40;background:var(--gl);backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:.3s}
+header.sc{border-color:var(--line);box-shadow:var(--sh)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;position:relative}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:19px}
+.logo i{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;place-items:center;font-style:normal;animation:fl 4s infinite}
+ul.nv{display:flex;gap:20px;list-style:none;font-size:15px;color:var(--mut)}
+.ic{width:36px;height:36px;border-radius:11px;border:1px solid var(--line);display:grid;place-items:center;font-size:16px}
+#bg{display:none}
+.ct{display:inline-flex;align-items:center;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#140c2e;font-weight:800;padding:9px 18px;border-radius:99px;font-size:14px}
+.bt{display:inline-flex;align-items:center;justify-content:center;padding:12px 24px;border-radius:13px;font-weight:800;font-size:15px;border:1px solid var(--line);transition:.25s}
+.bt.s{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#140c2e;border:0;box-shadow:0 14px 34px -14px var(--acc)}
+.bt.s:hover{transform:translateY(-3px)}
+@keyframes fl{50%{transform:translateY(-7px)}}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.88)}100%{opacity:1;transform:scale(1)}}
+@keyframes grad{50%{background-position:200% 50%}}
+.k{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
+.k.in{opacity:1;transform:none}
+.sec{padding:54px 0;border-top:1px solid var(--line)}
+.kh{text-align:center;max-width:620px;margin:0 auto 26px}
+.kh small{color:var(--acc);font-weight:700}
+.kh h2{font-size:clamp(23px,4vw,36px);line-height:1.3;margin:4px 0 6px}
+.kh p{color:var(--mut)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.f label{font-size:13px;color:var(--mut);display:block}
+.f input,.f select,.f textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;outline:none}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--acc);box-shadow:0 0 0 3px var(--gw)}
+.bad{border-color:#e5533d!important}
+.ok{display:none;margin-top:8px;color:#3fbb74;font-weight:700;font-size:14px;text-align:center}
+.ok.on{display:block;animation:pop .4s}
+.ok.err{color:#e5533d}
+footer{padding:30px 0 44px;border-top:1px solid var(--line);color:var(--mut);font-size:14px;text-align:center}
+@media(max-width:820px){ul.nv{position:absolute;top:100%;inset-inline:0;background:var(--bg);border:1px solid var(--line);border-radius:0 0 16px 16px;flex-direction:column;gap:12px;padding:16px 20px;display:none}body.open ul.nv{display:flex}#bg{display:grid}.ct{display:none}.row{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.k{opacity:1;transform:none}}
+.hero{padding:52px 0 46px;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;inset:-140px auto auto -10%;width:520px;height:520px;border-radius:50%;background:radial-gradient(closest-side,var(--gw),transparent)}
+.hg{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center}
+.kick{display:inline-flex;color:var(--acc);font-weight:700;font-size:14px;border:1px solid var(--line);background:var(--card);padding:5px 14px;border-radius:99px;margin-bottom:12px;animation:rise .7s both}
+h1{font-size:clamp(32px,5.2vw,52px);line-height:1.2;animation:rise .8s .08s both}
+h1 span{background:linear-gradient(120deg,var(--acc),var(--acc2),var(--acc));background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:grad 4s linear infinite}
+.lead{color:var(--mut);font-size:clamp(16px,2.2vw,19px);margin:12px 0 20px;max-width:50ch;animation:rise .8s .16s both}
+.btns{display:flex;gap:10px;flex-wrap:wrap;animation:rise .8s .24s both}
+.ha{position:relative;height:420px;display:grid;place-items:center}
+.phone{width:230px;height:420px;border-radius:38px;background:#090716;border:3px solid #3b3270;position:relative;overflow:hidden;box-shadow:0 40px 80px -30px #000,inset 0 0 40px rgba(0,0,0,.5);animation:fl 6s ease-in-out infinite}
+.phone:before{content:'';position:absolute;top:10px;left:50%;transform:translateX(-50%);width:80px;height:8px;border-radius:9px;background:#221b45}
+.scr{position:absolute;inset:34px 14px 14px;border-radius:22px;display:none;padding:14px;background:linear-gradient(160deg,#1c1640,#120e2a)}
+.scr.on{display:block;animation:pop .35s}
+.scr h4{color:#fff;font-size:14px;margin-bottom:10px}
+.tsk{background:#2a2160;border-radius:12px;padding:8px 10px;color:#dcd5ff;font-size:11px;margin-bottom:8px;display:flex;justify-content:space-between}
+.tsk.done{opacity:.5;text-decoration:line-through}
+.dots{position:absolute;bottom:26px;left:0;width:100%;display:flex;gap:6px;justify-content:center}
+.dots b{width:8px;height:8px;border-radius:50%;background:#3b3270}
+.dots b.on{background:var(--acc2)}
+.tabx{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
+.tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:18px}
+.tab{padding:7px 17px;border-radius:99px;border:1px solid var(--line);font-size:14px;font-weight:700;color:var(--mut)}
+.tab.on{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#140c2e;border-color:transparent}
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.ft{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;transition:.3s;animation:pop .4s both}
+.ft:hover{transform:translateY(-5px);border-color:var(--acc)}
+.ft b{font-size:26px}
+.ft h3{font-size:16px;margin-top:6px}
+.ft p{color:var(--mut);font-size:13px}
+.qa{max-width:720px;margin:0 auto}
+details{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:11px 16px;margin-bottom:9px}
+summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';color:var(--acc);font-size:20px}
 details[open] summary:after{content:'−'}
-details p{color:var(--mut);font-size:14px;margin-top:8px}
-.dl{background:linear-gradient(160deg,var(--v),#2b166b);color:#fff;border-radius:26px;padding:32px;display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center}
-.dl h2{font-size:clamp(24px,3.4vw,34px)}
-.dl p{color:#d5cdf5;margin-top:8px;font-size:15px}
-form{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-form input{flex:1;min-width:180px;border:0;border-radius:12px;padding:12px 14px;font-family:inherit;font-size:15px;outline:0}
-form button{border:0;background:var(--coral);color:#3a0d0d;padding:12px 20px;border-radius:12px;font-weight:800;cursor:pointer;font-size:15px}
-.msg{display:none;color:#9ff0c0;font-size:14px;width:100%}
-footer{padding:34px 0 50px;text-align:center;color:var(--mut);font-size:14px;border-top:1px solid var(--line);margin-top:30px}
-@media(max-width:900px){.hg,.dl{grid-template-columns:1fr}.phone-wrap{order:-1;min-height:440px}.steps3,.quotes{grid-template-columns:1fr}.nav ul{position:absolute;top:100%;inset-inline:0;background:#fff;border-bottom:1px solid var(--line);flex-direction:column;gap:0;padding:10px 20px;display:none}.nav ul li{padding:8px 0}.burger{display:block}#mt:checked~ul{display:flex}}
-@media(max-width:520px){.phone{width:220px;height:440px}.bubble{font-size:12px;padding:6px 10px}}
+details p{color:var(--mut);font-size:14px;margin-top:5px}
+form{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;display:grid;gap:10px;max-width:600px;margin:auto}
+@media(max-width:860px){.hg{grid-template-columns:1fr}.ha{height:400px;order:-1}}
 </style>
 </head>
-<body>
-<header>
- <div class="wrap nav">
-  <a class="logo" href="#top"><i>✓</i> مِذكرة</a>
-  <input type="checkbox" id="mt">
-  <label class="burger" for="mt">☰</label>
-  <ul><li><a href="#features">المزايا</a></li><li><a href="#how">كيف يعمل</a></li><li><a href="#faq">الأسئلة</a></li></ul>
-  <a class="cta" href="#download">حمّل التطبيق</a>
- </div>
-</header>
+<body id="top">
+<div id="pg"></div>
+<header><div class="w nav">
+<a class="logo" href="#top"><i>📝</i> مِذكرة</a>
+<ul class="nv"><li><a href="#feats">المزايا</a></li><li><a href="#faq">أسئلة</a></li><li><a href="#wait">قائمة الانتظار</a></li></ul>
+<div style="display:flex;gap:7px;align-items:center">
+<button class="ic" data-th aria-label="تبديل الوضع">🌙</button>
+<a class="ct" href="#wait">حمّل التطبيق</a>
+<button class="ic" id="bg" aria-label="القائمة">☰</button>
+</div></div></header>
 
-<section class="hero" id="top">
- <div class="wrap hg">
-  <div>
-   <span class="kick">✦ تطبيق بسيط لمهامك اليومية</span>
-   <h1>مهامك <span>في مكان واحد</span> وأنجز أكثر</h1>
-   <p class="lead">تذكيرات ذكية وقوائم مرتبة وإحصاءات بسيطة تخليك تعرف إنجازك اليومي بدون ما تضيّع وقتك في التنظيم.</p>
-   <div class="store-row">
-    <a class="store" href="#download"><i>🍎</i><span><small>حمّل من</small>App Store</span></a>
-    <a class="store" href="#download"><i>▶</i><span><small>احصل عليه من</small>Google Play</span></a>
-   </div>
-   <div class="proof"><div><b>+50 أصلاً</b><span>تنزيل</span></div><div><b>4.8</b><span>تقييم المتجر</span></div><div><b>0 ر.س</b><span>للاستخدام الشخصي</span></div></div>
-  </div>
-  <div class="phone-wrap" aria-hidden="true">
-   <div class="bubble b1">تذكير: <b>اجتماع 3:00</b></div>
-   <div class="phone">
-    <div class="notch"></div>
-    <div class="screen">
-     <div class="scr-top"><b>مِذكرة</b><span></span></div>
-     <div class="prog"><small>إنجاز اليوم</small><b>72%</b><div class="bar"><i></i></div></div>
-     <div class="task done"><i>✓</i><span>إرسال تقرير المشروع</span></div>
-     <div class="task done"><i>✓</i><span>مراجعة خطة الأسبوع</span></div>
-     <div class="task"><i></i><span>اجتماع الفريق 3:00</span></div>
-     <div class="task"><i></i><span>تجديد الاشتراك الشهري</span></div>
-    </div>
-   </div>
-   <div class="bubble b2"><b>قائمة مشتركة</b> مع الفريق</div>
-  </div>
- </div>
-</section>
+<div class="hero w"><div class="hg">
+<div>
+<span class="kick">📝 مهام بسيطة · بلا تعقيد</span>
+<h1>مهامك اليومية <span>في مكان واحد</span></h1>
+<p class="lead">اكتب مهمة أو قلّها بصوتك، ونذكّرك في وقتها بالضبط. بلا قوائم لا تنتهي ولا إعدادات معقدة.</p>
+<div class="btns"><a class="bt s" href="#wait">انضم لقائمة الانتظار</a><a class="bt" href="#feats">اكتشف المزايا</a></div>
+</div>
+<div class="ha">
+<div class="phone">
+<div class="scr on" data-s="0"><h4>اليوم</h4><div class="tsk"><span>مراجعة العقد</span><span>10:00</span></div><div class="tsk"><span>اتصال بالعميل</span><span>13:30</span></div><div class="tsk done"><span>متابعة الفاتورة</span><span>09:00</span></div></div>
+<div class="scr" data-s="1"><h4>مهمة جديدة 🎤</h4><div class="tsk"><span>اشترِ هدية لأمي</span><span>اليوم</span></div><div class="tsk"><span>راجع عرض المشروع</span><span>غداً</span></div></div>
+<div class="scr" data-s="2"><h4>الإنجاز</h4><div class="tsk"><span>7 مهام مكتملة</span><span>🔥</span></div><div class="tsk"><span>سلسلة 12 يوماً</span><span>⭐</span></div></div>
+<div class="dots"><b class="on"></b><b></b><b></b></div>
+</div>
+</div>
+</div></div>
 
-<section class="sec" id="features">
- <div class="wrap">
-  <div class="sec-head"><small>المزايا</small><h2>أدوات بسيطة تشتغل فعلاً</h2></div>
-  <div class="ft">
-   <div class="fc"><i>⏰</i><h3>تذكيرات ذكية</h3><p>تذكيرات في الوقت والمكان المناسبين بدون إعداد معقد.</p></div>
-   <div class="fc"><i>☁️</i><h3>مزامنة فورية</h3><p>افتح مهامك من أي جهاز وكل شيء محدث تلقائياً.</p></div>
-   <div class="fc"><i>👥</i><h3>قوائم مشتركة</h3><p>شارك قائمة العائلة أو الفريق وتابعوا الإنجاز معاً.</p></div>
-   <div class="fc"><i>🌙</i><h3>وضع ليلي</h3><p>تصميم مريح للعين مع واجهة داكنة للاستخدام بالليل.</p></div>
-   <div class="fc"><i>📊</i><h3>إحصاءات بسيطة</h3><p>شاهد إنجازك الأسبوعي واعرف نمط يومك.</p></div>
-   <div class="fc"><i>🧩</i><h3>ويدجت الشاشة</h3><p>شاهد مهام اليوم مباشرة من شاشة هاتفك.</p></div>
-  </div>
- </div>
-</section>
+<section class="sec" id="feats"><div class="w">
+<div class="kh k"><small>المزايا</small><h2>كل ما تحتاجه فقط</h2></div>
+<div class="feats">
+<div class="ft"><b>🎤</b><h3>إضافة بالصوت</h3><p>اضغط وسجّل وسنحوّل كلامك لمهمة.</p></div>
+<div class="ft"><b>⏰</b><h3>تذكيرات دقيقة</h3><p>تنبيه في الوقت المحدد بلا إعدادات.</p></div>
+<div class="ft"><b>📊</b><h3>إنجاز أسبوعي</h3><p>شاهد ما أنجزته وحافظ على سلسلتك.</p></div>
+<div class="ft"><b>☁️</b><h3>مزامنة آمنة</h3><p>مهامك على أجهزتك بلا فقدان.</p></div>
+</div>
+</div></section>
 
-<section class="sec" id="how">
- <div class="wrap">
-  <div class="sec-head"><small>كيف يعمل</small><h2>ثلاث خطوات وتبدأ</h2></div>
-  <div class="steps3">
-   <div class="st"><b>1</b><h3>حمّل التطبيق</h3><p>من متجر التطبيقات أو من رابط التحميل المباشر.</p></div>
-   <div class="st"><b>2</b><h3>أضف مهامك</h3><p>اكتب مهام اليوم بتذكيراتها أو استورد قائمة جاهزة.</p></div>
-   <div class="st"><b>3</b><h3>أنجز وتابع</h3><p>علّم المكتمل وشاهد تقدمك يومياً بأرقام بسيطة.</p></div>
-  </div>
- </div>
-</section>
+<section class="sec" id="faq"><div class="w">
+<div class="kh k"><small>أسئلة شائعة</small><h2>هل يناسبني؟</h2></div>
+<div class="qa k">
+<details open><summary>هل التطبيق مجاني؟</summary><p>النسخة الأساسية مجانية بالكامل، واشتراك شهري للمزامنة والتنبيهات المتقدمة.</p></details>
+<details><summary>هل يعمل بلا إنترنت؟</summary><p>نعم، يمكنك إضافة المهام وقراءتها بلا اتصال وتُزامن لاحقاً.</p></details>
+<details><summary>هل متوفر على أندرويد و iOS؟</summary><p>أندرويد أولاً ثم iOS في الرفع القادم.</p></details>
+</div>
+</div></section>
 
-<section class="sec">
- <div class="wrap">
-  <div class="sec-head"><small>آراء المستخدمين</small><h2>من تعامل مع التطبيق</h2></div>
-  <div class="quotes">
-   <div class="q"><p>«أول تطبيق مهام أكمله دون ما يحسسني بالذنب. بسيط ويشتغل.»</p><span>— عبدالله</span></div>
-   <div class="q"><p>«شاركت قائمة البيت مع أهلي وصار التنظيم أسهل بكثير.»</p><span>— هناء</span></div>
-   <div class="q"><p>«التذكيرات مضبوطة ودايماً توصلي في وقتها.»</p><span>— فيصل</span></div>
-  </div>
- </div>
-</section>
+<section class="sec" id="wait"><div class="w">
+<div class="kh k"><small>قائمة الانتظار</small><h2>احصل على رمز الوصول</h2></div>
+<form class="k" novalidate>
+<div class="f"><label>البريد الإلكتروني</label><input id="me" placeholder="you@mail.com" dir="ltr"></div>
+<div class="f"><label>نظام هاتفك</label><select id="mp"><option>أندرويد</option><option>iOS</option></select></div>
+<button class="bt s" type="button" id="mb">انضم</button>
+<div class="ok" id="mok"></div>
+</form>
+</div></section>
 
-<section class="sec" id="faq">
- <div class="wrap">
-  <div class="sec-head"><small>الأسئلة الشائعة</small><h2>قبل التحميل</h2></div>
-  <div class="faq">
-   <details open><summary>هل التطبيق مجاني؟</summary><p>نعم، استخدام المهام والتذكيرات الأساسية مجاني بالكامل.</p></details>
-   <details><summary>هل يعمل بدون إنترنت؟</summary><p>نعم، يمكنك إضافة مهامك بدون اتصال وستتزامن عند توفر الشبكة.</p></details>
-   <details><summary>على أي أجهزة يعمل؟</summary><p>iOS وAndroid، ويمكنك مزامنة حسابك بينهما.</p></details>
-  </div>
- </div>
-</section>
+<footer><div class="w">© 2026 مذكرة</div></footer>
 
-<section class="sec" id="download">
- <div class="wrap">
-  <div class="dl">
-   <div><h2>خلّص مهامك اليوم</h2><p>حمّل مِذكرة الأول وابدأ بتنظيم يومك في أقل من دقيقة. نرسل لك رابط التحميل أيضاً برسالة.</p></div>
-   <div><form><input required dir="ltr" placeholder="05X XXX XXXX" aria-label="رقم الجوال"><button type="submit">أرسل لي الرابط</button><div class="msg">أرسلنا لك رابط التحميل برسالة.</div></form></div>
-  </div>
- </div>
-</section>
-
-<footer><div class="wrap"><b>مِذكرة</b> · تطبيقك لترتيب المهام</div></footer>
 <script>
-document.querySelector('form').addEventListener('submit',function(e){e.preventDefault();this.querySelector('.msg').style.display='block';this.reset();});
+(function(){var d=document,r=d.documentElement,t=d.querySelector('[data-th]');
+try{if(localStorage.getItem('noor-theme')==='light')r.setAttribute('data-theme','light');}catch(e){}
+function sy(){if(t)t.textContent=r.getAttribute('data-theme')==='light'?'☀':'🌙';}sy();
+if(t)t.onclick=function(){var l=r.getAttribute('data-theme')==='light';if(l)r.removeAttribute('data-theme');else r.setAttribute('data-theme','light');try{localStorage.setItem('noor-theme',l?'':'light');}catch(e){}sy();};
+d.getElementById('bg').onclick=function(){d.body.classList.toggle('open');};
+d.querySelectorAll('ul.nv a').forEach(function(a){a.onclick=function(){d.body.classList.remove('open');};});
+var h=d.querySelector('header'),p=d.getElementById('pg');
+addEventListener('scroll',function(){var y=scrollY;h.classList.toggle('sc',y>20);p.style.width=y/((d.documentElement.scrollHeight-innerHeight)||1)*100+'%';},{passive:true});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var t=e.target;t.classList.add('in');
+if(t.hasAttribute('data-n')&&!t._c){t._c=1;var E=+t.getAttribute('data-n'),dc=+(t.getAttribute('data-dec')||0),sf=t.getAttribute('data-suf')||'',st=performance.now();
+requestAnimationFrame(function f(n){var q=Math.min(1,(n-st)/1200),k=1-Math.pow(1-q,3);t.textContent=(E*k).toFixed(dc)+sf;if(q<1)requestAnimationFrame(f);});}
+io.unobserve(t);});},{threshold:.2});
+d.querySelectorAll('.k,[data-n]').forEach(function(x){io.observe(x);});})();
+(function(){var d=document,i=0;
+function sc(j){i=(j+3)%3;d.querySelectorAll('.scr').forEach(function(s){s.classList.toggle('on',+s.getAttribute('data-s')===i);});d.querySelectorAll('.dots b').forEach(function(b,k){b.classList.toggle('on',k===i);});}
+setInterval(function(){sc(i+1);},3500);
+d.getElementById('mb').onclick=function(){
+var m=d.getElementById('me'),ok=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m.value.trim());m.classList.toggle('bad',!ok);
+var o=d.getElementById('mok');if(!ok){o.className='ok on err';o.textContent='أدخل بريداً صحيحاً';return;}
+o.className='ok on';o.textContent='تمت إضافتك ✅ سنرسل رمز الوصول إلى '+m.value.trim()+' عند إطلاق '+d.getElementById('mp').value;
+};
+})();
 </script>
 </body>
 </html>

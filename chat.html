@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دردشة API</title>
+<style>
+  :root { --bg:#0f1115; --card:#171a21; --line:#2a2f3a; --green:#5ee0a0; --txt:#e8ecf1; --muted:#8b93a1; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--txt); font-family: system-ui, "Segoe UI", Tahoma, sans-serif; display:flex; flex-direction:column; min-height:100vh; }
+  header { padding:12px 16px; border-bottom:1px solid var(--line); display:flex; flex-direction:column; gap:10px; background:var(--card); }
+  h1 { font-size:18px; margin:0; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  input, select, textarea, button { font-family:inherit; font-size:15px; border-radius:10px; border:1px solid var(--line); background:#0d1014; color:var(--txt); padding:10px 12px; }
+  input:focus, select:focus, textarea:focus { outline:none; border-color:var(--green); }
+  button { background:var(--green); color:#08130d; border:none; font-weight:700; cursor:pointer; }
+  button:disabled { opacity:.5; cursor:default; }
+  #key { flex:1; min-width:200px; }
+  #base { flex:1; min-width:200px; }
+  #chat { flex:1; padding:16px; display:flex; flex-direction:column; gap:12px; overflow-y:auto; }
+  .msg { max-width:85%; padding:10px 14px; border-radius:14px; white-space:pre-wrap; line-height:1.7; }
+  .me { align-self:flex-start; background:#1f6f4a; }
+  .ai { align-self:flex-end; background:#222836; }
+  footer { padding:10px 16px 16px; border-top:1px solid var(--line); background:var(--card); display:flex; gap:8px; }
+  #text { flex:1; resize:none; min-height:48px; max-height:160px; }
+  .hint { color:var(--muted); font-size:12px; }
+  .status { font-size:13px; color:var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <h1>دردشة API — تجربة</h1>
+  <div class="row">
+    <input id="key" type="password" placeholder="ضع مفتاح API هنا" autocomplete="off">
+    <button id="connect">اتصال واكتشاف النماذج</button>
+  </div>
+  <div class="row">
+    <input id="base" placeholder="عنوان الـ API (اختياري)" value="" />
+    <select id="model" disabled><option>النماذج…</option></select>
+  </div>
+  <div class="status" id="status">ما في اتصال بعد.</div>
+  <div class="hint">الشائعة: OpenRouter = https://openrouter.ai/api/v1 — Groq = https://api.groq.com/openai/v1 — Cerebras = https://api.cerebras.ai/v1 — UnoRouter = https://api.unorouter.com/v1</div>
+</header>
+
+<div id="chat"></div>
+
+<footer>
+  <textarea id="text" placeholder="اكتب رسالتك…"></textarea>
+  <button id="send" disabled>إرسال</button>
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+let history = [];
+let endpoint = '';
+let modelName = '';
+
+$('connect').onclick = async () => {
+  const key = $('key').value.trim();
+  if (!key) return setStatus('ضع المفتاح أولاً.');
+  const custom = $('base').value.trim();
+  const candidates = custom ? [custom] : [
+    'https://openrouter.ai/api/v1',
+    'https://api.groq.com/openai/v1',
+    'https://api.cerebras.ai/v1',
+    'https://api.unorouter.com/v1',
+    'https://api.openai.com/v1'
+  ];
+  setStatus('جاري الاتصال واكتشاف النماذج…');
+  for (const base of candidates) {
+    try {
+      const r = await fetch(base.replace(/\/$/, '') + '/models', { headers: { Authorization: 'Bearer ' + key } });
+      if (!r.ok) continue;
+      const data = await r.json();
+      const list = (data.data || []).map(m => m.id).sort();
+      if (!list.length) continue;
+      endpoint = base.replace(/\/$/, '');
+      const sel = $('model');
+      sel.innerHTML = list.map(m => `<option value="${m}">${m}</option>`).join('');
+      sel.disabled = false;
+      $('send').disabled = false;
+      $('connect').textContent = 'متصل ✓';
+      setStatus('متصل بـ ' + endpoint + ' — ' + list.length + ' نموذج.');
+      return;
+    } catch (e) { /* try next */ }
+  }
+  setStatus('ما قدر يتصل بأي عنوان بالمفتاح هذا.');
+};
+
+function setStatus(t) { $('status').textContent = t; }
+
+function addBubble(text, cls) {
+  const d = document.createElement('div');
+  d.className = 'msg ' + cls;
+  d.textContent = text;
+  $('chat').appendChild(d);
+  $('chat').scrollTop = $('chat').scrollHeight;
+  return d;
+}
+
+$('send').onclick = async () => {
+  const text = $('text').value.trim();
+  if (!text) return;
+  modelName = $('model').value;
+  $('text').value = '';
+  addBubble(text, 'me');
+  history.push({ role: 'user', content: text });
+  const reply = addBubble('…', 'ai');
+  try {
+    const res = await fetch(endpoint + '/chat/completions', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + $('key').value.trim() },
+      body: JSON.stringify({ model: modelName, messages: history, stream: false })
+    });
+    const data = await res.json();
+    const out = data.choices?.[0]?.message?.content || (data.error ? 'خطأ: ' + data.error.message : 'ما وصل رد.');
+    reply.textContent = out;
+    history.push({ role: 'assistant', content: out });
+  } catch (e) {
+    reply.textContent = 'انقطع الاتصال أو الموقع رفض الطلب: ' + e.message;
+  }
+  $('chat').scrollTop = $('chat').scrollHeight;
+};
+
+$('text').addEventListener('keydown', e => {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('send').click(); }
+});
+</script>
+</body>
+</html>
